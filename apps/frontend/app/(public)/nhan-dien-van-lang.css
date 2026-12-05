@@ -1,0 +1,529 @@
+/* HƯỚNG DẪN SỬA: Quy tắc giao diện theo nhận diện Văn Lang.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+/* Shared VLU craft and motion. Design workflow: unslop by @heydamir, CC BY 4.0. */
+.public-site {
+  --vlu-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --vlu-feedback: 200ms;
+  --vlu-image-duration: 500ms;
+  --vlu-surface: #fff;
+  --vlu-border: #e0e5eb;
+  --vlu-shadow: 0 8px 24px #192b4010;
+  background: #f4f6f8;
+}
+html:has(.public-site) {
+  scroll-padding-top: 136px;
+}
+.site-utility {
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+}
+.site-utility-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 36px;
+}
+.site-utility a {
+  padding-block: 6px;
+  text-decoration: none;
+}
+.site-utility a:hover {
+  text-decoration: underline;
+}
+.site-utility a:focus-visible {
+  outline-color: white;
+}
+.public-nav-intro,
+.public-nav-chevron {
+  display: none;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+}
+.header-icon-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--vlu-border);
+  border-radius: 8px;
+  color: var(--navy);
+  background: white;
+}
+.header-icon-link svg {
+  width: 22px;
+  height: 22px;
+}
+.header-account-avatar {
+  border-radius: 50%;
+  background: #f4f6f8;
+}
+.header-icon-link:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+.footer-identity p {
+  max-width: 280px;
+  margin-top: 20px;
+  color: var(--on-dark-muted);
+  font-size: 14px;
+}
+.alumni-card-information h2,
+.services-sections > section > h2 {
+  padding-left: 14px;
+  border-left: 4px solid var(--red);
+  font-size: 24px;
+}
+.services-empty {
+  padding: 28px;
+}
+.services-empty h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+.services-empty p,
+.alumni-card-information p {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.alumni-card-information {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.alumni-card-information .info-card {
+  padding: 28px;
+}
+.public-site .site-header {
+  border-top: 0;
+  border-bottom-color: var(--vlu-border);
+  box-shadow: 0 4px 20px #192b4008;
+}
+.public-site .header-inner {
+  min-height: 84px;
+}
+.public-site .main-nav a {
+  position: relative;
+  border-bottom: 0;
+  padding-inline: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.public-site .main-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.public-site .main-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+.public-menu-toggle {
+  display: none;
+}
+.public-site .button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+.public-site .button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.public-site .button-primary,
+.public-site .header-card {
+  box-shadow: 0 2px 0 #8f11251c;
+}
+.public-site :where(.public-banner, .events-hero, .career-campaign) {
+  border-radius: 16px;
+}
+.public-site
+  :where(.page-intro h1, .home-section-heading h2, .events-section h2) {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.public-site
+  :where(
+    .home-section-heading,
+    .network-results-heading,
+    .member-activity-heading
+  ) {
+  position: relative;
+}
+.public-site :where(.network-results-heading h2)::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 0.85em;
+  margin-right: 12px;
+  border-radius: 2px;
+  background: var(--red);
+  vertical-align: -0.02em;
+}
+.public-site
+  :where(
+    .info-card,
+    .event-card,
+    .career-job-card,
+    .network-member-card,
+    .featured-news-card
+  ) {
+  border-color: var(--vlu-border);
+  border-radius: 12px;
+}
+.public-site :where(.services-sections .info-card) {
+  padding: 24px;
+  background: var(--vlu-surface);
+  border-top: 3px solid var(--red);
+}
+.public-site :where(.services-sections .info-card h3) {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.public-site
+  :where(.home-story-image, .event-card-photo, .featured-news-image) {
+  overflow: hidden;
+}
+.public-site
+  :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  caret-color: var(--red-dark);
+}
+.public-site
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select
+  ):focus-visible {
+  outline: 2px solid var(--red-dark);
+  outline-offset: 3px;
+}
+.public-site :where(a, button, summary):focus-visible {
+  outline: 3px solid #526f98;
+  outline-offset: 4px;
+}
+.public-site .site-footer {
+  border-top: 4px solid var(--red);
+}
+.public-site .footer-links a {
+  text-decoration-color: transparent;
+}
+.public-site .footer-links a:hover {
+  color: white;
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.public-site) {
+    scroll-behavior: smooth;
+  }
+  .public-site
+    :where(.button, button, summary, .community-panel, .member-profile-hero) {
+    transition:
+      color var(--vlu-feedback) var(--vlu-ease),
+      background-color var(--vlu-feedback) var(--vlu-ease),
+      border-color var(--vlu-feedback) var(--vlu-ease),
+      box-shadow var(--vlu-feedback) var(--vlu-ease),
+      transform var(--vlu-feedback) var(--vlu-ease);
+  }
+  .public-site :is(.main-nav a, .footer-links a) {
+    transition: color var(--vlu-feedback) var(--vlu-ease);
+  }
+  .public-site
+    :is(
+      .home-story-copy h3,
+      .news-editorial-copy h2,
+      .news-editorial-compact h3
+    ) {
+    transition: color var(--vlu-feedback) var(--vlu-ease);
+  }
+  .public-site .main-nav a::after {
+    transition: transform var(--vlu-feedback) var(--vlu-ease);
+  }
+  .public-site
+    :where(
+      .home-story,
+      .home-career-card,
+      .featured-news-card,
+      .event-card,
+      .career-job-card,
+      .network-member-card,
+      .services-sections .info-card,
+      .community-feed-post
+    ) {
+    transition:
+      border-color var(--vlu-feedback) var(--vlu-ease),
+      box-shadow var(--vlu-feedback) var(--vlu-ease);
+  }
+  .public-site
+    :where(
+      .home-story-image img,
+      .event-card-photo img,
+      .featured-news-card img,
+      .news-editorial-image img,
+      .news-editorial-lead img,
+      .network-member-cover,
+      .member-related-person .member-identity,
+      .community-banner-visual img
+    ) {
+    transition: transform var(--vlu-image-duration) var(--vlu-ease);
+  }
+  .public-site
+    :where(
+      .home-story-arrow,
+      .event-card-arrow,
+      .home-section-heading > a svg,
+      .community-discover-link > span,
+      .member-related-all > svg,
+      .network-side-story > a svg,
+      .community-profile-link > span
+    ) {
+    transition: transform var(--vlu-feedback) var(--vlu-ease);
+  }
+  .public-site
+    :where(.home-hero-copy, .community-banner-copy, .network-page-heading) {
+    animation: vlu-arrive 500ms var(--vlu-ease) both;
+  }
+  .public-site .community-navigation-more[open] .community-navigation-dropdown,
+  .public-site .member-contact[open] > div,
+  .public-site .main-nav[data-open="true"] {
+    animation: vlu-menu-arrive var(--vlu-feedback) var(--vlu-ease) both;
+  }
+  .public-site :where(.button):not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+  @keyframes vlu-arrive {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+  @keyframes vlu-menu-arrive {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .public-site .main-nav a:hover::after,
+  .public-site .main-nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .public-site
+    :where(
+      .home-story,
+      .home-career-card,
+      .featured-news-card,
+      .event-card,
+      .career-job-card,
+      .network-member-card,
+      .services-sections .info-card
+    ):hover {
+    border-color: #c5cdd8;
+    box-shadow: var(--vlu-shadow);
+  }
+  .public-site :where(.community-feed-post, .member-profile-hero):hover {
+    border-color: #c5cdd8;
+  }
+  .public-site :where(.button-primary, .header-card):hover {
+    box-shadow: 0 6px 16px #8f112524;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .public-site
+    :where(
+      .home-story:hover .home-story-image img,
+      .event-card:hover .event-card-photo img,
+      .featured-news-card:hover img,
+      .news-editorial-card:hover .news-editorial-image img,
+      .news-editorial-lead:hover img,
+      .community-banner:hover .community-banner-visual img
+    ) {
+    transform: scale(1.035);
+  }
+  .public-site
+    :where(
+      .home-story:hover .home-story-arrow,
+      .event-card:hover .event-card-arrow,
+      .community-discover-link:hover > span,
+      .member-related-all:hover > svg,
+      .network-side-story > a:hover svg,
+      .community-profile-link:hover > span
+    ) {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 960px) {
+  html:has(.public-site) {
+    scroll-padding-top: 92px;
+  }
+  .site-utility {
+    display: none;
+  }
+  .public-site .site-header {
+    position: sticky;
+    top: 0;
+  }
+  .public-site .header-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+    min-height: 76px;
+    padding-block: 12px;
+  }
+  .public-site .header-inner > .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .public-site .header-card {
+    grid-column: 3;
+    grid-row: 1;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .public-menu-toggle {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--vlu-border);
+    border-radius: 8px;
+    background: white;
+    color: var(--navy);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .public-site .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: auto;
+    grid-row: auto;
+    align-content: start;
+    gap: 0;
+    height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px var(--gutter) 40px;
+    margin: 0;
+    border: 1px solid var(--vlu-border);
+    border-radius: 0;
+    background: white;
+    box-shadow: 0 16px 40px #192b401a;
+  }
+  .public-site .main-nav[data-open="true"] {
+    display: grid;
+  }
+  .public-site .main-nav a {
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--vlu-border);
+    border-radius: 0;
+    font-size: 16px;
+    text-align: left;
+  }
+  .public-nav-intro {
+    display: block;
+    padding: 8px 12px 24px;
+  }
+  .public-nav-intro > span {
+    color: var(--red);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .public-nav-intro > p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .public-nav-chevron {
+    display: block;
+    flex-shrink: 0;
+    color: var(--red);
+  }
+  .public-site .main-nav a[aria-current] {
+    background: #fbeef0;
+  }
+  .public-site .main-nav a::after {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 4px;
+  }
+  .header-actions .header-card {
+    display: none;
+  }
+  .alumni-card-information {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .public-site .footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .public-site .header-inner {
+    gap: 8px;
+  }
+  .public-site .header-inner .university-logo {
+    width: clamp(116px, 37vw, 144px);
+  }
+  .public-menu-toggle {
+    width: 44px;
+    padding: 8px;
+  }
+  .public-menu-toggle > span {
+    display: none;
+  }
+  .public-site .header-card {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site *,
+  .public-site *::before,
+  .public-site *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: Honor reduced motion over page-specific animation rules. */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Honor reduced motion over page-specific animation rules. */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Honor reduced motion over page-specific transition rules. */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Honor reduced motion over page-specific scrolling rules. */
+    scroll-behavior: auto !important;
+  }
+}

@@ -11,28 +11,36 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "setup": "npm ci && node scripts/setup.mjs",
-    "dev": "node scripts/dev.mjs",
-    "admin": "node scripts/admin.mjs",
+    "setup": "npm ci && node scripts/cai-dat-du-an.mjs",
+    "dev": "node scripts/chay-phat-trien.mjs",
+    "admin": "node scripts/chay-quan-tri.mjs",
     "lint": "biome check",
     "typecheck": "npm run typecheck --workspaces",
     "format": "biome format --write",
     "test": "npm test --workspace @alumni/backend",
-    "check": "node scripts/check.mjs",
-    "test:smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
-    "local:accounts": "node scripts/local-accounts.mjs",
+    "check": "node scripts/kiem-tra-toan-bo.mjs",
+    "test:smoke": "node --env-file-if-exists=.env scripts/kiem-tra-luong-chinh.mjs",
+    "local:accounts": "node scripts/tai-khoan-thu-nghiem.mjs",
     "build": "npm run build --workspaces",
     "start": "docker compose up --build --wait",
     "run": "npm start",
-    "deploy": "bash deploy/deploy.sh",
-    "rollback": "bash deploy/rollback.sh",
-    "clean": "node scripts/clean.mjs",
+    "deploy": "bash deploy/trien-khai.sh",
+    "rollback": "bash deploy/khoi-phuc-phien-ban.sh",
+    "clean": "node scripts/don-ban-sinh-tu-dong.mjs",
     "db:migrate": "docker compose run --rm migrate",
-    "db:seed": "docker compose run --rm migrate node apps/backend/dist/scripts/seed.js",
-    "demo:seed": "node --env-file=.env apps/backend/scripts/seed.ts",
-    "audit": "npm audit --audit-level=high"
+    "cloud:migrate": "node --env-file=.env.cloud-migration apps/backend/scripts/cap-nhat-cau-truc-du-lieu.ts",
+    "cloud:verify-db": "node --env-file=.env.cloud-runtime scripts/kiem-tra-database-cloud.mjs",
+    "cloud:check-local": "node scripts/kiem-tra-cloud-docker.mjs",
+    "cloud:seed-demo": "node --env-file=.env.cloud-runtime scripts/nap-demo-cloud.mjs",
+    "db:seed": "docker compose run --rm migrate node apps/backend/dist/scripts/tao-du-lieu-mau.js",
+    "demo:seed": "node --env-file=.env apps/backend/scripts/tao-du-lieu-mau.ts",
+    "audit": "npm audit --audit-level=high",
+    "test:community": "node scripts/kiem-tra-cong-dong.mjs",
+    "demo:community": "node --env-file=.env apps/backend/scripts/tao-mau-cong-dong.ts",
+    "demo:career": "node --env-file=.env apps/backend/scripts/tao-mau-viec-lam.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8"
+    "@biomejs/biome": "2.6.8",
+    "@playwright/test": "^1.65.1"
   }
 }

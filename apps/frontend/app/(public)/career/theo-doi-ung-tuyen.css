@@ -1,0 +1,572 @@
+/* HƯỚNG DẪN SỬA: Theo dõi tiến độ ứng tuyển và thông báo liên quan.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+/* Dùng chung ngôn ngữ hiển thị với trang đã lưu; tiến độ lấy từ dữ liệu tuyển dụng. */
+.tracking-list {
+  display: grid;
+  gap: 14px;
+}
+.tracking-filters,
+.alert-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tracking-filters button,
+.tracking-summary button,
+.tracking-summary select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #e3e4ec;
+  border-radius: 7px;
+  background: white;
+  color: #232943;
+  font-size: 14px;
+}
+.tracking-filters [aria-pressed="true"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+.tracking-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 13px;
+}
+.tracking-summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tracking-summary button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tracking-summary strong {
+  color: #c71633;
+}
+.tracking-application,
+.career-notice,
+.tracking-overview,
+.alert-preferences {
+  border: 1px solid #e6e6ee;
+  border-radius: 12px;
+  background: #ffffffd9;
+  box-shadow: 0 4px 10px #1c224706;
+}
+.tracking-application {
+  padding: 18px;
+}
+.tracking-application > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tracking-application :where(header) > div {
+  flex: 1;
+  min-width: 0;
+}
+.tracking-application .company-mark {
+  width: 44px;
+  height: 44px;
+  font-size: 17px;
+}
+.tracking-application .company-mark--vlu img {
+  width: 177px;
+  height: 44px;
+}
+.tracking-application h2,
+.career-notice h2 {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.tracking-application :where(header) p {
+  margin-top: 4px;
+  color: #62697c;
+  font-size: 12px;
+}
+.tracking-application time {
+  display: block;
+  color: #62697c;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.tracking-application time svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.tracking-status {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.status-pending {
+  background: #e8ecff;
+  color: #3853bf;
+}
+.status-viewed {
+  background: #f0e7ff;
+  color: #6b3fa1;
+}
+.status-interview,
+.note-interview {
+  background: #fff5df;
+  color: #966018;
+}
+.status-accepted,
+.note-accepted {
+  background: #e5f8e8;
+  color: #28743b;
+}
+.status-rejected,
+.note-rejected {
+  background: #ffeaee;
+  color: #bf203a;
+}
+.tracking-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 14px;
+}
+.tracking-progress li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: #797e8c;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.tracking-progress li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: #dedfe5;
+}
+.tracking-progress li:first-child::before {
+  display: none;
+}
+.tracking-progress :where(li) > span {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #d4d6df;
+  border-radius: 50%;
+  background: white;
+}
+.tracking-progress .is-complete {
+  color: #c91d36;
+  font-weight: 600;
+}
+.tracking-progress .is-complete::before {
+  background: #db1a35;
+}
+.tracking-progress :where(.is-complete) > span {
+  border-color: #db1a35;
+}
+.tracking-note {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  padding: 9px 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.tracking-application footer,
+.career-notice footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tracking-application footer > :is(a, button),
+.career-notice footer > :is(a, button),
+.alert-preferences button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #f0a5b2;
+  border-radius: 7px;
+  background: white;
+  color: #ce1734;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tracking-application footer svg,
+.career-notice footer svg {
+  width: 15px;
+  height: 15px;
+}
+.tracking-application .tracking-cv {
+  flex-basis: 100%;
+  justify-content: start;
+  border: 0;
+  background: transparent;
+  color: #62697c;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.tracking-contact-note {
+  color: #777e8e;
+  font-size: 11px;
+}
+.tracking-application :where(footer) .tracking-primary,
+.alert-preferences .tracking-primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+.tracking-overview {
+  padding: 16px;
+}
+.tracking-overview h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.tracking-overview h2 svg {
+  color: var(--red);
+}
+.tracking-overview button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
+  text-align: left;
+}
+.tracking-overview strong {
+  color: var(--red);
+}
+.tracking-overview [aria-pressed="true"] {
+  background: #fff0f3;
+}
+.alerts-workspace {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+.alert-preferences {
+  padding: 20px;
+  margin-bottom: 22px;
+  background: linear-gradient(120deg, #fff 65%, #fff2f5);
+}
+.alert-preferences header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.alert-preferences header > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #ffe6ec;
+  color: #d71637;
+}
+.alert-preferences header > div {
+  flex: 1;
+}
+.alert-preferences h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.alert-preferences :where(header) p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 3px;
+  color: #657085;
+}
+.alert-preferences header > svg {
+  width: 48px;
+  height: 48px;
+  color: #e1183a;
+}
+.alert-preferences form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.alert-preferences label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e4e5ed;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.alert-preferences select {
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  border: 0;
+  background: white;
+  color: #667086;
+  font-size: 16px;
+}
+.alert-preferences small {
+  grid-column: span 3;
+  color: #7c8392;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.alert-preferences button {
+  min-height: 44px;
+}
+.alert-tabs {
+  justify-content: space-between;
+  border-bottom: 1px solid #e6e7ee;
+  gap: 0;
+}
+.alert-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #333b54;
+  font-size: 12px;
+}
+.alert-tabs [aria-pressed="true"] {
+  color: #d61937;
+  border-bottom-color: #d61937;
+}
+.career-notice {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 130px;
+  gap: 14px;
+  padding: 18px;
+}
+.career-notice.is-unread {
+  background: #fff1f5;
+  border-color: #f8dfe6;
+}
+.career-notice.is-unread h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #de1b3b;
+  vertical-align: middle;
+}
+.notice-icon {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #ffe4eb;
+  color: #dc1e40;
+}
+.notice-icon .company-mark {
+  width: 42px;
+  height: 42px;
+  font-size: 16px;
+}
+.notice-icon .company-mark--vlu img {
+  width: 170px;
+  height: 42px;
+}
+.notice-system {
+  background: #ececff;
+  color: #494f99;
+}
+.notice-views {
+  background: #e5efff;
+  color: #30689d;
+}
+.career-notice p {
+  margin: 5px 0 10px;
+  color: #566077;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.career-notice aside {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: 8px;
+  text-align: right;
+  color: #788095;
+  font-size: 10px;
+}
+.career-notice aside button {
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: #c31938;
+  font-size: 10px;
+}
+.career-notice aside span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.career-notice aside svg {
+  width: 13px;
+  height: 13px;
+}
+.career-tracking-page :is(a, button):focus-visible {
+  outline: 3px solid #ed9aac;
+  outline-offset: 3px;
+}
+.tracking-application footer :is(a, button):hover,
+.career-notice footer :is(a, button):hover {
+  background: #fff0f4;
+  color: #a41530;
+}
+.career-tracking-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 1180px) {
+  .tracking-overview {
+    grid-column: 2;
+  }
+  .alert-preferences form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .alert-preferences small {
+    grid-column: auto;
+  }
+  .tracking-application header {
+    flex-wrap: wrap;
+  }
+  .tracking-status {
+    margin-left: auto;
+  }
+}
+@media (max-width: 760px) {
+  .alerts-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tracking-overview {
+    grid-column: auto;
+  }
+  .tracking-application {
+    padding: 16px 12px;
+  }
+  .tracking-application :where(header) > div {
+    flex-basis: calc(100% - 60px);
+  }
+  .tracking-application time {
+    flex: 1;
+  }
+  .tracking-progress {
+    margin-block: 20px 16px;
+  }
+  .tracking-progress li {
+    padding-inline: 3px;
+    font-size: 9px;
+  }
+  .tracking-application footer > :is(a, button) {
+    min-height: 42px;
+    flex: 1;
+  }
+  .alert-preferences {
+    padding: 16px;
+  }
+  .alert-preferences h2 {
+    font-size: 16px;
+  }
+  .alert-preferences header > svg {
+    display: none;
+  }
+  .alert-preferences select {
+    font-size: 16px;
+  }
+  .alert-preferences form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .alert-preferences small,
+  .alert-preferences button {
+    grid-column: 1 / -1;
+  }
+  .alert-tabs button {
+    flex: 1 1 50%;
+    justify-content: center;
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .career-notice {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .notice-icon {
+    width: 36px;
+    height: 40px;
+  }
+  .notice-icon .company-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+  .notice-icon .company-mark--vlu img {
+    width: 137px;
+    height: 34px;
+  }
+  .career-notice h2 {
+    font-size: 14px;
+  }
+  .career-notice aside {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .career-notice footer :is(a, button) {
+    min-height: 44px;
+  }
+  .tracking-summary > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -1,9 +1,13 @@
+/**
+ * VAI TRÒ: Danh sách URL cho công cụ tìm kiếm trong khu vực ..
+ * CÁCH ĐỌC: Đọc các hàm export bên dưới để tìm điểm gọi; giữ nguyên tên trường API khi chỉ chỉnh giao diện.
+ */
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
-import { type Event, readBackend } from "../lib/backend";
-import type { NewsItem } from "../lib/news";
-import { publicNavigation } from "../lib/public-pages";
-import { indexedSiteOrigin } from "../lib/seo";
+import { publicNavigation } from "../lib/danh-muc-trang-cong-khai";
+import { type Event, readBackend } from "../lib/ket-noi-may-chu";
+import type { NewsItem } from "../lib/tin-tuc";
+import { indexedSiteOrigin } from "../lib/toi-uu-tim-kiem";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
@@ -22,7 +26,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   return [
     { url: `${origin}/` },
-    ...publicNavigation.map(({ href }) => ({ url: `${origin}${href}` })),
+    ...publicNavigation
+      .filter(({ href }) => !href.includes("#"))
+      .map(({ href }) => ({ url: `${origin}${href}` })),
     ...news.map(({ slug }) => ({ url: `${origin}/news/${slug}` })),
     ...events.map(({ slug }) => ({ url: `${origin}/events/${slug}` })),
   ];

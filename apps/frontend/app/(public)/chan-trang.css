@@ -1,0 +1,195 @@
+/* Nguồn kiểu dáng duy nhất cho footer công khai; không ghi đè theo từng trang. */
+.public-site .site-footer.vlu-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 32px;
+  font-family: var(--font-body);
+  border-top: 2px solid #e02c46;
+  background: linear-gradient(108deg, #9d1635 0%, #730e28 44%, #520b25 100%);
+  color: white;
+}
+.public-site .vlu-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 260px;
+  left: -280px;
+  top: -110px;
+  transform: rotate(-32deg);
+  border-radius: 50%;
+  border: 36px solid #d6274a70;
+  box-shadow: 0 0 0 26px #b8143430;
+}
+.public-site .vlu-footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 90%;
+  height: 70px;
+  right: -10%;
+  bottom: -46px;
+  border-top: 12px solid #d72a4960;
+  transform: rotate(-5deg);
+  border-radius: 50%;
+}
+.public-site .vlu-footer .footer-inner {
+  position: relative;
+  display: grid;
+  margin-inline: auto;
+  width: min(1280px, 86.6%);
+  grid-template-columns: 1.2fr 1fr 1fr 1.7fr;
+  gap: 32px;
+  padding-block: 14px;
+  min-height: 110px;
+}
+.public-site .vlu-footer .footer-identity {
+  min-width: 0;
+}
+.public-site .vlu-footer .footer-brand {
+  display: inline-flex;
+  padding: 0;
+  background: transparent;
+}
+.public-site .vlu-footer .university-logo {
+  width: clamp(130px, 13vw, 164px);
+  height: auto;
+  filter: grayscale(1) invert(1) brightness(4);
+  mix-blend-mode: screen;
+}
+.public-site .vlu-footer .footer-identity p {
+  margin-top: 10px;
+  max-width: 240px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: white;
+}
+.public-site .vlu-footer :is(.footer-links, .footer-connect) {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+  gap: 2px;
+}
+.public-site .vlu-footer :is(.footer-links, .footer-connect) > strong {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+.public-site .vlu-footer .footer-links a {
+  position: relative;
+  padding: 0 0 0 10px;
+  min-height: 14px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.public-site .vlu-footer .footer-links a::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  font-size: 7px;
+}
+.public-site .vlu-footer .footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.public-site .vlu-footer .footer-connect > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.public-site .vlu-footer .footer-connect > div a {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+  color: white;
+}
+.public-site .vlu-footer .footer-connect svg {
+  width: 20px;
+  height: 20px;
+}
+.public-site .vlu-footer .footer-university {
+  display: inline-block;
+  margin-top: 12px;
+  color: white;
+  font-size: 11px;
+  text-decoration: none;
+}
+.public-site .vlu-footer .footer-connect a:hover {
+  opacity: 0.8;
+}
+.public-site .vlu-footer .vlu-footer-building {
+  position: absolute;
+  z-index: -1;
+  right: 2%;
+  bottom: 0;
+  width: 340px;
+  height: 150px;
+  color: #f2bec8;
+  opacity: 0.26;
+  pointer-events: none;
+}
+@media (max-width: 960px) {
+  .public-site .vlu-footer .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: 28px;
+    width: calc(100% - 40px);
+  }
+  .public-site .vlu-footer .footer-connect > div a {
+    width: 44px;
+    height: 44px;
+  }
+  .public-site .vlu-footer nav.footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .public-site .vlu-footer .footer-links a::before {
+    top: 16px;
+  }
+  .public-site .vlu-footer .footer-connect > div {
+    gap: 0;
+  }
+  .public-site .vlu-footer .vlu-footer-building {
+    width: 300px;
+    opacity: 0.15;
+  }
+}
+@media (max-width: 520px) {
+  .public-site .vlu-footer .footer-inner {
+    gap: 24px 16px;
+  }
+  .public-site .vlu-footer .footer-identity {
+    grid-column: 1 / -1;
+  }
+  .public-site .vlu-footer .footer-connect {
+    grid-column: 1 / -1;
+  }
+  .public-site .vlu-footer .footer-identity p {
+    max-width: none;
+  }
+  .public-site .vlu-footer .footer-identity p br {
+    display: none;
+  }
+}
+
+.public-site .vlu-footer .footer-social-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

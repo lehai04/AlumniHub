@@ -1,0 +1,90 @@
+.profile-community-posts.community-hub {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  min-width: 0;
+  width: 100%;
+  margin-inline: auto;
+  padding: 0;
+}
+.profile-posts-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.profile-posts-heading h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+.profile-posts-heading > a,
+.profile-post-review a,
+.profile-post-pagination a {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.profile-posts-heading > a:hover,
+.profile-post-review a:hover,
+.profile-post-pagination a:hover {
+  text-decoration: underline;
+}
+.profile-post-entry {
+  min-width: 0;
+}
+.profile-community-posts .community-feed-post {
+  padding: 20px;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 3px #17204a08;
+}
+.profile-community-posts .community-feed-post > header > div {
+  min-width: 0;
+}
+.profile-community-posts .community-post-actions {
+  justify-content: space-between;
+}
+.profile-community-posts .community-media {
+  margin-inline: -20px;
+  gap: 3px;
+}
+.profile-community-posts .community-media :is(img, video) {
+  max-height: 600px;
+  border-radius: 0;
+  background: #f1f3f5;
+}
+.profile-post-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border: 1px solid #eadcc0;
+  border-radius: 10px;
+  background: #fff9ed;
+  color: #77581e;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .profile-posts-heading {
+    padding: 16px;
+  }
+  .profile-posts-heading h3 {
+    font-size: 18px;
+  }
+  .profile-community-posts .community-feed-post {
+    padding: 16px;
+  }
+  .profile-community-posts .community-media {
+    margin-inline: -16px;
+  }
+}

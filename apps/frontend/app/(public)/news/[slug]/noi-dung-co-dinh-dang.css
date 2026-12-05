@@ -1,0 +1,66 @@
+/* HƯỚNG DẪN SỬA: Kiểu trình bày nội dung bài viết có định dạng.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.article-rich-body.news-body {
+  white-space: normal;
+  overflow-x: auto;
+}
+.article-rich-body :is(p, div, blockquote, pre, ul, ol, table, figure) {
+  margin-block: 0 1em;
+}
+.article-rich-body :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.3em 0.6em;
+  color: inherit;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.article-rich-body h1 {
+  font-size: 2em;
+}
+.article-rich-body h2 {
+  font-size: 1.6em;
+}
+.article-rich-body h3 {
+  font-size: 1.3em;
+}
+.article-rich-body :is(ul, ol) {
+  padding-left: 1.6em;
+}
+.article-rich-body a {
+  color: #b71430;
+  text-decoration: underline;
+}
+.article-rich-body img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+.article-rich-body figure {
+  max-width: 100%;
+}
+.article-rich-body figcaption {
+  font-size: 0.85em;
+  color: var(--muted);
+  text-align: center;
+}
+.article-rich-body table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+.article-rich-body :is(th, td) {
+  border: 1px solid #c9cdd7;
+  padding: 0.5em 0.7em;
+  min-width: 2em;
+  vertical-align: top;
+}
+.article-rich-body blockquote {
+  padding-left: 1em;
+  border-left: 3px solid #d72134;
+}
+.article-rich-body pre {
+  white-space: pre-wrap;
+  background: #f5f6f8;
+  padding: 1em;
+}

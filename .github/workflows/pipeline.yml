@@ -95,7 +95,7 @@ jobs:
           RUNTIME_ENV_FILE: /etc/alumni-hub/runtime.env
           MIGRATION_ENV_FILE: /etc/alumni-hub/migration.env
           RELEASE_STATE_DIR: /var/lib/alumni-hub/releases
-        run: bash deploy/deploy.sh "$IMAGE"
+        run: bash deploy/trien-khai.sh "$IMAGE"
 
   # Sau khi được duyệt, triển khai lên production đúng image đã kiểm tra trên staging.
   production:
@@ -118,4 +118,4 @@ jobs:
           RUNTIME_ENV_FILE: /etc/alumni-hub/runtime.env
           MIGRATION_ENV_FILE: /etc/alumni-hub/migration.env
           RELEASE_STATE_DIR: /var/lib/alumni-hub/releases
-        run: bash deploy/deploy.sh "$IMAGE"
+        run: bash deploy/trien-khai.sh "$IMAGE"

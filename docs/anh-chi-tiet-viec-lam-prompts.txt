@@ -1,0 +1,11 @@
+Ảnh minh họa trang chi tiết việc làm
+Công cụ: built-in image_gen; không dùng CLI.
+Tham chiếu: ảnh giao diện do người dùng cung cấp (codex-clipboard-af8ce615-59da-4a94-a826-b078961f333d.png).
+
+Đầu ra 1: apps/frontend/public/images/viec-lam/banner-chi-tiet-vlu.png
+Prompt:
+Use case: compositing. Create one clean photographic asset for a website hero, matching ONLY the campus photograph visible in the upper right of the provided UI reference. Do not recreate the UI. Output a landscape 3:2 photo: modern five-story white and gray university building with a red roof trim, large glass windows, a large red Van Lang shield with white angular bird attached on the facade near the right; blue sky with scattered white clouds, a leafy green tree in front, sunlight, realistic architectural photography. Match the reference building and perspective as closely as possible. Frame the building in the right two thirds and provide a light sky/tree-filled left third, suitable for later CSS white fading. No interface, no text, no buttons, no cards, no captions, no burgundy graphic ribbons (these will be done in CSS). This is a separate illustrative campus image, not a hiring company photo. Save the image asset to a local file if supported and include its local path in output_hint.
+
+Đầu ra 2: apps/frontend/public/images/viec-lam/van-phong-minh-hoa.png
+Prompt:
+Use case: photorealistic-natural. Generate a standalone ultra-wide 4:1 photographic illustration of a modern technology office lobby, closely matching ONLY the small office photo in the employer sidebar in the provided UI reference: glass partitions, dark metal frames, large leafy plants, contemporary chairs, polished floor, warm burgundy/red accent wall on the left, bright daylight from tall windows on the right. No company logos or company name, no text, no people, no interface, no cards or buttons. This asset will be labeled as an illustrative workplace and must not claim to depict an actual employer's premises. Crop like a wide panoramic architectural photograph, crisp and natural. Include the saved local file path in output_hint.

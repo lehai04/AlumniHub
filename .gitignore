@@ -16,3 +16,9 @@ backups/
 *.log
 .DS_Store
 artifacts/
+output/
+scripts/.tmp-*
+
+.next-qa/
+.next-check/
+.local/

@@ -1,0 +1,742 @@
+/* HƯỚNG DẪN SỬA: Bố cục danh bạ và hồ sơ thành viên cộng đồng.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.network-page-heading {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+.network-page-heading > p {
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+.network-page-heading h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+.network-page-heading > span {
+  color: var(--muted);
+  font-size: 15px;
+}
+.network-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.network-main,
+.network-sidebar {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.network-side-panel {
+  padding: 20px 12px 12px;
+}
+.network-side-panel h2 {
+  padding: 0 8px 16px;
+}
+.network-side-panel nav {
+  display: grid;
+  gap: 4px;
+}
+.network-side-panel a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.network-side-panel a[aria-current],
+.network-side-panel a:hover {
+  background: var(--paper);
+  color: var(--navy);
+}
+.network-side-panel a[aria-current] {
+  font-weight: 600;
+}
+.network-side-story {
+  padding-bottom: 20px;
+}
+.network-side-photo {
+  height: 112px;
+  background:
+    #e2e8ee url("/images/cong-dong/anh-bia-the-thanh-vien.jpg") center / cover;
+  margin-bottom: 20px;
+}
+.network-side-story h2,
+.network-side-story p,
+.network-side-story > a {
+  margin-inline: 20px;
+}
+.network-side-story p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+.network-side-story > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--red-dark);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+.network-search-panel {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+.network-search-panel h2 {
+  font-size: 20px;
+}
+.network-search-panel p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.network-search > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.network-search > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f9fb;
+}
+.network-search input[name="q"] {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  padding: 8px 0;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+}
+.network-search .button {
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: 14px;
+  padding: 8px 20px;
+  font-weight: 600;
+}
+.network-query {
+  overflow-wrap: anywhere;
+}
+.network-query a {
+  margin-left: 12px;
+  color: var(--red-dark);
+}
+.network-invitations {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.network-invitations > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.network-invitation-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #edf1f5;
+  color: #425b76;
+}
+.network-invitations p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.network-invitations > a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 500;
+}
+.network-results-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.network-results-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.network-results-heading > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.network-member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.network-member-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+  text-align: center;
+}
+.network-member-cover {
+  width: calc(100% + 40px);
+  height: 72px;
+  background:
+    #e1e8ef url("/images/cong-dong/anh-bia-the-thanh-vien.jpg") center 40% /
+    cover;
+}
+.network-member-avatar-link {
+  border-radius: 50%;
+  margin-top: -36px;
+  position: relative;
+  text-decoration: none;
+}
+.member-identity {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 4px solid white;
+  border-radius: 50%;
+  background: #e9eff5;
+  color: #334e6b;
+  font-size: 24px;
+  font-weight: 600;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.member-identity img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.network-member-info {
+  padding-top: 12px;
+  flex: 1;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.network-member-info h3 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.network-member-info :where(h3) a {
+  text-decoration: none;
+}
+.network-member-info :where(h3) a:hover {
+  text-decoration: underline;
+}
+.network-member-headline {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.network-member-school {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.network-member-school svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.network-member-location {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.member-actions .button {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  border-radius: 20px;
+}
+.network-member-card .member-actions {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  margin-top: 20px;
+}
+.network-member-card .member-actions > .community-action,
+.network-member-card .member-actions .button {
+  width: 100%;
+}
+.member-actions > .community-action:first-child > .button {
+  color: var(--red-dark);
+  border-color: #e7b2ba;
+}
+.network-member-card
+  .member-actions
+  > .community-action:nth-child(2)
+  > .button {
+  border: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
+.member-actions .button:hover {
+  background: var(--paper);
+}
+.member-pending {
+  font-size: 12px;
+  color: var(--muted);
+  width: 100%;
+}
+.network-no-results {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.network-no-results > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+}
+.network-no-results h3 {
+  font-size: 19px;
+}
+.network-no-results p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.network-no-results a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--red-dark);
+}
+.member-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  gap: 24px;
+  align-items: start;
+}
+.member-profile-main,
+.member-profile-sidebar {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.member-profile-hero {
+  overflow: visible;
+}
+.member-profile-cover {
+  height: 208px;
+  position: relative;
+  overflow: hidden;
+  background: #dde6ee;
+  border-radius: 12px 12px 0 0;
+}
+.member-profile-cover img {
+  object-fit: cover;
+  object-position: center 40%;
+}
+.member-profile-intro {
+  position: relative;
+  padding: 0 32px 28px;
+}
+.member-profile-intro > .member-identity {
+  width: 128px;
+  height: 128px;
+  font-size: 40px;
+  border-width: 5px;
+  margin-top: -64px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.member-profile-label {
+  color: var(--red-dark);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.member-profile-intro h1 {
+  font-size: clamp(26px, 2.7vw, 34px);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+.member-profile-headline {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.member-profile-school,
+.member-profile-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.member-profile-location {
+  margin-top: 8px;
+}
+.member-profile-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.member-profile-counts strong {
+  color: var(--navy);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.member-profile-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+}
+.member-contact {
+  position: relative;
+}
+.member-contact > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  list-style: none;
+}
+.member-contact > summary::-webkit-details-marker {
+  display: none;
+}
+.member-contact > div {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  gap: 12px;
+  z-index: 3;
+  width: 300px;
+  max-width: calc(100vw - 80px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 8px 24px #1c2c4214;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.member-contact h2 {
+  font-size: 16px;
+}
+.member-contact a {
+  color: var(--red-dark);
+}
+.member-profile-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 16px 32px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+}
+.member-profile-jump a {
+  text-decoration: none;
+  color: var(--muted);
+}
+.member-profile-jump a:hover {
+  color: var(--red-dark);
+}
+.member-profile-section {
+  padding: 28px 32px;
+  display: grid;
+  gap: 20px;
+  scroll-margin-top: 112px;
+}
+.member-profile-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+}
+.member-profile-section h2 > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #edf1f5;
+  border-radius: 8px;
+  color: #49627d;
+}
+.member-profile-section .community-copy {
+  color: #455263;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.member-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.member-skills li {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.member-activity {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 112px;
+}
+.member-activity-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 0;
+}
+.member-activity-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.member-activity-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.member-activity-heading > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red-dark);
+  font-size: 13px;
+}
+.member-activity > h3 {
+  font-size: 15px;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.member-activity-empty {
+  padding: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.member-related,
+.member-profile-community {
+  padding: 24px;
+}
+.member-related-person {
+  display: flex;
+  gap: 12px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.member-related-person .member-identity {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  font-size: 16px;
+}
+.member-related-person > span:last-child {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.member-related-person strong {
+  font-weight: 600;
+}
+.member-related-person > span > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.member-related-person small {
+  color: var(--red-dark);
+  font-size: 12px;
+}
+.member-related-all,
+.member-profile-community a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 20px;
+  text-decoration: none;
+}
+.member-profile-community > svg {
+  width: 32px;
+  height: 32px;
+  color: #506b88;
+  margin-bottom: 16px;
+}
+.member-profile-community p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+@media (max-width: 1150px) {
+  .network-layout {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  .network-member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .member-profile-layout {
+    grid-template-columns: minmax(0, 1fr) 248px;
+  }
+}
+@media (max-width: 900px) {
+  .network-invitations {
+    flex-wrap: wrap;
+  }
+  .member-profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .member-profile-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .network-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .network-sidebar {
+    display: none;
+  }
+  .network-main {
+    gap: 20px;
+  }
+  .member-profile-section,
+  .member-profile-intro {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .network-member-grid,
+  .member-profile-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .network-search-panel,
+  .network-invitations {
+    padding: 20px;
+  }
+  .network-search > div {
+    flex-wrap: wrap;
+    padding: 8px;
+    gap: 8px;
+  }
+  .network-search input[name="q"] {
+    flex: 1;
+    width: auto;
+  }
+  .network-search .button {
+    width: 100%;
+  }
+  .network-results-heading {
+    flex-wrap: wrap;
+  }
+  .network-results-heading h2 {
+    font-size: 18px;
+  }
+  .member-profile-cover {
+    height: 144px;
+  }
+  .member-profile-intro {
+    padding: 0 20px 24px;
+  }
+  .member-profile-intro > .member-identity {
+    width: 96px;
+    height: 96px;
+    margin-top: -48px;
+    font-size: 30px;
+  }
+  .member-profile-headline {
+    font-size: 16px;
+  }
+  .member-profile-section {
+    padding: 24px 20px;
+  }
+  .member-profile-jump {
+    padding: 16px 20px;
+    gap: 12px 20px;
+    font-size: 13px;
+  }
+  .member-profile-school {
+    align-items: flex-start;
+  }
+  .member-profile-school svg,
+  .member-profile-location svg {
+    flex-shrink: 0;
+  }
+  .member-contact {
+    width: 100%;
+  }
+  .member-contact > div {
+    width: 100%;
+    max-width: 100%;
+  }
+  .member-activity-heading {
+    flex-wrap: wrap;
+  }
+}

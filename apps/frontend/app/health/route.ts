@@ -1,4 +1,8 @@
-import { backendRequest } from "../../lib/backend";
+/**
+ * VAI TRÒ: Điểm tiếp nhận yêu cầu HTTP trong khu vực health.
+ * CÁCH ĐỌC: Đọc các hàm export bên dưới để tìm điểm gọi; giữ nguyên tên trường API khi chỉ chỉnh giao diện.
+ */
+import { backendRequest } from "../../lib/ket-noi-may-chu";
 
 export async function GET() {
   try {

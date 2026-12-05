@@ -1,0 +1,211 @@
+/* HƯỚNG DẪN SỬA: Giao diện biên tập nội dung tin tức.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.news-admin-page > p {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+.news-publisher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.news-edit-form {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+}
+.news-edit-form fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+}
+.news-edit-form legend {
+  padding-inline: 8px;
+  font-weight: 650;
+  color: var(--navy);
+}
+.news-edit-form label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.news-edit-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #ccd4df;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+.news-edit-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.news-edit-form small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.news-edit-form .news-tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.news-edit-form .news-tag-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #dce2ea;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.news-edit-form .news-tag-options input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--red);
+}
+.news-publish-actions {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  background: #fff;
+}
+.news-publish-actions > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.news-publish-actions output {
+  font-size: 14px;
+}
+.news-draft-preview {
+  min-width: 0;
+  position: sticky;
+  top: 24px;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.news-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e9ef;
+  background: #f7f9fb;
+}
+.news-preview-toolbar h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.news-preview-toolbar > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.news-draft-preview > article {
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.news-draft-preview .news-preview-eyebrow {
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--red);
+}
+.news-draft-preview h3 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.news-preview-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-block: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.news-preview-byline strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+.news-draft-preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.news-draft-preview .news-preview-lead {
+  margin-block: 24px 20px;
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.news-preview-body {
+  margin-top: 24px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.news-preview-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 6px;
+  color: var(--navy);
+  font-size: 13px;
+}
+.news-preview-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.news-preview-tags span {
+  padding: 4px 8px;
+  border: 1px solid #dce2ea;
+  border-radius: 5px;
+  color: var(--navy);
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .news-publisher {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .news-draft-preview {
+    position: static;
+  }
+}
+@media (max-width: 500px) {
+  .news-edit-form fieldset,
+  .news-publish-actions {
+    padding: 16px;
+  }
+  .news-draft-preview > article {
+    padding: 16px;
+  }
+  .news-preview-toolbar {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+}

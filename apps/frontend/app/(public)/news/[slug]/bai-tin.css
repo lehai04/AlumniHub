@@ -1,0 +1,377 @@
+/* HƯỚNG DẪN SỬA: Kiểu trình bày trang chi tiết bài tin.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.public-main:has(> .news-detail) {
+  width: 100%;
+}
+.news-detail.article-detail {
+  width: min(1360px, calc(100% - 2 * var(--gutter)));
+  padding-block: clamp(24px, 3vw, 40px) 48px;
+}
+.news-detail .article-heading {
+  padding-block: 0 24px;
+}
+.news-detail .article-heading .eyebrow {
+  display: inline-block;
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+.news-detail .article-heading h1 {
+  margin: 0;
+  max-width: 1100px;
+  font-size: clamp(26px, 2.35vw, 36px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.news-detail .article-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: 24px;
+}
+.news-detail .article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+}
+.news-detail .article-byline > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.news-detail .article-byline dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.news-detail .article-byline dt svg {
+  flex-shrink: 0;
+  color: var(--red);
+  align-self: center;
+}
+.news-detail .article-byline dd {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.news-detail .article-byline time {
+  color: inherit;
+  font-size: inherit;
+}
+.news-detail .article-share {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.news-detail .article-share-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.news-detail .article-share-buttons {
+  display: flex;
+  gap: 10px;
+}
+.news-detail .article-share-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d8dce5;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    color 160ms ease-out,
+    border-color 160ms ease-out;
+}
+.news-detail .article-share-buttons button:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+.news-detail .article-linkedin {
+  font-weight: 600;
+  font-size: 16px;
+}
+.news-detail .article-share-status {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.news-detail .article-share-status:empty {
+  display: none;
+}
+.news-detail .article-share-manual {
+  flex-basis: 100%;
+  min-width: 0;
+  width: 100%;
+  margin-top: 4px;
+}
+.news-detail .article-cover {
+  height: clamp(240px, 32vw, 480px);
+  max-height: none;
+  aspect-ratio: auto;
+  display: block;
+  border-radius: 18px;
+}
+.news-detail .article-columns {
+  width: 100%;
+  max-width: 1200px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  grid-template-columns: minmax(0, 760px) minmax(280px, 360px);
+  gap: clamp(28px, 3vw, 48px);
+}
+.news-detail .article-body {
+  font-size: 18px;
+  line-height: 1.8;
+}
+.news-detail .article-lead {
+  margin: 0 0 28px;
+  border-left: 4px solid var(--red);
+  padding-left: 20px;
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.65;
+}
+.news-detail .recent-news {
+  position: sticky;
+  top: 136px;
+  min-width: 0;
+}
+.news-detail .recent-news h2 {
+  position: relative;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border: 0;
+  font-size: clamp(24px, 2vw, 28px);
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: -0.025em;
+}
+.news-detail .recent-news h2::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--red);
+  content: "";
+}
+.article-recent-list {
+  display: grid;
+  gap: 10px;
+}
+.article-recent-card {
+  border: 1px solid #e8e9ef;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px #18203a06;
+}
+.article-recent-card > a {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 10px;
+  color: var(--navy);
+  text-decoration: none;
+}
+.article-recent-card img {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.article-recent-copy {
+  min-width: 0;
+}
+.article-recent-category {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #fce9ed;
+  color: #a91430;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.article-recent-copy h3 {
+  margin: 4px 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.news-detail .article-recent-copy time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.article-recent-card a:hover h3 {
+  color: var(--red);
+}
+.news-detail .recent-news > .button {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 16px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+.news-detail a:focus-visible,
+.news-detail button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+.news-detail .article-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e9ed;
+}
+.news-detail .article-topic-links a {
+  padding: 6px 12px;
+  border: 1px solid #e2e4eb;
+  border-radius: 6px;
+  color: var(--navy);
+  font-size: 14px;
+  text-decoration: none;
+}
+.news-detail .article-topic-links a:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+@media (max-width: 960px) {
+  .news-detail .article-columns {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .news-detail .recent-news {
+    position: static;
+    padding-top: 28px;
+    border-top: 1px solid #e8e9ed;
+  }
+  .news-detail .article-meta-row {
+    align-items: start;
+    gap: 16px;
+  }
+  .article-recent-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .article-recent-card > a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .article-recent-card img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .news-detail .recent-news > .button {
+    width: fit-content;
+    min-width: 220px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 600px) {
+  .news-detail.article-detail {
+    padding-block: 24px 40px;
+  }
+  .news-detail .article-heading .eyebrow {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .news-detail .article-heading h1 {
+    font-size: clamp(24px, 6.2vw, 30px);
+    letter-spacing: -0.025em;
+  }
+  .news-detail .article-byline {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .news-detail .article-byline > div {
+    width: 100%;
+  }
+  .news-detail .article-share-buttons button {
+    width: 44px;
+    height: 44px;
+  }
+  .news-detail .article-share {
+    gap: 10px;
+  }
+  .news-detail .article-share-buttons {
+    gap: 8px;
+  }
+  .news-detail .article-cover {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+  .news-detail .article-columns {
+    margin-top: 28px;
+  }
+  .news-detail .article-body {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .news-detail .article-lead {
+    font-size: 17px;
+    padding-left: 16px;
+    margin-bottom: 28px;
+  }
+  .article-recent-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .article-recent-card > a {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+  }
+  .article-recent-card img {
+    height: 96px;
+    aspect-ratio: 1;
+  }
+}
+@media (max-height: 700px) {
+  .news-detail .recent-news {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-detail .article-share-buttons button {
+    transition: none;
+  }
+}

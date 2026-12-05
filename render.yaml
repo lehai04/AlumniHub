@@ -1,0 +1,40 @@
+# Repository root là alumni-hub/. Migration chạy riêng trước khi khởi động dịch vụ.
+services:
+  - type: web
+    name: alumni-api-staging
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile.backend
+    dockerContext: .
+    healthCheckPath: /ready
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: APP_ENV
+        value: staging
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: '10000'
+      - key: LOCAL_AUTH_ENABLED
+        value: 'false'
+      - key: DATABASE_URL
+        sync: false
+      - key: STAFF_ADMIN_PASSWORD
+        generateValue: true
+      - key: STAFF_REVIEWER_PASSWORD
+        generateValue: true
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: MEDIA_S3_BUCKET
+        value: alumni-community
+      - key: MEDIA_S3_REGION
+        sync: false
+      - key: MEDIA_S3_ENDPOINT
+        sync: false
+      - key: MEDIA_S3_PATH_STYLE
+        value: 'true'
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false

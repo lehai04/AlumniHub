@@ -1,6 +1,6 @@
 # Quy ước dự án Alumni Hub
 
-Áp dụng cho lập trình viên và trợ lý AI khi sửa mã trong `alumni-hub/`. Đọc [README](README.md) và [kiến trúc](docs/ARCHITECTURE.md) trước khi thay đổi cấu trúc hoặc luồng nghiệp vụ. Với quy trình PR, xem [CONTRIBUTING](CONTRIBUTING.md).
+Áp dụng cho lập trình viên và trợ lý AI khi sửa mã trong `alumni-hub/`. Đọc [README](README.md) và [kiến trúc](docs/kien-truc-he-thong.md) trước khi thay đổi cấu trúc hoặc luồng nghiệp vụ. Với quy trình PR, xem [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Đặt mã đúng chỗ
 

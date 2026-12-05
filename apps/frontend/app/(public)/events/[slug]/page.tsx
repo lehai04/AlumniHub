@@ -1,3 +1,7 @@
+/**
+ * VAI TRÒ: Nội dung trang trong khu vực (public)/events/[slug].
+ * CÁCH ĐỌC: Tìm phần return (...) để sửa bố cục; các import ở đầu file chỉ ra thành phần và dữ liệu liên quan.
+ */
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,14 +12,14 @@ import {
   readBackend,
   readSession,
   registrationStatus,
-} from "../../../../lib/backend";
-import { itemImagePath } from "../../../../lib/item-content";
-import { publicMetadata } from "../../../../lib/seo";
-import { Breadcrumbs } from "../../breadcrumbs";
-import type { EventRegistration } from "./register-form";
-import { RegistrationDialog } from "./registration-dialog";
-import "../../collection.css";
-import "../../detail.css";
+} from "../../../../lib/ket-noi-may-chu";
+import { itemImagePath } from "../../../../lib/noi-dung-chi-tiet";
+import { publicMetadata } from "../../../../lib/toi-uu-tim-kiem";
+import { Breadcrumbs } from "../../duong-dan-phan-cap";
+import type { EventRegistration } from "./bieu-mau-dang-ky-tham-du";
+import { RegistrationDialog } from "./hop-thoai-dang-ky";
+import "../../trang-danh-muc.css";
+import "../../trang-chi-tiet.css";
 
 type Props = { params: Promise<{ slug: string }> };
 const readEvent = cache(async (slug: string): Promise<Event> => {
@@ -28,7 +32,7 @@ const readEvent = cache(async (slug: string): Promise<Event> => {
 const eventImage = (event: Event) =>
   event.uploaded_cover
     ? itemImagePath("events", event.slug, event.content_revision)
-    : "/assets/illustrations/alumni-community.jpg";
+    : "/images/su-kien/anh-chi-tiet-mac-dinh.jpg";
 
 export async function generateMetadata({ params }: Props) {
   const event = await readEvent((await params).slug);
@@ -61,20 +65,28 @@ export default async function EventPage({ params }: Props) {
   }
   const remaining = Math.max(0, event.capacity - event.registered_people);
   return (
-    <article className="page-section event-detail">
+    <article className="event-detail">
       <Breadcrumbs
         collection="/events"
         label="Sự kiện"
         title={event.title}
         slug={slug}
       />
-      <h1 className="visually-hidden">{event.title}</h1>
+      <header className="event-heading">
+        <nav aria-label="Đường dẫn sự kiện">
+          <Link href="/">Trang chủ</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/events">Sự kiện</Link>
+        </nav>
+        <h1>{event.title}</h1>
+      </header>
       <Image
         className="event-poster"
         src={eventImage(event)}
         alt={event.image_alt || event.title}
         width={1440}
         height={640}
+        sizes="100vw"
         preload
         unoptimized
       />
@@ -91,7 +103,10 @@ export default async function EventPage({ params }: Props) {
             registration={booking.registration}
             selfOnly={booking.selfOnly}
             canCancel={!event.cancellation_deadline_passed}
-            maxGuests={Math.max(0, Math.min(event.guest_limit, remaining - 1))}
+            maxGuests={Math.max(
+              0,
+              Math.min(5, event.guest_limit, remaining - 1),
+            )}
           />
         ) : open ? (
           <Link
@@ -117,7 +132,7 @@ export default async function EventPage({ params }: Props) {
           <h2 id="event-content-title">Nội dung sự kiện</h2>
           <div className="event-description">{event.description}</div>
           {event.link_url && event.link_label && (
-            <p className="event-action">
+            <p>
               <a className="button button-outline" href={event.link_url}>
                 {event.link_label}
               </a>
@@ -143,14 +158,10 @@ export default async function EventPage({ params }: Props) {
               </dd>
             </div>
             <div>
-              <dt>Số người tham dự</dt>
+              <dt>Vé còn</dt>
               <dd>
-                {event.registered_people}/{event.capacity}
+                {remaining}/{event.capacity}
               </dd>
-            </div>
-            <div>
-              <dt>Trạng thái</dt>
-              <dd>{status}</dd>
             </div>
           </dl>
         </aside>

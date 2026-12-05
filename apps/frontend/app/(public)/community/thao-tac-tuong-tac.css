@@ -1,0 +1,50 @@
+.community-action-error {
+  position: fixed;
+  z-index: 10000;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 16px 20px;
+  border: 1px solid #e5c3cd;
+  border-radius: 18px;
+  background: #fff9fb;
+  color: #7e2540;
+  box-shadow: 0 8px 32px #261b2826;
+  font: 400 14px / 1.6 var(--font-body);
+  text-align: left;
+}
+.community-action-error > span {
+  flex: 1;
+}
+.community-action-error a {
+  display: block;
+  margin-top: 6px;
+  color: #a31a3a;
+  font-weight: 600;
+}
+.community-action-error > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: #f5e6ec;
+  color: #8e2945;
+  cursor: pointer;
+}
+.community-action-error :is(button, a):focus-visible {
+  outline: 2px solid #a31a3a;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .community-action-error {
+    right: 16px;
+    bottom: 16px;
+  }
+}

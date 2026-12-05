@@ -6,6 +6,7 @@
 
 ### Added
 
+- Cấu hình triển khai Vercel, Render và Supabase; migration, RLS, role runtime và dữ liệu demo cho bản kiểm thử online.
 - Trang sự kiện công khai, quản trị sự kiện và đăng ký với tài khoản thử nghiệm local.
 - Migration cho trạng thái xuất bản và khóa chống đăng ký trùng.
 

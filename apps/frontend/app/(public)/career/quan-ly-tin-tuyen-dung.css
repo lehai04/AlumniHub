@@ -1,0 +1,369 @@
+/* HƯỚNG DẪN SỬA: Danh sách và thao tác quản lý tin của nhà tuyển dụng.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+/* Trang quản lý tin tách khỏi form cũ, dùng lại điều hướng của khu vực nghề nghiệp. */
+.recruit-workspace {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+.recruit-main {
+  min-width: 0;
+  min-height: 74vh;
+  padding: 28px;
+  background: white;
+  border: 1px solid #ececf1;
+  border-radius: 12px;
+}
+.recruit-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.recruit-heading h1 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.recruit-heading p {
+  margin-top: 7px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #798093;
+}
+.recruit-main .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  white-space: nowrap;
+  border-radius: 7px;
+}
+.recruit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f4;
+}
+.recruit-filters button {
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid #e5e8ef;
+  border-radius: 7px;
+  background: white;
+  font-size: 14px;
+  color: #626a7e;
+}
+.recruit-filters [aria-pressed="true"] {
+  border-color: #ffe5e9;
+  background: #fff0f2;
+  color: #cd1637;
+  font-weight: 600;
+}
+.recruit-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.recruit-tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid #e2e6ee;
+  border-radius: 7px;
+  color: #8b94a4;
+}
+.recruit-tools label:first-child {
+  flex: 0 1 300px;
+}
+.recruit-tools svg {
+  width: 17px;
+  height: 17px;
+}
+.recruit-tools :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  border: 0;
+  background: white;
+  font-size: 12px;
+  color: #596377;
+}
+.recruit-tools input::placeholder {
+  color: #8b94a4;
+}
+.recruit-main > [role="status"]:not(:empty) {
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 7px;
+  background: #edf7f0;
+  font-size: 13px;
+  color: #35694a;
+}
+.recruit-empty {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 420px;
+  padding: 20px 16px 44px;
+  text-align: center;
+}
+.career-saved-page .recruit-empty-art {
+  width: 220px;
+  height: 200px;
+  margin-bottom: 10px;
+}
+.recruit-empty h2 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+.recruit-empty p {
+  margin: 7px 0 22px;
+  color: #8790a0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.recruit-list {
+  display: grid;
+  gap: 14px;
+}
+.recruit-job {
+  padding: 18px;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+  background: white;
+}
+.recruit-job header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.recruit-job header > div {
+  flex: 1;
+  min-width: 0;
+}
+.recruit-job h2 {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.recruit-job :where(header) p {
+  margin-top: 4px;
+  color: #7e8797;
+  font-size: 12px;
+}
+.recruit-job .company-mark {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+.recruit-badge {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #f0f1f5;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #657086;
+}
+.recruit-live {
+  background: #edf7f0;
+  color: #267543;
+}
+.recruit-draft {
+  background: #fff5e7;
+  color: #9c671d;
+}
+.recruit-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 18px 0;
+  color: #768093;
+  font-size: 12px;
+}
+.recruit-job-meta > * {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.recruit-job-meta svg {
+  width: 15px;
+  height: 15px;
+}
+.recruit-job footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #f0f1f5;
+  padding-top: 14px;
+}
+.recruit-job footer :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #ead2d8;
+  border-radius: 6px;
+  background: white;
+  color: #bc1834;
+  text-decoration: none;
+  font-size: 12px;
+}
+.recruit-job footer svg {
+  width: 16px;
+  height: 16px;
+}
+.recruit-candidates {
+  margin-top: 26px;
+  border-top: 1px solid #e6e8ee;
+  padding-top: 20px;
+}
+.recruit-candidates summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recruit-candidates > p {
+  margin-block: 10px;
+  color: #7e8797;
+  font-size: 12px;
+}
+.recruit-candidates article {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+.recruit-candidates article p {
+  margin-top: 6px;
+  color: #7e8797;
+  font-size: 12px;
+}
+.recruit-dialog {
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #e7e8ed;
+  border-radius: 14px;
+  color: #202941;
+}
+.recruit-dialog::backdrop {
+  background: #16203980;
+}
+.recruit-dialog > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.recruit-dialog h2 {
+  font-size: 23px;
+}
+.recruit-dialog header p {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #798093;
+}
+.recruit-dialog header button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: #f5f5f8;
+  cursor: pointer;
+}
+.recruit-dialog .event-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.recruit-dialog label:first-child,
+.recruit-dialog label:has(textarea),
+.recruit-dialog .form-actions,
+.recruit-dialog output {
+  grid-column: 1 / -1;
+}
+.recruit-dialog textarea {
+  min-height: 140px;
+}
+.recruit-dialog .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.recruit-main :is(a, button):focus-visible {
+  outline: 3px solid #e6a1b1;
+  outline-offset: 3px;
+}
+.recruit-filters button:hover,
+.recruit-job footer :is(a, button):hover {
+  background: #fff2f5;
+  border-color: #eba0b0;
+}
+.recruit-main button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .recruit-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recruit-main {
+    padding: 20px 16px;
+  }
+  .recruit-heading {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .recruit-heading h1 {
+    font-size: 24px;
+  }
+  .recruit-filters {
+    gap: 6px;
+  }
+  .recruit-filters button {
+    padding-inline: 10px;
+  }
+  .recruit-tools {
+    gap: 8px;
+  }
+  .recruit-tools label,
+  .recruit-tools label:first-child {
+    flex: 1 1 100%;
+  }
+  .recruit-tools :is(input, select),
+  .recruit-dialog :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .recruit-job header {
+    flex-wrap: wrap;
+  }
+  .recruit-badge {
+    margin-left: auto;
+  }
+  .recruit-job footer :is(a, button) {
+    min-height: 42px;
+  }
+  .recruit-dialog {
+    padding: 20px;
+  }
+  .recruit-dialog .event-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recruit-empty {
+    min-height: 370px;
+  }
+}

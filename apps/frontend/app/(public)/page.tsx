@@ -1,20 +1,27 @@
+/**
+ * VAI TRÒ: Trang chủ: banner, sự kiện sắp tới, Người Văn Lang, tìm kết nối và tin tức.
+ * CHỖ SỬA: Bố cục ở return bên dưới; màu/khoảng cách ở giao-dien-trang-chu.css.
+ * NỘI DUNG: Các trường do Admin biên tập nằm trong lib/noi-dung-trang-chu.ts.
+ */
 import Image from "next/image";
 import Link from "next/link";
 import { cache } from "react";
-import { readBackend } from "../../lib/backend";
+import { filterNews, newsCatalogUrl } from "../../lib/danh-muc-tin-tuc";
+import { readBackend, registrationStatus } from "../../lib/ket-noi-may-chu";
+import { readEvents, readNews } from "../../lib/nguon-tin-cong-khai";
+import { itemImagePath } from "../../lib/noi-dung-chi-tiet";
 import {
   careerSlots,
   type Homepage,
   homepageFields,
   homepageImage,
-} from "../../lib/homepage";
-import { itemImagePath } from "../../lib/item-content";
-import { newsImage } from "../../lib/news";
-import { readEvents, readNews } from "../../lib/public-feeds";
-import { publicMetadata, siteName } from "../../lib/seo";
-import { FeaturedFeed } from "./featured-feed";
-import "./collection.css";
-import "./home.css";
+} from "../../lib/noi-dung-trang-chu";
+import { newsImage } from "../../lib/tin-tuc";
+import { publicMetadata, siteName } from "../../lib/toi-uu-tim-kiem";
+import { SectionBanner } from "./banner-gioi-thieu";
+import { HomeIcon, HomeStories } from "./the-noi-dung-trang-chu";
+import "./trang-danh-muc.css";
+import "./giao-dien-trang-chu.css";
 
 const readHome = cache(async (): Promise<Homepage> => {
   const response = await readBackend("/api/homepage");
@@ -56,20 +63,23 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
+  // Tải ba nguồn song song để không phải chờ lần lượt từng API.
   const [home, events, articles] = await Promise.all([
     readHome(),
     readEvents(),
     readNews(),
   ]);
+  // Ưu tiên nội dung đã công bố từ CMS; chỉ dùng mặc định khi trường chưa được nhập.
   const text = (key: keyof typeof homepageFields) =>
     home.content[key] ?? homepageFields[key][1];
-  // Chọn hoạt động trong 7 ngày tới; dữ liệu thật luôn thay thế nội dung minh họa.
+  // Luôn lấy những sự kiện sắp tới gần nhất, kể cả ngoài tuần hiện tại.
   const now = Date.now();
-  const weekly = events.filter((event) => {
-    const start = Date.parse(event.starts_at);
-    return start >= now && start < now + 7 * 86400000;
-  });
-  const eventItems = weekly.slice(0, 5).map((event, index) => ({
+  const upcoming = events
+    .filter((event) => Date.parse(event.starts_at) >= now)
+    .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
+  // Muốn bài xuất hiện trong Người Văn Lang: gắn đúng nhãn này trong Admin Tin tức.
+  const stories = filterNews(articles, "", "Câu chuyện Alumni").slice(0, 3);
+  const eventItems = upcoming.slice(0, 3).map((event, index) => ({
     href: `/events/${event.slug}`,
     title: event.title,
     summary: event.description,
@@ -77,45 +87,63 @@ export default async function Home() {
       ? itemImagePath("events", event.slug, event.content_revision)
       : index === 0
         ? homepageImage(home, "event")
-        : "/assets/illustrations/alumni-sports.jpg",
+        : "/images/trang-chu/anh-muc-su-kien.jpg",
     alt: event.image_alt ?? "Ảnh minh họa hoạt động Alumni",
+    date: event.starts_at,
+    location: event.location,
+    status: registrationStatus(event),
   }));
+  const heroImage = home.hero
+    ? homepageImage(home, "hero")
+    : "/images/trang-chu/anh-gioi-thieu-viec-lam.jpg";
+  const heroTitle =
+    text("heroTitle") === homepageFields.heroTitle[1]
+      ? "CỘNG ĐỒNG ALUMNI VLU"
+      : text("heroTitle");
   return (
     <div className="collection-page home-page">
-      <section className="home-hero" aria-labelledby="welcome">
-        <Image
-          src={homepageImage(home, "hero")}
-          alt=""
-          fill
-          preload
-          unoptimized
-          sizes="100vw"
-        />
-        <div className="home-hero-copy">
-          <h1 id="welcome">{text("heroTitle")}</h1>
-          <p>{text("heroDescription")}</p>
-          <Link className="button button-outline" href="#events">
-            {text("heroEvent")}
+      <SectionBanner
+        eyebrow={text("heroEyebrow")}
+        headingId="welcome"
+        title={heroTitle}
+        description={text("heroDescription")}
+        image={heroImage}
+        alt="Khuôn viên Trường Đại học Văn Lang"
+        actions={
+          <Link className="button" href="#events">
+            {text("heroEvent")} <span aria-hidden="true">→</span>
           </Link>
-        </div>
-      </section>
+        }
+      />
       <nav className="home-shortcuts" aria-label="Khám phá Alumni">
-        {shortcuts.map(([href, label, path]) => (
+        {shortcuts.map(([href, label, path], index) => (
           <Link key={href} href={href}>
             <svg
-              width="36"
-              height="36"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
             >
               <path d={path} />
             </svg>
-            {label}
+            <span className="home-shortcut-copy">
+              <strong>{label}</strong>
+              <small>
+                {
+                  [
+                    "Giao lưu, mở rộng mạng lưới",
+                    "Việc làm, hợp tác và phát triển",
+                    "Hội thảo, gặp gỡ, hoạt động cộng đồng",
+                    "Ưu đãi và dịch vụ dành cho Alumni",
+                  ][index]
+                }
+              </small>
+            </span>
           </Link>
         ))}
       </nav>
@@ -125,13 +153,106 @@ export default async function Home() {
         aria-labelledby="events-title"
       >
         <div className="home-section-heading">
-          <h2 id="events-title">{text("eventSection")}</h2>
+          <h2 id="events-title">
+            {text("eventSection") === "Sự kiện trong tuần"
+              ? "Hẹn gặp tại Văn Lang"
+              : text("eventSection")}
+          </h2>
           <Link href="/events">Xem tất cả sự kiện →</Link>
         </div>
-        <FeaturedFeed
+        <HomeStories
+          event
           items={eventItems}
-          empty="Chưa có sự kiện được công bố trong tuần này."
+          empty="Chưa có lịch hẹn sắp tới. Những hoạt động mới sẽ được cập nhật tại đây."
         />
+      </section>
+      <section className="home-alumni" aria-labelledby="alumni-stories-title">
+        <div className="collection-content">
+          <div className="home-section-heading">
+            <div>
+              <h2 id="alumni-stories-title">Người Văn Lang</h2>
+              <p>Những hành trình từ giảng đường đến cuộc sống.</p>
+            </div>
+            <Link href={newsCatalogUrl("", "Câu chuyện Alumni")}>
+              Khám phá câu chuyện →
+            </Link>
+          </div>
+          {stories.length ? (
+            <div className="home-alumni-grid">
+              {stories.map((article) => (
+                <article key={article.slug}>
+                  <Link href={`/news/${article.slug}`}>
+                    <Image
+                      src={newsImage(article)}
+                      alt={article.image_alt ?? ""}
+                      width={720}
+                      height={480}
+                      unoptimized
+                    />
+                    <div className="home-alumni-copy">
+                      <h3>{article.title}</h3>
+                      <p>{article.summary}</p>
+                      <span>
+                        Đọc câu chuyện <HomeIcon name="arrow" />
+                      </span>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="home-alumni-invitation">
+              <HomeIcon name="book" />
+              <div>
+                <h3>Mỗi hành trình đều có điều để sẻ chia</h3>
+                <p>
+                  Từ công việc đầu tiên đến một lần trở về trường, câu chuyện
+                  của bạn có thể là lời động viên cho một thế hệ tiếp nối. Những
+                  câu chuyện Alumni sẽ được giới thiệu tại đây.
+                </p>
+              </div>
+            </div>
+          )}
+          <Link className="home-story-contribute" href="/community?tab=mine">
+            Chia sẻ hành trình của bạn với cộng đồng <HomeIcon name="arrow" />
+          </Link>
+        </div>
+      </section>
+      <section
+        className="collection-content home-network"
+        aria-labelledby="network-title"
+      >
+        <div className="home-network-copy">
+          <h2 id="network-title">
+            Tìm lại bạn học.
+            <br />
+            Mở thêm kết nối.
+          </h2>
+          <p>
+            Tìm những người cùng khoa, cùng khóa hoặc cùng lĩnh vực. Một lời
+            chào có thể mở ra một cơ hội mới.
+          </p>
+          <Link href="/community?tab=people">Khám phá mạng lưới Alumni →</Link>
+        </div>
+        <div className="home-network-search">
+          <form action="/community" method="get">
+            <input type="hidden" name="tab" value="people" />
+            <label htmlFor="home-network-query">Bạn muốn kết nối với ai?</label>
+            <p>Nhập họ tên, khoa, khóa hoặc công việc.</p>
+            <input
+              id="home-network-query"
+              name="q"
+              type="search"
+              maxLength={120}
+              placeholder="Ví dụ: Kiến trúc, K25…"
+              required
+            />
+            <button className="button button-primary" type="submit">
+              Tìm cựu sinh viên <HomeIcon name="arrow" />
+            </button>
+          </form>
+          <p>Đăng nhập bằng tài khoản Alumni đã xác minh để xem và kết nối.</p>
+        </div>
       </section>
       <section className="home-news" aria-labelledby="home-news-title">
         <div className="collection-content home-feed">
@@ -139,13 +260,14 @@ export default async function Home() {
             <h2 id="home-news-title">Tin tức nổi bật</h2>
             <Link href="/news?view=all">Xem tất cả tin tức →</Link>
           </div>
-          <FeaturedFeed
+          <HomeStories
             items={articles.slice(0, 5).map((article) => ({
               href: `/news/${article.slug}`,
               title: article.title,
               summary: article.summary,
               image: newsImage(article),
               alt: article.image_alt ?? "",
+              date: article.published_at,
             }))}
             empty="Chưa có tin được công bố."
           />
@@ -153,9 +275,11 @@ export default async function Home() {
       </section>
       <section className="home-careers" aria-labelledby="careers-title">
         <div className="collection-content">
-          <h2 id="careers-title">{text("careersSection")}</h2>
           <div className="home-section-heading">
-            <p>{text("careersTitle")}</p>
+            <div>
+              <h2 id="careers-title">{text("careersSection")}</h2>
+              <p>{text("careersTitle")}</p>
+            </div>
             <Link href="/career">Xem tất cả công việc →</Link>
           </div>
           <div className="career-card-track">
@@ -169,8 +293,10 @@ export default async function Home() {
                     height={264}
                     unoptimized
                   />
-                  <h3>{text(`${slot}Title`)}</h3>
-                  <p>{text(`${slot}Description`)}</p>
+                  <div className="home-career-copy">
+                    <h3>{text(`${slot}Title`)}</h3>
+                    <p>{text(`${slot}Description`)}</p>
+                  </div>
                 </Link>
               </article>
             ))}
@@ -181,35 +307,28 @@ export default async function Home() {
         className="collection-content home-community"
         aria-labelledby="community-title"
       >
-        <h2 id="community-title">{text("communitySection")}</h2>
+        <div className="home-community-intro">
+          <h2 id="community-title">{text("communitySection")}</h2>
+        </div>
         <div className="community-links">
           {(
             [
-              [
-                "communityTitle",
-                "communityDescription",
-                "communityLink",
-                "/community",
-              ],
-              [
-                "partnerTitle",
-                "partnerDescription",
-                "partnerLink",
-                "/community?tab=collaborations",
-              ],
-              ["cardTitle", "cardDescription", "cardAbout", "/alumni-card"],
-              [
-                "privilegesTitle",
-                "privilegesDescription",
-                "privilegesLink",
-                "/services#benefits",
-              ],
+              ["communityTitle", "communityDescription"],
+              ["partnerTitle", "partnerDescription"],
+              ["cardTitle", "cardDescription"],
+              ["privilegesTitle", "privilegesDescription"],
             ] as const
-          ).map(([title, description, label, href]) => (
-            <article key={href}>
-              <h3>{text(title)}</h3>
-              <p>{text(description)}</p>
-              <Link href={href}>{text(label)}</Link>
+          ).map(([title, description], index) => (
+            <article key={title}>
+              <span className="home-community-icon">
+                <HomeIcon
+                  name={["people", "handshake", "book", "gift"][index]}
+                />
+              </span>
+              <div>
+                <h3>{text(title)}</h3>
+                <p>{text(description)}</p>
+              </div>
             </article>
           ))}
         </div>

@@ -32,4 +32,4 @@ COPY --from=build /app/apps/frontend/public ./apps/frontend/public/
 COPY db/migrations ./db/migrations/
 USER node
 EXPOSE 8080 8081
-CMD ["node", "apps/backend/dist/src/main.js"]
+CMD ["node", "apps/backend/dist/src/khoi-dong-may-chu.js"]

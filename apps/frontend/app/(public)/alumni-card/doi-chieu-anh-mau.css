@@ -1,0 +1,1372 @@
+/* Đối chiếu ảnh mẫu người dùng: tỷ lệ gọn, đường cong đỏ và bề mặt trắng.
+ * Craft review: unslop by @heydamir, CC BY 4.0. */
+.hub-reference-layout {
+  --font-display: var(--font-body);
+  --hub-edge: #eceef3;
+  background: #fafbfe;
+  padding-bottom: 38px;
+}
+.hub-reference-layout .hub-container {
+  width: min(1280px, 87.5%);
+}
+.hub-reference-layout .hub-content {
+  gap: 28px;
+  padding-top: 26px;
+}
+.hub-reference-layout:not(.hub-preview) .hub-service-support {
+  display: none;
+}
+.hub-reference-layout:not(.hub-preview) .hub-service-support:has(:target) {
+  display: grid;
+  gap: 24px;
+}
+.hub-reference-layout:not(.hub-preview) #faq:not(:target) {
+  display: none;
+}
+.hub-reference-layout .hub-tier-benefits {
+  position: relative;
+}
+.hub-reference-layout .hub-tier-benefits summary {
+  cursor: pointer;
+  color: #a9aab5;
+  font-size: 0;
+  list-style: none;
+}
+.hub-reference-layout .hub-tier-benefits summary::after {
+  content: "⌄";
+  position: absolute;
+  right: -18px;
+  top: -22px;
+  font-size: 12px;
+}
+.hub-reference-layout .hub-tier-benefits[open] {
+  padding-top: 8px;
+}
+.hub-reference-layout .hub-section > h2,
+.hub-reference-layout .hub-section-heading > h2 {
+  color: #151936;
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.45px;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hub-reference-layout .hub-section > h2::before,
+.hub-reference-layout .hub-section-heading > h2::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 24px;
+  border-radius: 1px;
+  background: #ed1640;
+  flex: 0 0 4px;
+}
+.hub-reference-layout .hub-panel {
+  border: 1px solid #f0f1f5;
+  border-radius: 15px;
+  box-shadow:
+    0 3px 8px #1b254012,
+    0 1px 2px #1b254006;
+}
+.hub-reference-layout .hub-section p {
+  color: #30344f;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.hub-reference-layout .button {
+  min-height: 40px;
+  border-radius: 11px;
+  font-size: 14px;
+  padding: 9px 20px;
+}
+.hub-reference-layout .button > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.hub-reference-layout .button-primary {
+  background: linear-gradient(180deg, #f30e45, #c60030);
+  border-color: #e20c39;
+  box-shadow: 0 3px 5px #c5002614;
+}
+.hub-reference-layout .hub-hero {
+  border-radius: 0 0 46% 8% / 0 0 6% 9%;
+  box-shadow: 0 7px 15px #b6002820;
+}
+.hub-reference-layout .hub-hero-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 304px;
+  padding-block: 30px;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 50px;
+}
+.hub-reference-layout .hub-hero::after {
+  background: linear-gradient(
+    90deg,
+    #760023f5 0%,
+    #6e0027ee 29%,
+    #6e002792 44%,
+    #6e00270a 66%,
+    #6e002700 90%
+  );
+}
+.hub-reference-layout .hub-hero-background {
+  object-position: center 61%;
+}
+.hub-reference-layout .hub-breadcrumb {
+  margin-bottom: 17px;
+  font-size: 13px;
+  gap: 7px;
+  color: #fff;
+}
+.hub-reference-layout .hub-hero h1 {
+  font-size: clamp(30px, 3.45vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  font-weight: 750;
+}
+.hub-reference-layout .hub-hero-copy > p {
+  font-size: 16px;
+  line-height: 1.45;
+  margin-top: 14px;
+  max-width: 440px;
+  color: white;
+}
+.hub-reference-layout .hub-hero .hub-actions {
+  margin-top: 25px;
+  gap: 24px;
+}
+.hub-reference-layout .hub-hero .button-outline {
+  border-color: #ffffffb8;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.hub-reference-layout .hub-hero-card {
+  max-width: 362px;
+  justify-self: end;
+  transform: rotate(-1deg);
+}
+.hub-hero-ribbon {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  stroke: #ff3c6d;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #ff2b63);
+}
+.hub-hero-ribbon path + path {
+  stroke-width: 9;
+  opacity: 0.2;
+}
+.vlu-reference-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.79;
+  width: 100%;
+  border: 1px solid #fb8198;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #ca0035 0%, #ae002b 50%, #65001c 100%);
+  box-shadow:
+    0 4px 9px #39061724,
+    inset 0 1px 1px #ffffff40;
+  color: white;
+}
+.vlu-reference-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 100% 90%, #ff244351, transparent 62%);
+}
+.vlu-card-brand {
+  position: absolute;
+  left: 7%;
+  top: 12%;
+  width: 42%;
+}
+.vlu-card-brand .university-logo {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) invert(1) brightness(4);
+  mix-blend-mode: screen;
+}
+.vlu-card-copy {
+  position: absolute;
+  left: 7%;
+  top: 53%;
+  display: grid;
+  gap: 5px;
+}
+.vlu-card-copy strong {
+  font: 650 clamp(18px, 1.9vw, 28px) / 1.1 var(--font-body);
+  color: white;
+}
+.vlu-card-copy span {
+  font-size: clamp(11px, 1vw, 15px);
+  line-height: 1.3;
+}
+.vlu-card-contactless {
+  position: absolute;
+  right: 8%;
+  top: 34%;
+  width: 13%;
+  height: 17%;
+  color: #ffd3da;
+}
+.vlu-card-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ffe8aa;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 3px #ffcd70);
+}
+.vlu-card-waves path:nth-child(3) {
+  stroke-width: 1;
+  opacity: 0.8;
+}
+.vlu-card-waves path:nth-child(4) {
+  stroke: #fff9e0;
+  stroke-width: 4;
+}
+.vlu-card-waves .vlu-card-wave-glow {
+  stroke-width: 13;
+  opacity: 0.3;
+  filter: blur(4px);
+}
+.vlu-reference-card-member {
+  border-color: #a91435;
+  background: linear-gradient(135deg, #c30032 0%, #b0002d 38%, #800122 100%);
+}
+.vlu-reference-card-member .vlu-card-brand {
+  width: 44%;
+  top: 13%;
+}
+.vlu-reference-card-member .vlu-card-copy {
+  top: 57%;
+}
+.vlu-reference-card-member .vlu-card-copy strong {
+  font-size: clamp(16px, 1.55vw, 24px);
+}
+.vlu-card-bird {
+  position: absolute;
+  right: 7%;
+  top: 29%;
+  width: 35%;
+  height: 60%;
+  opacity: 0.84;
+}
+.vlu-reference-card-personal .vlu-card-copy {
+  top: 36%;
+  display: flex;
+  align-items: baseline;
+  max-width: 86%;
+  gap: 8px;
+}
+.vlu-reference-card-personal .vlu-card-copy strong {
+  font-size: clamp(15px, 1.35vw, 21px);
+}
+.vlu-reference-card-personal .vlu-card-bird {
+  top: 27%;
+  opacity: 0.42;
+}
+.vlu-card-identity {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 9%;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  color: white;
+}
+.vlu-card-identity strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: clamp(11px, 1.1vw, 16px);
+  font-weight: 650;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.vlu-card-identity span {
+  font-size: clamp(10px, 0.9vw, 13px);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .vlu-card-identity strong {
+    font-size: 16px;
+  }
+  .vlu-card-identity span {
+    font-size: 12px;
+  }
+  .vlu-reference-card-personal .vlu-card-copy strong {
+    font-size: 20px;
+  }
+}
+.hub-reference-layout #my-card {
+  background: white;
+  border: 1px solid #edf0f5;
+  padding: 16px 24px 18px;
+  border-radius: 17px;
+  box-shadow: 0 4px 10px #19244718;
+}
+.hub-reference-layout #my-card > h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+.hub-reference-layout #my-card .hub-panel {
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.hub-reference-layout .hub-my-card {
+  grid-template-columns: 28% minmax(0, 1fr) 23%;
+  gap: 28px;
+}
+.hub-reference-layout .hub-personal-card-art {
+  width: 100%;
+  margin: 0;
+}
+.hub-reference-layout .hub-my-card-info {
+  position: relative;
+  padding-right: 112px;
+}
+.hub-reference-layout .hub-my-card-info h3 {
+  text-transform: uppercase;
+  font-weight: 750;
+  font-size: 20px;
+  color: #191c3c;
+}
+.hub-reference-layout .hub-my-card-heading {
+  margin-bottom: 14px;
+}
+.hub-reference-layout .hub-my-card-info > p {
+  font-size: 14px;
+  line-height: 1.45;
+  gap: 9px;
+  margin-top: 9px;
+}
+.hub-reference-layout .hub-my-card-info strong {
+  font-weight: 500;
+}
+.hub-reference-layout .hub-status {
+  position: absolute;
+  right: 0;
+  top: -4px;
+  min-width: 108px;
+  padding: 5px 12px;
+  justify-content: center;
+  font-size: 12px;
+}
+.hub-reference-layout .hub-status.is-approved::before {
+  content: "✓";
+  font-size: 10px;
+  line-height: 15px;
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #23bc6a;
+  color: white;
+}
+.hub-reference-layout .hub-tier-label {
+  position: absolute;
+  right: 0;
+  top: 33px;
+  margin: 0;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border-radius: 20px;
+  color: #db2148;
+  background: #fff0f3;
+  padding: 5px 12px;
+  min-width: 108px;
+  justify-content: center;
+  font-size: 13px;
+}
+.hub-reference-layout .hub-tier-label svg {
+  width: 16px;
+  height: 16px;
+}
+.hub-reference-layout .hub-card-actions {
+  padding-left: 24px;
+  gap: 7px;
+}
+.hub-reference-layout .hub-card-actions > a {
+  font-size: 13px;
+  min-height: 33px;
+  padding: 5px 12px;
+  background: linear-gradient(180deg, #fff, #f6f7fb);
+  border-color: #e4e6ed;
+  border-radius: 7px;
+  box-shadow: 0 1px 3px #16264c0a;
+}
+.hub-reference-layout .hub-card-actions summary {
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 7px 12px;
+}
+.hub-reference-layout .hub-card-actions details > summary.button-primary {
+  background: linear-gradient(180deg, #f30e45, #c60030);
+  color: white;
+}
+.hub-reference-layout .hub-guest {
+  min-height: 116px;
+  gap: 18px;
+}
+.hub-reference-layout .hub-intro-grid {
+  gap: 12px;
+}
+.hub-reference-layout .hub-intro-grid .hub-panel {
+  min-height: 135px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 25px 25px 20px;
+}
+.hub-reference-layout .hub-intro-grid .hub-icon {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  margin: 0;
+}
+.hub-reference-layout .hub-intro-copy {
+  min-width: 0;
+}
+.hub-reference-layout .hub-intro-copy h3 {
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.hub-reference-layout .hub-intro-copy p {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.hub-reference-layout .hub-two-columns {
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.hub-reference-layout .hub-eligibility {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px;
+  height: auto;
+  min-height: 142px;
+}
+.hub-reference-layout .hub-eligibility-icon {
+  color: #e7244a;
+  flex: 0 0 50px;
+  width: 50px;
+  margin-top: 7px;
+}
+.hub-reference-layout .hub-eligibility ul {
+  gap: 10px;
+}
+.hub-reference-layout .hub-eligibility li {
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.hub-reference-layout .hub-eligibility li svg {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+  margin-top: 1px;
+}
+.hub-reference-layout #card-tiers {
+  position: relative;
+}
+.hub-reference-layout #card-tiers > h2::before {
+  display: none;
+}
+.hub-reference-layout .hub-tier-crown {
+  color: #eb2b4c;
+  width: 32px;
+  height: 28px;
+  flex: 0 0 32px;
+}
+.hub-reference-layout .hub-tier-crown svg {
+  width: 100%;
+  height: 100%;
+}
+.hub-reference-layout .hub-tiers {
+  min-height: 142px;
+  gap: 16px;
+  padding: 22px 26px 20px;
+}
+.hub-reference-layout .hub-tiers article {
+  gap: 16px;
+  align-items: center;
+}
+.hub-reference-layout .hub-tiers article + article {
+  border: 0;
+  padding: 0;
+}
+.hub-reference-layout .hub-tiers .hub-icon {
+  flex-basis: 24px;
+  color: #ee3156;
+  width: 24px;
+  height: 22px;
+}
+.hub-reference-layout .hub-tiers [data-tier="engagement"] .hub-icon {
+  color: #ed7084;
+}
+.hub-reference-layout .hub-tiers [data-tier="ambassador"] .hub-icon {
+  color: #e66e39;
+}
+.hub-reference-layout .hub-tiers h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.hub-reference-layout .hub-tiers small {
+  font-size: inherit;
+}
+.hub-reference-layout .hub-tier-benefits {
+  position: absolute;
+  right: 20px;
+}
+.hub-reference-layout .hub-tier-benefits summary {
+  font-size: 11px;
+  color: #a51a36;
+  cursor: pointer;
+  list-style: none;
+  opacity: 0;
+}
+.hub-reference-layout .hub-tier-benefits:focus-within summary,
+.hub-reference-layout .hub-tiers article:hover summary {
+  opacity: 1;
+}
+.hub-reference-layout .hub-tier-benefits[open] {
+  z-index: 4;
+  width: min(360px, 90%);
+  background: white;
+  padding: 14px;
+  border: 1px solid #e6e8ef;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px #15193622;
+}
+.hub-reference-layout .hub-service-support {
+  display: none;
+  gap: 24px;
+}
+.hub-reference-layout .hub-service-support:has(:target) {
+  display: grid;
+}
+.hub-reference-layout #faq:not(:target) {
+  display: none;
+}
+.hub-preview .hub-service-support,
+.hub-preview #faq:not(:target) {
+  display: grid;
+}
+.hub-reference-layout #alumni-club {
+  position: relative;
+  min-height: 174px;
+  padding: 8px 0 0;
+}
+.hub-reference-layout #alumni-club > h2 {
+  width: 44%;
+}
+.hub-reference-layout .hub-club {
+  grid-template-columns: 0.82fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+.hub-reference-layout .hub-club > div:first-child {
+  padding-top: 2px;
+}
+.hub-reference-layout .hub-club > div:first-child > p {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 28px;
+}
+.hub-reference-layout .hub-club .button {
+  border-radius: 24px;
+  padding: 8px 22px;
+  min-height: 38px;
+}
+.hub-reference-layout .hub-club-slideshow {
+  margin-top: -45px;
+  padding: 13px;
+  background: white;
+  border: 1px solid #f3f4f7;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #1e2b440c;
+}
+.hub-reference-layout .hub-club-slideshow .hub-image {
+  aspect-ratio: 3.7;
+  border-radius: 9px;
+}
+.hub-reference-layout .hub-club-slideshow .hub-gallery {
+  flex: 0 0 100%;
+  display: block;
+  scroll-snap-align: start;
+}
+.hub-reference-layout .hub-club-slideshow .hub-gallery > button {
+  display: block;
+  width: 100%;
+}
+.hub-reference-layout .hub-club-slideshow .hub-gallery dialog[open] .hub-image {
+  aspect-ratio: auto;
+}
+.hub-reference-layout .hub-club-gallery {
+  max-height: none;
+  overflow: visible;
+}
+.hub-reference-layout .hub-club-carousel .hub-carousel-track {
+  scroll-padding-inline: 0;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 8px;
+}
+.hub-reference-layout .hub-carousel {
+  padding-bottom: 15px;
+}
+.hub-reference-layout .hub-carousel-track {
+  scroll-padding-inline: 36px;
+  gap: 35px;
+  padding: 0 36px;
+  scrollbar-width: none;
+  border-radius: 17px;
+  border: 1px solid #f0f2f6;
+  background: white;
+  box-shadow: 0 3px 8px #1924470a;
+}
+.hub-reference-layout .hub-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.hub-reference-layout .hub-person {
+  position: relative;
+  flex: 0 0 calc((100% - 140px) / 5);
+  border-color: #f1f2f5;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fff, #f6f7fa);
+}
+.hub-reference-layout .hub-person p.hub-person-role {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.hub-reference-layout .hub-person-profile {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.hub-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hub-reference-layout .hub-person-photo {
+  aspect-ratio: 1.95;
+  background: #eaebee;
+  border-radius: 9px 9px 0 0;
+}
+.hub-reference-layout .hub-person > div:last-child {
+  padding: 7px 5px 9px;
+  text-align: center;
+}
+.hub-reference-layout .hub-person h3 {
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 750;
+  margin-bottom: 4px;
+}
+.hub-reference-layout .hub-person-role {
+  font-size: 12px;
+  line-height: 1.25;
+}
+.hub-reference-layout .hub-person-meta {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.hub-reference-layout .hub-carousel-controls {
+  position: absolute;
+  inset: 0 -19px 15px;
+  margin: 0;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.hub-reference-layout .hub-carousel-controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 25px;
+  background: white;
+  color: #181d42;
+  border: 1px solid #eceef4;
+  box-shadow: 0 2px 5px #1f284421;
+  pointer-events: auto;
+}
+.hub-reference-layout .hub-carousel-controls button:disabled {
+  opacity: 0.55;
+}
+.hub-reference-layout .hub-carousel-controls[hidden] {
+  display: none;
+}
+.hub-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 20px;
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hub-carousel-dots button {
+  height: 8px;
+  width: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #cfd2dc;
+  background: #e3e5eb;
+  cursor: pointer;
+}
+.hub-carousel-dots button[aria-current="true"] {
+  background: #ec1740;
+  border-color: #ec1740;
+  width: 11px;
+  height: 11px;
+}
+.hub-reference-layout .hub-people-introduction {
+  font-size: 13px;
+  margin: -4px 0 14px;
+}
+.hub-reference-layout
+  .hub-section:has(> .hub-people-introduction:not(:only-child))
+  > .hub-people-introduction {
+  display: none;
+}
+.hub-reference-layout .hub-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.hub-reference-layout .hub-section-heading > a {
+  color: #d82043;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  white-space: nowrap;
+}
+.hub-reference-layout .hub-activity-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.hub-reference-layout .hub-activity {
+  position: relative;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.hub-reference-layout .hub-activity:first-child {
+  grid-column: auto;
+}
+.hub-reference-layout .hub-activity .hub-gallery {
+  display: block;
+  padding: 0;
+}
+.hub-reference-layout .hub-activity .hub-gallery-open {
+  width: 100%;
+  display: block;
+}
+.hub-reference-layout .hub-activity .hub-image {
+  aspect-ratio: 1.75;
+  border-radius: 8px;
+}
+.hub-reference-layout .hub-activity > div:last-child {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14px;
+  background: linear-gradient(transparent, #171a34e8);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+}
+.hub-reference-layout .hub-activity:hover > div:last-child,
+.hub-reference-layout .hub-activity:focus-within > div:last-child {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hub-reference-layout .hub-activity h3,
+.hub-reference-layout .hub-activity p,
+.hub-reference-layout .hub-activity a,
+.hub-reference-layout .hub-activity time {
+  color: white;
+}
+.hub-reference-layout .hub-activity .hub-lightbox-image {
+  aspect-ratio: auto;
+}
+.hub-reference-layout .hub-empty {
+  padding: 20px 24px;
+  border: 1px solid #edf0f5;
+  background: white;
+  box-shadow: 0 2px 6px #19244708;
+  font-size: 14px;
+}
+.public-site:has(.hub-reference-layout) .site-utility-inner {
+  min-height: 25px;
+  font-size: 11px;
+}
+.public-site:has(.hub-reference-layout) .header-inner {
+  min-height: 64px;
+  gap: 28px;
+}
+.public-site:has(.hub-reference-layout) .header-inner .university-logo {
+  width: 145px;
+}
+.public-site:has(.hub-reference-layout) .main-nav {
+  gap: 23px;
+}
+.public-site:has(.hub-reference-layout) .main-nav a {
+  font-size: 13px;
+  min-height: 42px;
+}
+.public-site:has(.hub-reference-layout) .header-member-details {
+  display: none;
+}
+.public-site:has(.hub-reference-layout) .header-member-avatar {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+.public-site:has(.hub-reference-layout) .header-member-actions {
+  gap: 15px;
+}
+.public-site:has(.hub-reference-layout) .header-my-card-link {
+  border-radius: 10px;
+  font-size: 13px;
+  min-height: 37px;
+  padding: 8px 21px;
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .public-site:has(.hub-reference-layout) .site-utility a {
+    padding-block: 2px;
+  }
+  .public-site:has(.hub-reference-layout) .site-utility-inner {
+    min-height: 22px;
+    font-size: 10px;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner {
+    min-height: 48px;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+    width: 112px;
+  }
+  .public-site:has(.hub-reference-layout) .header-my-card-link {
+    min-height: 34px;
+    padding: 6px 18px;
+  }
+  .public-site:has(.hub-reference-layout) .site-utility {
+    display: block;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-block: 0;
+  }
+  .public-site:has(.hub-reference-layout) .public-menu-toggle {
+    display: none;
+  }
+  .public-site:has(.hub-reference-layout) .main-nav {
+    display: flex;
+    position: static;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .public-site:has(.hub-reference-layout) .main-nav[data-open="true"] {
+    display: flex;
+  }
+  .public-site:has(.hub-reference-layout) .main-nav a {
+    padding: 0 3px;
+    border: 0;
+    gap: 0;
+    font-size: 12px;
+    justify-content: center;
+  }
+  .public-site:has(.hub-reference-layout) .main-nav a::after {
+    display: block;
+  }
+  .public-site:has(.hub-reference-layout) .main-nav a[aria-current] {
+    background: none;
+  }
+  .public-site:has(.hub-reference-layout) .public-nav-intro,
+  .public-site:has(.hub-reference-layout) .public-nav-chevron {
+    display: none;
+  }
+  .hub-reference-layout .hub-container {
+    width: 87.5%;
+  }
+  .hub-reference-layout .hub-content {
+    gap: 24px;
+  }
+  .hub-reference-layout .hub-hero-inner {
+    min-height: 256px;
+    gap: 25px;
+    padding-block: 26px;
+  }
+  .hub-reference-layout .hub-hero h1 {
+    font-size: 34px;
+  }
+  .hub-reference-layout .hub-hero-copy > p {
+    font-size: 14px;
+    max-width: 340px;
+  }
+  .hub-reference-layout .hub-hero .hub-actions {
+    gap: 20px;
+    margin-top: 22px;
+  }
+  .hub-reference-layout .button {
+    font-size: 12px;
+    min-height: 35px;
+    padding: 7px 16px;
+  }
+  .hub-reference-layout .hub-hero-card {
+    max-width: 300px;
+  }
+  .hub-reference-layout .hub-my-card {
+    grid-template-columns: 27% minmax(0, 1fr) 23%;
+    gap: 20px;
+  }
+  .hub-reference-layout .hub-my-card-info {
+    padding-right: 90px;
+  }
+  .hub-reference-layout .hub-my-card-info h3 {
+    font-size: 16px;
+  }
+  .hub-reference-layout .hub-my-card-info > p {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .hub-reference-layout .hub-status,
+  .hub-reference-layout .hub-tier-label {
+    min-width: 85px;
+    font-size: 11px;
+    padding-inline: 8px;
+  }
+  .hub-reference-layout .hub-card-actions {
+    grid-column: auto;
+    border-top: 0;
+    border-left: 1px solid #eef0f3;
+    grid-template-columns: 1fr;
+    padding: 0 0 0 20px;
+  }
+  .hub-reference-layout .hub-card-actions > a {
+    font-size: 12px;
+  }
+  .hub-reference-layout .hub-intro-grid .hub-panel {
+    padding: 20px 18px;
+    min-height: 120px;
+    gap: 14px;
+  }
+  .hub-reference-layout .hub-intro-grid .hub-icon {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .hub-reference-layout .hub-intro-copy h3 {
+    font-size: 14px;
+  }
+  .hub-reference-layout .hub-intro-copy p {
+    font-size: 12px;
+  }
+  .hub-reference-layout .hub-section > h2,
+  .hub-reference-layout .hub-section-heading > h2 {
+    font-size: 20px;
+  }
+  .hub-reference-layout .hub-carousel-track {
+    gap: 28px;
+    padding-inline: 32px;
+  }
+  .hub-reference-layout .hub-person {
+    flex-basis: calc((100% - 112px) / 5);
+  }
+  .hub-reference-layout .hub-person h3 {
+    font-size: 11px;
+  }
+  .hub-reference-layout .hub-person-role {
+    font-size: 10px;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner {
+    gap: 15px;
+  }
+  .public-site:has(.hub-reference-layout) .main-nav {
+    gap: 13px;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+    width: 130px;
+  }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .hub-reference-layout .hub-my-card {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .hub-reference-layout .hub-card-actions {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-left: 0;
+    border-top: 1px solid #eef0f3;
+    padding: 16px 0 0;
+  }
+  .hub-reference-layout .hub-my-card-info {
+    padding-right: 108px;
+  }
+  .hub-reference-layout .hub-my-card-info h3 {
+    font-size: 18px;
+  }
+  .hub-reference-layout .hub-intro-grid .hub-panel {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+  .hub-reference-layout .hub-intro-grid .hub-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+  .hub-reference-layout .hub-intro-copy p {
+    font-size: 13px;
+  }
+  .hub-reference-layout .hub-intro-copy h3 {
+    font-size: 14px;
+  }
+  .hub-reference-layout .hub-person {
+    flex-basis: calc((100% - 70px) / 3);
+  }
+  .hub-reference-layout .hub-two-columns {
+    gap: 20px;
+  }
+  .hub-reference-layout .hub-eligibility {
+    padding: 18px;
+    gap: 12px;
+  }
+  .hub-reference-layout .hub-eligibility-icon {
+    width: 36px;
+    flex-basis: 36px;
+  }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+    width: 112px;
+  }
+  .hub-reference-layout .hub-content {
+    padding-top: 19px;
+    gap: 20px;
+  }
+  .hub-reference-layout .hub-hero-inner {
+    min-height: 224px;
+    padding-block: 16px;
+  }
+  .hub-reference-layout .hub-breadcrumb {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .hub-reference-layout .hub-hero-copy > p {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-top: 10px;
+  }
+  .hub-reference-layout .hub-hero .hub-actions {
+    margin-top: 20px;
+  }
+  .hub-reference-layout .hub-hero-card {
+    max-width: 270px;
+  }
+  .hub-reference-layout #my-card {
+    padding: 12px 20px;
+  }
+  .hub-reference-layout #my-card > h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .hub-reference-layout .hub-guest {
+    min-height: 115px;
+  }
+  .hub-reference-layout .hub-section > h2,
+  .hub-reference-layout .hub-section-heading > h2 {
+    margin-bottom: 8px;
+  }
+  .hub-reference-layout .hub-intro-grid .hub-panel {
+    min-height: 104px;
+    padding: 16px 18px;
+  }
+  .hub-reference-layout .hub-intro-copy p {
+    line-height: 1.25;
+  }
+  .hub-reference-layout .hub-eligibility {
+    min-height: 104px;
+    padding: 16px 20px;
+  }
+  .hub-reference-layout .hub-eligibility li {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .hub-reference-layout .hub-tiers {
+    min-height: 104px;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+  .hub-reference-layout .hub-tiers h3 {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .hub-reference-layout .hub-tiers .hub-icon {
+    height: 17px;
+    width: 20px;
+  }
+  .hub-reference-layout .hub-club p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .hub-reference-layout .hub-club-slideshow {
+    margin-top: -33px;
+  }
+  .hub-reference-layout .hub-carousel-track {
+    scroll-padding-inline: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .hub-reference-layout .hub-container {
+    width: calc(100% - 36px);
+  }
+  .hub-reference-layout .hub-hero {
+    border-radius: 0 0 24px 24px;
+  }
+  .hub-reference-layout .hub-hero-inner {
+    grid-template-columns: 1fr;
+    padding-block: 28px;
+    gap: 25px;
+  }
+  .hub-reference-layout .hub-hero-copy > p {
+    font-size: 15px;
+  }
+  .hub-reference-layout .hub-hero-card {
+    max-width: 340px;
+    justify-self: center;
+  }
+  .hub-reference-layout .hub-hero::after {
+    background: linear-gradient(180deg, #710021ee, #71002188);
+  }
+  .hub-reference-layout .hub-hero h1 {
+    font-size: 32px;
+  }
+  .hub-reference-layout .hub-hero .hub-actions {
+    gap: 12px;
+  }
+  .hub-reference-layout #my-card {
+    padding: 18px;
+  }
+  .hub-reference-layout .hub-my-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hub-reference-layout .hub-personal-card-art {
+    max-width: 340px;
+  }
+  .hub-reference-layout .hub-my-card-info {
+    padding-right: 108px;
+  }
+  .hub-reference-layout .hub-my-card-info h3 {
+    font-size: 17px;
+  }
+  .hub-reference-layout .hub-card-actions {
+    grid-template-columns: 1fr;
+    border-left: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid #eef0f3;
+  }
+  .hub-reference-layout .hub-card-actions > a {
+    min-height: 40px;
+  }
+  .hub-reference-layout .hub-intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-reference-layout .hub-intro-grid .hub-panel {
+    min-height: 100px;
+    padding: 21px;
+  }
+  .hub-reference-layout .hub-intro-copy h3 {
+    font-size: 16px;
+  }
+  .hub-reference-layout .hub-intro-copy p {
+    font-size: 14px;
+  }
+  .hub-reference-layout .hub-two-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hub-reference-layout .hub-section > h2,
+  .hub-reference-layout .hub-section-heading > h2 {
+    font-size: 20px;
+  }
+  .hub-reference-layout .hub-club {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hub-reference-layout #alumni-club > h2 {
+    width: 100%;
+  }
+  .hub-reference-layout .hub-club-slideshow {
+    margin-top: 0;
+  }
+  .hub-reference-layout .hub-club-slideshow .hub-image {
+    aspect-ratio: 2.7;
+  }
+  .hub-reference-layout .hub-club > div:first-child > p {
+    margin-bottom: 18px;
+  }
+  .hub-reference-layout .hub-carousel-track {
+    padding-inline: 16px;
+    gap: 16px;
+  }
+  .hub-reference-layout .hub-person {
+    flex-basis: 45%;
+  }
+  .hub-reference-layout .hub-person h3 {
+    font-size: 12px;
+  }
+  .hub-reference-layout .hub-person-photo {
+    aspect-ratio: 1.4;
+  }
+  .hub-reference-layout .hub-carousel-controls {
+    inset-inline: -12px;
+  }
+  .hub-reference-layout .hub-carousel-controls button {
+    width: 32px;
+    height: 32px;
+    font-size: 21px;
+  }
+  .hub-reference-layout .hub-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hub-reference-layout .hub-section-heading > a {
+    font-size: 11px;
+    max-width: 90px;
+    white-space: normal;
+    text-align: right;
+  }
+  .hub-reference-layout .hub-activity-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .hub-reference-layout .hub-activity > div:last-child {
+    position: static;
+    opacity: 1;
+    padding: 8px 0;
+    background: transparent;
+    pointer-events: auto;
+  }
+  .hub-reference-layout .hub-activity h3,
+  .hub-reference-layout .hub-activity p,
+  .hub-reference-layout .hub-activity a,
+  .hub-reference-layout .hub-activity time {
+    color: #181b3b;
+    font-size: 12px;
+  }
+  .vlu-card-copy strong {
+    font-size: 24px;
+  }
+  .vlu-card-copy span {
+    font-size: 13px;
+  }
+  .vlu-reference-card-member .vlu-card-copy strong {
+    font-size: 22px;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner {
+    gap: 8px;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+    width: 105px;
+  }
+  .public-site:has(.hub-reference-layout) .header-member-actions {
+    gap: 5px;
+  }
+  .public-site:has(.hub-reference-layout) .header-my-card-link {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .public-site:has(.hub-reference-layout) .header-notifications {
+    display: none;
+  }
+  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+    width: 92px;
+  }
+  .public-site:has(.hub-reference-layout) .header-my-card-link {
+    font-size: 11px;
+    padding-inline: 9px;
+  }
+  .public-site:has(.hub-reference-layout) .header-member-avatar {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+  .hub-reference-layout .hub-guest > .hub-actions {
+    margin-left: 0;
+  }
+  .hub-reference-layout .hub-my-card-info {
+    padding-right: 0;
+    padding-top: 42px;
+  }
+  .hub-reference-layout .hub-status {
+    left: 0;
+    right: auto;
+    top: 0;
+  }
+  .hub-reference-layout .hub-tier-label {
+    left: 120px;
+    right: auto;
+    top: 0;
+  }
+}
+
+/* Giữ barcode đen trên nền trắng, không làm mờ hoặc cắt vùng trống hai bên. */
+.vlu-reference-card-personal .vlu-card-identity {
+  bottom: 33%;
+}
+.vlu-card-barcode {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  bottom: 5%;
+  width: 86%;
+  height: 22%;
+  object-fit: fill;
+  background: white;
+  border-radius: 0;
+}

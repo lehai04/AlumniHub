@@ -1,62 +1,172 @@
+/**
+ * VAI TRÒ: Nội dung trang trong khu vực (public)/news.
+ * CÁCH ĐỌC: Tìm phần return (...) để sửa bố cục; các import ở đầu file chỉ ra thành phần và dữ liệu liên quan.
+ */
 import Link from "next/link";
-import { newsImage } from "../../../lib/news";
-import { readNews } from "../../../lib/public-feeds";
-import { sectionMetadata } from "../../../lib/seo";
-import { FeaturedFeed, StoryCard } from "../featured-feed";
-import { PageIntro } from "../page-intro";
-import "../collection.css";
+import {
+  filterNews,
+  newsCatalogUrl,
+  newsTopics,
+} from "../../../lib/danh-muc-tin-tuc";
+import { readNews } from "../../../lib/nguon-tin-cong-khai";
+import { readPageIntro } from "../../../lib/noi-dung-cong-khai";
+import { sectionMetadata } from "../../../lib/toi-uu-tim-kiem";
+import { NewsCard, NewsHighlight } from "./tin-noi-bat";
+import "../trang-danh-muc.css";
+import "./danh-sach-tin.css";
+import "./trinh-bay-tin.css";
 
-type Props = { searchParams: Promise<{ view?: string; page?: string }> };
+type Props = {
+  searchParams: Promise<{
+    view?: string | string[];
+    page?: string | string[];
+    q?: string | string[];
+    tag?: string | string[];
+  }>;
+};
 const pageSize = 6;
+const firstParam = (value?: string | string[]) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 export async function generateMetadata({ searchParams }: Props) {
   const params = await searchParams;
   return sectionMetadata(
     "news",
-    params.view !== undefined || params.page !== undefined,
+    params.view !== undefined ||
+      params.page !== undefined ||
+      params.q !== undefined ||
+      params.tag !== undefined,
   );
 }
 
 export default async function NewsPage({ searchParams }: Props) {
-  const [articles, params] = await Promise.all([readNews(), searchParams]);
-  const all = params.view === "all";
-  const pages = Math.max(1, Math.ceil(articles.length / pageSize));
-  const requested = Number(params.page);
+  const [articles, params, intro] = await Promise.all([
+    readNews(),
+    searchParams,
+    readPageIntro("news"),
+  ]);
+  const all =
+    firstParam(params.view) === "all" ||
+    params.q !== undefined ||
+    params.tag !== undefined;
+  const query = firstParam(params.q).trim().slice(0, 160);
+  const tag = firstParam(params.tag).trim().slice(0, 48);
+  const tags = [
+    ...new Set([
+      ...newsTopics,
+      ...articles.flatMap((article) => article.tags ?? []),
+      ...(tag ? [tag] : []),
+    ]),
+  ];
+  const filtered = all ? filterNews(articles, query, tag) : articles;
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const requested = Number(firstParam(params.page));
   const page = Number.isSafeInteger(requested)
     ? Math.min(pages, Math.max(1, requested))
     : 1;
-  const items = articles.map((article) => ({
-    href: `/news/${article.slug}`,
-    title: article.title,
-    summary: article.summary,
-    image: newsImage(article),
-    alt: article.image_alt ?? "",
-    date: article.published_at,
-  }));
-  const pageUrl = (number: number) => `/news?view=all&page=${number}`;
+  const pageUrl = (number: number) => newsCatalogUrl(query, tag, number);
   return (
     <div
-      className={`collection-page news-collection${all ? " news-catalog" : ""}`}
+      className={`collection-page news-collection news-editorial${all ? " news-catalog" : ""}`}
     >
-      <PageIntro page="news" presentation="cover" />
       <section className="collection-content" aria-labelledby="news-title">
-        <h2 id="news-title" className={all ? "visually-hidden" : undefined}>
-          {all ? "Tất cả tin tức" : "Tin tức nổi bật"}
-        </h2>
         {all ? (
-          articles.length ? (
-            <div className="story-grid">
-              {items
+          <>
+            <search aria-label="Tìm kiếm tin tức">
+              <form action="/news" method="get" className="news-search">
+                <input type="hidden" name="view" value="all" />
+                {tag && <input type="hidden" name="tag" value={tag} />}
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.5" cy="10.5" r="7" />
+                  <path d="m16 16 5 5" />
+                </svg>
+                <label htmlFor="news-query" className="visually-hidden">
+                  Tìm kiếm theo tiêu đề bài viết
+                </label>
+                <input
+                  id="news-query"
+                  key={query}
+                  type="search"
+                  name="q"
+                  defaultValue={query}
+                  maxLength={160}
+                  placeholder="Tìm kiếm theo tiêu đề bài viết…"
+                />
+                <button className="button button-primary" type="submit">
+                  Tìm kiếm
+                </button>
+              </form>
+            </search>
+            <nav className="news-tags" aria-label="Lọc tin tức theo tag">
+              <Link
+                href={newsCatalogUrl(query)}
+                aria-current={!tag ? "page" : undefined}
+              >
+                Tất cả
+              </Link>
+              {tags.map((label) => (
+                <Link
+                  key={label}
+                  href={newsCatalogUrl(query, label)}
+                  aria-current={tag === label ? "page" : undefined}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <div className="news-results-heading">
+              <div>
+                <p className="news-editorial-eyebrow">Tất cả bài viết</p>
+                <h1 id="news-title">{tag || "Tất cả tin tức"}</h1>
+              </div>
+              <p>{filtered.length} bài viết</p>
+            </div>
+            {(query || tag) && (
+              <div className="news-filter-summary">
+                <p>{query ? `Kết quả cho “${query}”` : `Chủ đề: ${tag}`}</p>
+                <Link href={newsCatalogUrl()}>Xóa bộ lọc</Link>
+              </div>
+            )}
+          </>
+        ) : (
+          <header className="news-editorial-heading">
+            <Link className="news-editorial-eyebrow" href={pageUrl(1)}>
+              Tất cả bài viết
+            </Link>
+            <h1 id="news-title">Bài viết mới nhất</h1>
+          </header>
+        )}
+        {intro.linkUrl && intro.linkLabel && (
+          <Link className="button button-outline" href={intro.linkUrl}>
+            {intro.linkLabel}
+          </Link>
+        )}
+        {all ? (
+          filtered.length ? (
+            <div className="news-editorial-grid">
+              {filtered
                 .slice((page - 1) * pageSize, page * pageSize)
-                .map((item) => (
-                  <StoryCard key={item.href} item={item} grid />
+                .map((article) => (
+                  <NewsCard article={article} key={article.slug} />
                 ))}
             </div>
           ) : (
-            <p className="public-empty">Chưa có tin được công bố.</p>
+            <p className="public-empty">
+              {query || tag
+                ? "Không tìm thấy bài viết phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc."
+                : "Chưa có tin được công bố."}
+            </p>
           )
         ) : (
-          <FeaturedFeed items={items} empty="Chưa có tin được công bố." />
+          <NewsHighlight articles={articles} />
         )}
         {all && pages > 1 ? (
           <nav className="pagination" aria-label="Phân trang tin tức">
@@ -83,14 +193,7 @@ export default async function NewsPage({ searchParams }: Props) {
               <span aria-disabled="true">Sau →</span>
             )}
           </nav>
-        ) : (
-          !all &&
-          articles.length > 0 && (
-            <Link className="collection-more" href={pageUrl(1)}>
-              Xem tất cả tin tức →
-            </Link>
-          )
-        )}
+        ) : null}
       </section>
     </div>
   );

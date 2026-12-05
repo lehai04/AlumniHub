@@ -1,0 +1,411 @@
+/* HƯỚNG DẪN SỬA: Chuẩn hóa dữ liệu và trình bày luồng đăng tuyển.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+/* Trình đăng tin từng bước; dữ liệu form giữ trong React khi đi tới/quay lại. */
+.posting-wizard {
+  min-width: 0;
+  scroll-margin-top: 20px;
+}
+.posting-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.posting-heading button {
+  border: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  margin-bottom: 12px;
+  background: transparent;
+  color: #788195;
+  font-size: 14px;
+}
+.posting-heading h1 {
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.posting-heading p {
+  margin-top: 7px;
+  color: #7d8596;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.posting-heading > span {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #fff0f3;
+  color: #b32740;
+  font-size: 11px;
+}
+.posting-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.posting-steps button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  border: 1px solid #e6e8ee;
+  border-radius: 8px;
+  background: white;
+  color: #747c8e;
+  text-align: left;
+  font-size: 12px;
+}
+.posting-steps :where(button) > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0f1f5;
+  font-weight: 700;
+}
+.posting-steps [aria-current="step"] {
+  border-color: #e1193c;
+  color: #c81838;
+  background: #fff6f8;
+}
+.posting-steps :where([aria-current="step"]) > span {
+  background: #da193a;
+  color: white;
+}
+.posting-steps svg {
+  width: 16px;
+  height: 16px;
+}
+.posting-steps button:disabled {
+  cursor: default;
+}
+.posting-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: start;
+  gap: 20px;
+}
+.posting-form,
+.posting-summary {
+  border: 1px solid #e5e7ed;
+  border-radius: 12px;
+  background: white;
+  padding: 24px;
+}
+.posting-section-heading {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #edeef2;
+}
+.posting-section-heading > span {
+  color: #c52a44;
+  font-size: 10px;
+  font-weight: 700;
+}
+.posting-section-heading h2 {
+  margin-top: 6px;
+  font-size: 21px;
+}
+.posting-section-heading p {
+  margin-top: 6px;
+  color: #7c8495;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.posting-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+.posting-fields label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #3e475d;
+  font-size: 13px;
+  font-weight: 600;
+}
+.posting-wide {
+  grid-column: 1 / -1;
+}
+.posting-fields :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  background: white;
+  color: #354158;
+  font-size: 14px;
+  font-weight: 400;
+}
+.posting-fields textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.65;
+}
+.posting-fields small {
+  justify-self: end;
+  color: #8790a0;
+  font-size: 10px;
+  font-weight: 400;
+}
+.posting-info {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 12px;
+  background: #f5f7fb;
+  color: #6f7c91;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.posting-info svg {
+  width: 18px;
+  height: 18px;
+}
+.posting-message:empty {
+  display: none;
+}
+.posting-message {
+  padding: 12px;
+  margin-top: 20px;
+  background: #fff3e5;
+  color: #875b21;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.posting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #edeef2;
+}
+.posting-actions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.posting-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.posting-summary {
+  position: sticky;
+  top: 20px;
+  padding: 20px;
+}
+.posting-summary-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #fff0f3;
+  color: #d62443;
+  margin-bottom: 14px;
+}
+.posting-summary h2 {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.posting-summary h3 {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.posting-summary > p {
+  margin-top: 7px;
+  color: #858b99;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.posting-summary dl {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.posting-summary dt {
+  color: #939aa7;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.posting-summary dd {
+  margin: 0;
+  color: #4a566e;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.posting-summary .posting-tip {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  font-size: 11px;
+}
+.posting-preview header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.posting-preview header > div {
+  min-width: 0;
+}
+.posting-preview h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.posting-preview header p {
+  margin-top: 4px;
+  color: #7c8595;
+  font-size: 13px;
+}
+.posting-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #fff5f7;
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+.posting-facts > span {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.posting-facts svg {
+  width: 17px;
+  height: 17px;
+  color: #d62243;
+}
+.posting-attributes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eee;
+}
+.posting-attributes dt {
+  color: #8a91a0;
+  font-size: 11px;
+}
+.posting-attributes dd {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+.posting-preview section {
+  margin-top: 24px;
+}
+.posting-preview h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.posting-preview section p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.posting-preview a {
+  display: inline-block;
+  color: #bf233e;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.posting-wizard :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #e8a3b1;
+  outline-offset: 3px;
+}
+.posting-wizard button:disabled {
+  opacity: 0.6;
+}
+.posting-job-detail {
+  padding: 24px;
+  border: 1px solid #e7e9ef;
+  border-radius: 12px;
+  background: white;
+  margin-top: 20px;
+}
+@media (max-width: 1100px) {
+  .posting-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .posting-summary {
+    position: static;
+  }
+  .posting-summary dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .posting-steps button {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+    padding: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .recruit-wizard-workspace > .saved-sidebar {
+    display: none;
+  }
+  .posting-heading {
+    flex-wrap: wrap;
+  }
+  .posting-heading h1 {
+    font-size: 24px;
+  }
+  .posting-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .posting-steps button {
+    flex-direction: row;
+    align-items: center;
+    font-size: 14px;
+  }
+  .posting-form {
+    padding: 20px 16px;
+  }
+  .posting-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .posting-fields :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .posting-facts {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+  .posting-preview h2 {
+    font-size: 20px;
+  }
+  .posting-actions > div {
+    flex: 1;
+    justify-content: end;
+  }
+  .posting-actions .button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}

@@ -1,0 +1,902 @@
+[
+  {
+    "cu": "apps/backend/scripts/demo-content.ts",
+    "moi": "apps/backend/scripts/noi-dung-minh-hoa.ts"
+  },
+  {
+    "cu": "apps/backend/scripts/migrate.ts",
+    "moi": "apps/backend/scripts/cap-nhat-cau-truc-du-lieu.ts"
+  },
+  {
+    "cu": "apps/backend/scripts/seed-career.ts",
+    "moi": "apps/backend/scripts/tao-mau-viec-lam.ts"
+  },
+  {
+    "cu": "apps/backend/scripts/seed-community.ts",
+    "moi": "apps/backend/scripts/tao-mau-cong-dong.ts"
+  },
+  {
+    "cu": "apps/backend/scripts/seed.ts",
+    "moi": "apps/backend/scripts/tao-du-lieu-mau.ts"
+  },
+  {
+    "cu": "apps/backend/src/applications.ts",
+    "moi": "apps/backend/src/ho-so-dang-ky.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-applications.ts",
+    "moi": "apps/backend/src/xu-ly-ung-tuyen.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-files.ts",
+    "moi": "apps/backend/src/tep-ho-so-nghe-nghiep.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-job-workflow.ts",
+    "moi": "apps/backend/src/quy-trinh-tin-tuyen-dung.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-job.ts",
+    "moi": "apps/backend/src/tin-tuyen-dung.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-matching.ts",
+    "moi": "apps/backend/src/goi-y-viec-lam.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-platform-common.ts",
+    "moi": "apps/backend/src/nghe-nghiep-dung-chung.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-platform.ts",
+    "moi": "apps/backend/src/nen-tang-nghe-nghiep.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-profile.ts",
+    "moi": "apps/backend/src/ho-so-nghe-nghiep.ts"
+  },
+  {
+    "cu": "apps/backend/src/career-search.ts",
+    "moi": "apps/backend/src/tim-kiem-viec-lam.ts"
+  },
+  {
+    "cu": "apps/backend/src/career.ts",
+    "moi": "apps/backend/src/viec-lam.ts"
+  },
+  {
+    "cu": "apps/backend/src/community-http.ts",
+    "moi": "apps/backend/src/dinh-tuyen-cong-dong.ts"
+  },
+  {
+    "cu": "apps/backend/src/community-media.ts",
+    "moi": "apps/backend/src/tep-truyen-thong-cong-dong.ts"
+  },
+  {
+    "cu": "apps/backend/src/community-social.ts",
+    "moi": "apps/backend/src/tuong-tac-cong-dong.ts"
+  },
+  {
+    "cu": "apps/backend/src/community.ts",
+    "moi": "apps/backend/src/cong-dong.ts"
+  },
+  {
+    "cu": "apps/backend/src/config.ts",
+    "moi": "apps/backend/src/cau-hinh.ts"
+  },
+  {
+    "cu": "apps/backend/src/database.ts",
+    "moi": "apps/backend/src/co-so-du-lieu.ts"
+  },
+  {
+    "cu": "apps/backend/src/email-worker.ts",
+    "moi": "apps/backend/src/xu-ly-hang-doi-email.ts"
+  },
+  {
+    "cu": "apps/backend/src/event-workbook.ts",
+    "moi": "apps/backend/src/xuat-danh-sach-su-kien.ts"
+  },
+  {
+    "cu": "apps/backend/src/events.ts",
+    "moi": "apps/backend/src/su-kien.ts"
+  },
+  {
+    "cu": "apps/backend/src/homepage.ts",
+    "moi": "apps/backend/src/noi-dung-trang-chu.ts"
+  },
+  {
+    "cu": "apps/backend/src/http.ts",
+    "moi": "apps/backend/src/may-chu-http.ts"
+  },
+  {
+    "cu": "apps/backend/src/local-session.ts",
+    "moi": "apps/backend/src/phien-thu-nghiem.ts"
+  },
+  {
+    "cu": "apps/backend/src/locations.ts",
+    "moi": "apps/backend/src/danh-muc-dia-diem.ts"
+  },
+  {
+    "cu": "apps/backend/src/logger.ts",
+    "moi": "apps/backend/src/ghi-nhat-ky.ts"
+  },
+  {
+    "cu": "apps/backend/src/main.ts",
+    "moi": "apps/backend/src/khoi-dong-may-chu.ts"
+  },
+  {
+    "cu": "apps/backend/src/news-rich-text-policy.ts",
+    "moi": "apps/backend/src/quy-tac-noi-dung-dinh-dang.ts"
+  },
+  {
+    "cu": "apps/backend/src/news-rich-text.ts",
+    "moi": "apps/backend/src/xu-ly-noi-dung-dinh-dang.ts"
+  },
+  {
+    "cu": "apps/backend/src/news.ts",
+    "moi": "apps/backend/src/tin-tuc.ts"
+  },
+  {
+    "cu": "apps/backend/src/password-reset.ts",
+    "moi": "apps/backend/src/khoi-phuc-mat-khau.ts"
+  },
+  {
+    "cu": "apps/backend/src/service-content.ts",
+    "moi": "apps/backend/src/noi-dung-dich-vu.ts"
+  },
+  {
+    "cu": "apps/backend/tests/career-job.test.ts",
+    "moi": "apps/backend/tests/tin-tuyen-dung.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/career-platform.test.ts",
+    "moi": "apps/backend/tests/nen-tang-nghe-nghiep.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/career-profile.test.ts",
+    "moi": "apps/backend/tests/ho-so-nghe-nghiep.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/config.test.ts",
+    "moi": "apps/backend/tests/cau-hinh.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/event-workbook.test.ts",
+    "moi": "apps/backend/tests/xuat-danh-sach-su-kien.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/events.test.ts",
+    "moi": "apps/backend/tests/su-kien.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/homepage.test.ts",
+    "moi": "apps/backend/tests/noi-dung-trang-chu.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/http.test.ts",
+    "moi": "apps/backend/tests/may-chu-http.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/locations.test.ts",
+    "moi": "apps/backend/tests/danh-muc-dia-diem.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/news-rich-text.test.ts",
+    "moi": "apps/backend/tests/xu-ly-noi-dung-dinh-dang.test.ts"
+  },
+  {
+    "cu": "apps/backend/tests/news-tags.test.ts",
+    "moi": "apps/backend/tests/nhan-tin-tuc.test.ts"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/account/account.css",
+    "moi": "apps/frontend/app/(public)/account/tai-khoan.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/account/application-form.tsx",
+    "moi": "apps/frontend/app/(public)/account/bieu-mau-ho-so.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/account/auth-entry.tsx",
+    "moi": "apps/frontend/app/(public)/account/cong-dang-nhap.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/account/reset/reset-form.tsx",
+    "moi": "apps/frontend/app/(public)/account/reset/bieu-mau-dat-lai-mat-khau.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/alumni-card/alumni-card.css",
+    "moi": "apps/frontend/app/(public)/alumni-card/the-cuu-sinh-vien.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/alumni-card/approval-sync.tsx",
+    "moi": "apps/frontend/app/(public)/alumni-card/dong-bo-xet-duyet.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/alumni-card/my-alumni-card.tsx",
+    "moi": "apps/frontend/app/(public)/alumni-card/the-cua-toi.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/breadcrumbs.tsx",
+    "moi": "apps/frontend/app/(public)/duong-dan-phan-cap.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/application-history.tsx",
+    "moi": "apps/frontend/app/(public)/career/lich-su-ung-tuyen.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/application-status-form.tsx",
+    "moi": "apps/frontend/app/(public)/career/bieu-mau-trang-thai-ung-tuyen.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/candidate-manager.tsx",
+    "moi": "apps/frontend/app/(public)/career/quan-ly-ung-vien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-actions.tsx",
+    "moi": "apps/frontend/app/(public)/career/thao-tac-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-alerts.tsx",
+    "moi": "apps/frontend/app/(public)/career/thong-bao-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-forms.tsx",
+    "moi": "apps/frontend/app/(public)/career/bieu-mau-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-icons.tsx",
+    "moi": "apps/frontend/app/(public)/career/bieu-tuong-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-landing.tsx",
+    "moi": "apps/frontend/app/(public)/career/gioi-thieu-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-navigation.tsx",
+    "moi": "apps/frontend/app/(public)/career/dieu-huong-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-platform.css",
+    "moi": "apps/frontend/app/(public)/career/nen-tang-nghe-nghiep.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-profile.css",
+    "moi": "apps/frontend/app/(public)/career/ho-so-nghe-nghiep.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-profile.tsx",
+    "moi": "apps/frontend/app/(public)/career/ho-so-nghe-nghiep.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-top-navigation.tsx",
+    "moi": "apps/frontend/app/(public)/career/thanh-dieu-huong-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career-tracking.css",
+    "moi": "apps/frontend/app/(public)/career/theo-doi-ung-tuyen.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/career.css",
+    "moi": "apps/frontend/app/(public)/career/viec-lam.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-application.tsx",
+    "moi": "apps/frontend/app/(public)/career/gui-ung-tuyen.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-detail-view.tsx",
+    "moi": "apps/frontend/app/(public)/career/hien-thi-tin-tuyen-dung.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-detail.css",
+    "moi": "apps/frontend/app/(public)/career/chi-tiet-tuyen-dung.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-posting-preview.tsx",
+    "moi": "apps/frontend/app/(public)/career/xem-truoc-tin-dang.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-posting-wizard.tsx",
+    "moi": "apps/frontend/app/(public)/career/cac-buoc-dang-tuyen.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-posting.css",
+    "moi": "apps/frontend/app/(public)/career/dang-tin-tuyen-dung.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-preview.tsx",
+    "moi": "apps/frontend/app/(public)/career/xem-thu-viec-lam.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-save-action.tsx",
+    "moi": "apps/frontend/app/(public)/career/thao-tac-luu-viec.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-title.css",
+    "moi": "apps/frontend/app/(public)/career/tieu-de-cong-viec.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/job-title.tsx",
+    "moi": "apps/frontend/app/(public)/career/tieu-de-cong-viec.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/recruit-jobs.css",
+    "moi": "apps/frontend/app/(public)/career/quan-ly-tin-tuyen-dung.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/recruit-jobs.tsx",
+    "moi": "apps/frontend/app/(public)/career/quan-ly-tin-tuyen-dung.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/related-jobs.tsx",
+    "moi": "apps/frontend/app/(public)/career/viec-lam-lien-quan.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/saved-jobs.css",
+    "moi": "apps/frontend/app/(public)/career/viec-lam-da-luu.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/career/saved-jobs.tsx",
+    "moi": "apps/frontend/app/(public)/career/viec-lam-da-luu.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/collection.css",
+    "moi": "apps/frontend/app/(public)/trang-danh-muc.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/community-banner.tsx",
+    "moi": "apps/frontend/app/(public)/community/banner-cong-dong.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/community-design.css",
+    "moi": "apps/frontend/app/(public)/community/giao-dien-cong-dong.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/community-navigation.css",
+    "moi": "apps/frontend/app/(public)/community/dieu-huong-cong-dong.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/community-navigation.tsx",
+    "moi": "apps/frontend/app/(public)/community/dieu-huong-cong-dong.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/community.css",
+    "moi": "apps/frontend/app/(public)/community/cong-dong.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/feed-icon.tsx",
+    "moi": "apps/frontend/app/(public)/community/bieu-tuong-bang-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/feed-shell.tsx",
+    "moi": "apps/frontend/app/(public)/community/khung-bang-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/forms.tsx",
+    "moi": "apps/frontend/app/(public)/community/bieu-mau-cong-dong.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/member-actions.tsx",
+    "moi": "apps/frontend/app/(public)/community/thao-tac-thanh-vien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/member-identity.tsx",
+    "moi": "apps/frontend/app/(public)/community/nhan-dien-thanh-vien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/member-pages.css",
+    "moi": "apps/frontend/app/(public)/community/giao-dien-thanh-vien.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/member-profile.tsx",
+    "moi": "apps/frontend/app/(public)/community/ho-so-thanh-vien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/people-directory.tsx",
+    "moi": "apps/frontend/app/(public)/community/danh-ba-thanh-vien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/post-card.tsx",
+    "moi": "apps/frontend/app/(public)/community/the-bai-viet.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/post-editor.tsx",
+    "moi": "apps/frontend/app/(public)/community/soan-bai-cong-dong.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/post-media.tsx",
+    "moi": "apps/frontend/app/(public)/community/anh-video-bai-viet.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/community/social-actions.tsx",
+    "moi": "apps/frontend/app/(public)/community/thao-tac-tuong-tac.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/detail.css",
+    "moi": "apps/frontend/app/(public)/trang-chi-tiet.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/[slug]/register-form.tsx",
+    "moi": "apps/frontend/app/(public)/events/[slug]/bieu-mau-dang-ky-tham-du.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/[slug]/registration-dialog.tsx",
+    "moi": "apps/frontend/app/(public)/events/[slug]/hop-thoai-dang-ky.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/event-card.tsx",
+    "moi": "apps/frontend/app/(public)/events/the-su-kien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/event-carousel.tsx",
+    "moi": "apps/frontend/app/(public)/events/trinh-chieu-su-kien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/event-hero.tsx",
+    "moi": "apps/frontend/app/(public)/events/banner-su-kien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/event-icon.tsx",
+    "moi": "apps/frontend/app/(public)/events/bieu-tuong-su-kien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/event-presentation.ts",
+    "moi": "apps/frontend/app/(public)/events/trinh-bay-su-kien.ts"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/events/events.css",
+    "moi": "apps/frontend/app/(public)/events/su-kien.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/featured-feed.tsx",
+    "moi": "apps/frontend/app/(public)/danh-sach-noi-bat.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/home-stories.tsx",
+    "moi": "apps/frontend/app/(public)/the-noi-dung-trang-chu.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/home.css",
+    "moi": "apps/frontend/app/(public)/giao-dien-trang-chu.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/[slug]/article-body.tsx",
+    "moi": "apps/frontend/app/(public)/news/[slug]/noi-dung-bai-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/[slug]/article-share.tsx",
+    "moi": "apps/frontend/app/(public)/news/[slug]/chia-se-bai-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/[slug]/article-view.tsx",
+    "moi": "apps/frontend/app/(public)/news/[slug]/hien-thi-bai-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/[slug]/article.css",
+    "moi": "apps/frontend/app/(public)/news/[slug]/bai-tin.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/[slug]/rich-body.css",
+    "moi": "apps/frontend/app/(public)/news/[slug]/noi-dung-co-dinh-dang.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/catalog.css",
+    "moi": "apps/frontend/app/(public)/news/danh-sach-tin.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news/news.css",
+    "moi": "apps/frontend/app/(public)/news/tin-tuc.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/news-preview/receiver.tsx",
+    "moi": "apps/frontend/app/(public)/news-preview/nhan-ban-xem-truoc.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/page-intro.tsx",
+    "moi": "apps/frontend/app/(public)/gioi-thieu-trang.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/public-experience.tsx",
+    "moi": "apps/frontend/app/(public)/tuong-tac-trang-cong-khai.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/public-nav.tsx",
+    "moi": "apps/frontend/app/(public)/dieu-huong-cong-khai.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/public.css",
+    "moi": "apps/frontend/app/(public)/giao-dien-cong-khai.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/section-banner.css",
+    "moi": "apps/frontend/app/(public)/banner-gioi-thieu.css"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/section-banner.tsx",
+    "moi": "apps/frontend/app/(public)/banner-gioi-thieu.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/(public)/vlu-design.css",
+    "moi": "apps/frontend/app/(public)/nhan-dien-van-lang.css"
+  },
+  {
+    "cu": "apps/frontend/app/admin/applications/approve-form.tsx",
+    "moi": "apps/frontend/app/admin/applications/bieu-mau-duyet-ho-so.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/cms-navigation.tsx",
+    "moi": "apps/frontend/app/admin/dieu-huong-bien-tap.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/cms.css",
+    "moi": "apps/frontend/app/admin/quan-tri-noi-dung.css"
+  },
+  {
+    "cu": "apps/frontend/app/admin/community/member-admin.tsx",
+    "moi": "apps/frontend/app/admin/community/quan-tri-thanh-vien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/community/review-form.tsx",
+    "moi": "apps/frontend/app/admin/community/bieu-mau-xet-duyet.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/community/social-admin.tsx",
+    "moi": "apps/frontend/app/admin/community/kiem-duyet-cong-dong.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/events/event-form.tsx",
+    "moi": "apps/frontend/app/admin/events/bieu-mau-su-kien.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/homepage/homepage-editor.tsx",
+    "moi": "apps/frontend/app/admin/homepage/bien-tap-trang-chu.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/navigation.ts",
+    "moi": "apps/frontend/app/admin/muc-dieu-huong-quan-tri.ts"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/article-form.tsx",
+    "moi": "apps/frontend/app/admin/news/bieu-mau-bai-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/news-editor.css",
+    "moi": "apps/frontend/app/admin/news/bien-tap-tin-tuc.css"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/news-editor.tsx",
+    "moi": "apps/frontend/app/admin/news/bien-tap-tin-tuc.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/news-preview.tsx",
+    "moi": "apps/frontend/app/admin/news/xem-truoc-bai-tin.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/rich-editor.css",
+    "moi": "apps/frontend/app/admin/news/trinh-soan-thao.css"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/rich-editor.tsx",
+    "moi": "apps/frontend/app/admin/news/trinh-soan-thao.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/admin/news/word-import.ts",
+    "moi": "apps/frontend/app/admin/news/nhap-noi-dung-word.ts"
+  },
+  {
+    "cu": "apps/frontend/app/admin/services/service-editor.tsx",
+    "moi": "apps/frontend/app/admin/services/bien-tap-dich-vu.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/base.css",
+    "moi": "apps/frontend/app/giao-dien-co-ban.css"
+  },
+  {
+    "cu": "apps/frontend/app/components/brand-mark.tsx",
+    "moi": "apps/frontend/app/components/nhan-dien-thuong-hieu.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/industry-field.tsx",
+    "moi": "apps/frontend/app/components/o-chon-nganh-nghe.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/location-fields.css",
+    "moi": "apps/frontend/app/components/o-chon-dia-diem.css"
+  },
+  {
+    "cu": "apps/frontend/app/components/location-fields.tsx",
+    "moi": "apps/frontend/app/components/o-chon-dia-diem.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/lost-animation.tsx",
+    "moi": "apps/frontend/app/components/minh-hoa-lac-trang.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/password-input.css",
+    "moi": "apps/frontend/app/components/o-nhap-mat-khau.css"
+  },
+  {
+    "cu": "apps/frontend/app/components/password-input.tsx",
+    "moi": "apps/frontend/app/components/o-nhap-mat-khau.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/searchable-location.tsx",
+    "moi": "apps/frontend/app/components/tim-va-chon-dia-diem.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/session-form.tsx",
+    "moi": "apps/frontend/app/components/bieu-mau-dang-nhap.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/components/submission.tsx",
+    "moi": "apps/frontend/app/components/gui-bieu-mau.tsx"
+  },
+  {
+    "cu": "apps/frontend/app/events.css",
+    "moi": "apps/frontend/app/su-kien.css"
+  },
+  {
+    "cu": "apps/frontend/app/not-found.css",
+    "moi": "apps/frontend/app/giao-dien-khong-tim-thay.css"
+  },
+  {
+    "cu": "apps/frontend/lib/backend.ts",
+    "moi": "apps/frontend/lib/ket-noi-may-chu.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/career-preview.ts",
+    "moi": "apps/frontend/lib/du-lieu-xem-thu-viec-lam.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/career-profile.ts",
+    "moi": "apps/frontend/lib/ho-so-nghe-nghiep.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/career-tracking.ts",
+    "moi": "apps/frontend/lib/theo-doi-ung-tuyen.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/career.ts",
+    "moi": "apps/frontend/lib/viec-lam.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/community.ts",
+    "moi": "apps/frontend/lib/cong-dong.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/event-date.ts",
+    "moi": "apps/frontend/lib/ngay-gio-su-kien.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/homepage.ts",
+    "moi": "apps/frontend/lib/noi-dung-trang-chu.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/item-content.ts",
+    "moi": "apps/frontend/lib/noi-dung-chi-tiet.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/job-posting.ts",
+    "moi": "apps/frontend/lib/dang-tin-tuyen-dung.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/locations.ts",
+    "moi": "apps/frontend/lib/danh-muc-dia-diem.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/mutations.ts",
+    "moi": "apps/frontend/lib/gui-thay-doi-du-lieu.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/news-catalog.ts",
+    "moi": "apps/frontend/lib/danh-muc-tin-tuc.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/news-html-client.ts",
+    "moi": "apps/frontend/lib/noi-dung-html-trinh-duyet.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/news.ts",
+    "moi": "apps/frontend/lib/tin-tuc.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/public-content.ts",
+    "moi": "apps/frontend/lib/noi-dung-cong-khai.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/public-feeds.ts",
+    "moi": "apps/frontend/lib/nguon-tin-cong-khai.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/public-pages.ts",
+    "moi": "apps/frontend/lib/danh-muc-trang-cong-khai.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/saved-jobs-server.ts",
+    "moi": "apps/frontend/lib/viec-da-luu-may-chu.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/saved-jobs.ts",
+    "moi": "apps/frontend/lib/viec-lam-da-luu.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/seo.ts",
+    "moi": "apps/frontend/lib/toi-uu-tim-kiem.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/services.ts",
+    "moi": "apps/frontend/lib/dich-vu.ts"
+  },
+  {
+    "cu": "apps/frontend/lib/similar-jobs.ts",
+    "moi": "apps/frontend/lib/viec-lam-tuong-tu.ts"
+  },
+  {
+    "cu": "deploy/backup.sh",
+    "moi": "deploy/sao-luu.sh"
+  },
+  {
+    "cu": "deploy/deploy.sh",
+    "moi": "deploy/trien-khai.sh"
+  },
+  {
+    "cu": "deploy/release-common.sh",
+    "moi": "deploy/tien-ich-phat-hanh.sh"
+  },
+  {
+    "cu": "deploy/rollback.sh",
+    "moi": "deploy/khoi-phuc-phien-ban.sh"
+  },
+  {
+    "cu": "docs/ARCHITECTURE.md",
+    "moi": "docs/kien-truc-he-thong.md"
+  },
+  {
+    "cu": "docs/ASSUMPTIONS.md",
+    "moi": "docs/gia-dinh-trien-khai.md"
+  },
+  {
+    "cu": "docs/CAREER-DESIGN.md",
+    "moi": "docs/thiet-ke-viec-lam.md"
+  },
+  {
+    "cu": "docs/CAREER-PLATFORM-IMPLEMENTATION.md",
+    "moi": "docs/trien-khai-nen-tang-nghe-nghiep.md"
+  },
+  {
+    "cu": "docs/CAREER-PLATFORM.md",
+    "moi": "docs/nen-tang-nghe-nghiep.md"
+  },
+  {
+    "cu": "docs/CAREER-PROFILE.md",
+    "moi": "docs/ho-so-nghe-nghiep.md"
+  },
+  {
+    "cu": "docs/CAREER-TRACKING.md",
+    "moi": "docs/theo-doi-ung-tuyen.md"
+  },
+  {
+    "cu": "docs/COMMUNITY-IMPLEMENTATION.md",
+    "moi": "docs/trien-khai-cong-dong.md"
+  },
+  {
+    "cu": "docs/DEMO.md",
+    "moi": "docs/huong-dan-demo.md"
+  },
+  {
+    "cu": "docs/DEPLOYMENT.md",
+    "moi": "docs/huong-dan-trien-khai.md"
+  },
+  {
+    "cu": "docs/ENVIRONMENTS.md",
+    "moi": "docs/cau-hinh-moi-truong.md"
+  },
+  {
+    "cu": "docs/FUNCTIONAL-CHECK-2026-11-26.md",
+    "moi": "docs/kiem-tra-chuc-nang-2026-11-26.md"
+  },
+  {
+    "cu": "docs/HANDOVER.md",
+    "moi": "docs/huong-dan-ban-giao.md"
+  },
+  {
+    "cu": "docs/JOB-POSTING-FLOW.md",
+    "moi": "docs/quy-trinh-dang-tuyen.md"
+  },
+  {
+    "cu": "docs/NEWS-EDITOR.md",
+    "moi": "docs/huong-dan-bien-tap-tin.md"
+  },
+  {
+    "cu": "docs/PROJECT-STRUCTURE.md",
+    "moi": "docs/cay-thu-muc.md"
+  },
+  {
+    "cu": "docs/RECRUIT-JOBS.md",
+    "moi": "docs/quan-ly-tin-tuyen-dung.md"
+  },
+  {
+    "cu": "docs/ROLLBACK.md",
+    "moi": "docs/huong-dan-khoi-phuc.md"
+  },
+  {
+    "cu": "docs/RUNBOOK.md",
+    "moi": "docs/huong-dan-van-hanh.md"
+  },
+  {
+    "cu": "docs/SAVED-JOBS.md",
+    "moi": "docs/viec-lam-da-luu.md"
+  },
+  {
+    "cu": "docs/THAY-ANH.md",
+    "moi": "docs/huong-dan-thay-anh.md"
+  },
+  {
+    "cu": "docs/UI-REDESIGN.md",
+    "moi": "docs/dieu-chinh-giao-dien.md"
+  },
+  {
+    "cu": "docs/VER01-AC-AUDIT.md",
+    "moi": "docs/doi-chieu-nghiem-thu-ver01.md"
+  },
+  {
+    "cu": "docs/VER01-PLAN.md",
+    "moi": "docs/ke-hoach-ver01.md"
+  },
+  {
+    "cu": "docs/VLU-UI-DESIGN.md",
+    "moi": "docs/thiet-ke-giao-dien-van-lang.md"
+  },
+  {
+    "cu": "docs/WEBSITE.md",
+    "moi": "docs/cau-truc-website.md"
+  },
+  {
+    "cu": "scripts/admin.mjs",
+    "moi": "scripts/chay-quan-tri.mjs"
+  },
+  {
+    "cu": "scripts/check-home-alumni.mjs",
+    "moi": "scripts/kiem-tra-trang-chu.mjs"
+  },
+  {
+    "cu": "scripts/check.mjs",
+    "moi": "scripts/kiem-tra-toan-bo.mjs"
+  },
+  {
+    "cu": "scripts/clean.mjs",
+    "moi": "scripts/don-ban-sinh-tu-dong.mjs"
+  },
+  {
+    "cu": "scripts/community-check.mjs",
+    "moi": "scripts/kiem-tra-cong-dong.mjs"
+  },
+  {
+    "cu": "scripts/dev.mjs",
+    "moi": "scripts/chay-phat-trien.mjs"
+  },
+  {
+    "cu": "scripts/local-accounts.mjs",
+    "moi": "scripts/tai-khoan-thu-nghiem.mjs"
+  },
+  {
+    "cu": "scripts/setup.mjs",
+    "moi": "scripts/cai-dat-du-an.mjs"
+  },
+  {
+    "cu": "scripts/smoke.mjs",
+    "moi": "scripts/kiem-tra-luong-chinh.mjs"
+  },
+  {
+    "cu": "scripts/test-career-platform.mjs",
+    "moi": "scripts/kiem-tra-nen-tang-nghe-nghiep.mjs"
+  },
+  {
+    "cu": "scripts/test-news-catalog.ts",
+    "moi": "scripts/kiem-tra-danh-muc-tin.ts"
+  },
+  {
+    "cu": "scripts/ui-review.mjs",
+    "moi": "scripts/kiem-tra-giao-dien.mjs"
+  }
+]

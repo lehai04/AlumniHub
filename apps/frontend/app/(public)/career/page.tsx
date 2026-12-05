@@ -1,17 +1,41 @@
+/**
+ * VAI TRÒ: Nội dung trang trong khu vực (public)/career.
+ * CÁCH ĐỌC: Tìm phần return (...) để sửa bố cục; các import ở đầu file chỉ ra thành phần và dữ liệu liên quan.
+ */
 import Link from "next/link";
-import { eventDate, readCareer, readSession } from "../../../lib/backend";
-import type { Candidate, Cv, History, Job, Profile } from "../../../lib/career";
-import { previewJobs } from "../../../lib/career-preview";
-import { previewProfile } from "../../../lib/career-profile";
-import { readPageIntro } from "../../../lib/public-content";
-import { sectionMetadata } from "../../../lib/seo";
-import { PageIntro } from "../page-intro";
-import { CvForm, JobForm } from "./career-forms";
-import { CareerLanding } from "./career-landing";
-import { CareerProfile } from "./career-profile";
+import { redirect } from "next/navigation";
+import {
+  careerListing,
+  previewJobs,
+} from "../../../lib/du-lieu-xem-thu-viec-lam";
+import { previewProfile } from "../../../lib/ho-so-nghe-nghiep";
+import {
+  readBackend,
+  readCareer,
+  readSession,
+} from "../../../lib/ket-noi-may-chu";
+import { readPageIntro } from "../../../lib/noi-dung-cong-khai";
+import { previewHistory } from "../../../lib/theo-doi-ung-tuyen";
+import { sectionMetadata } from "../../../lib/toi-uu-tim-kiem";
+import type {
+  Candidate,
+  Cv,
+  History,
+  Job,
+  Profile,
+} from "../../../lib/viec-lam";
+import { PageIntro } from "../gioi-thieu-trang";
+import { MyCommunityPosts } from "./bai-viet-cong-dong";
+import { CvForm } from "./bieu-mau-viec-lam";
+import { CareerLanding } from "./gioi-thieu-viec-lam";
+import { CareerProfile } from "./ho-so-nghe-nghiep";
+import { ApplicationHistory } from "./lich-su-ung-tuyen";
+import { RecruitJobs } from "./quan-ly-tin-tuyen-dung";
+import { SavedJobs } from "./viec-lam-da-luu";
 
 const tabs = [
   ["jobs", "Tìm việc"],
+  ["saved", "Việc làm đã lưu"],
   ["profile", "Hồ sơ nghề nghiệp"],
   ["cvs", "Kho CV"],
   ["recruit", "Tuyển dụng"],
@@ -33,29 +57,116 @@ export default async function CareerPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const [params, session] = await Promise.all([searchParams, readSession()]);
+  if (params.tab === "alerts" || params.tab === "notifications")
+    redirect("/career?notifications=1");
+  if (params.preview === "1" && process.env.APP_ENV !== "dev")
+    redirect("/career");
   const member =
     session.account?.role === "alumni" &&
     !session.account.id.startsWith("local:");
   const tab = tabs.find(([id]) => id === params.tab)?.[0] ?? "jobs";
+  if (tab === "recruit" && (member || params.preview === "1")) {
+    const preview = params.preview === "1";
+    const [jobs, candidates] = preview
+      ? [[], []]
+      : await Promise.all([
+          readCareer<Job[]>("own-jobs"),
+          Promise.resolve([] as { id: string; profile: Candidate }[]),
+        ]);
+    return (
+      <RecruitJobs
+        jobs={jobs.map(careerListing)}
+        candidates={candidates}
+        preview={preview}
+        reference={new Date().toISOString()}
+      />
+    );
+  }
+  if (
+    tab === "history" &&
+    (member || session.account?.role === "applicant" || params.preview === "1")
+  ) {
+    if (!member && params.preview !== "1") {
+      const response = await readBackend("/api/career/applications", true);
+      if (response.status === 403)
+        return (
+          <section className="page-section">
+            <h1>Lịch sử ứng tuyển</h1>
+            <p>Cần hoàn tất xác minh và cấp thẻ Alumni trước khi ứng tuyển.</p>
+          </section>
+        );
+      if (!response.ok) throw new Error("Application history unavailable");
+      return (
+        <ApplicationHistory
+          history={await response.json()}
+          accountId={session.account?.id}
+        />
+      );
+    }
+    const preview = params.preview === "1";
+    const reference = new Date().toISOString();
+    const history = preview
+      ? previewHistory(reference)
+      : await readCareer<History[]>("applications");
+    return (
+      <ApplicationHistory
+        history={history}
+        preview={preview}
+        accountId={session.account?.id}
+      />
+    );
+  }
+  if (tab === "saved" || params.saved === "1") {
+    const jobs =
+      member && params.preview !== "1"
+        ? await readCareer<Job[]>("saved-listings")
+        : [];
+    return (
+      <SavedJobs
+        jobs={params.preview === "1" ? previewJobs : jobs.map(careerListing)}
+        accountId={member ? session.account?.id : undefined}
+        preview={params.preview === "1"}
+        reference={new Date().toISOString()}
+      />
+    );
+  }
   if (tab === "jobs") {
-    // Khách chỉ xem tin minh họa; quyền đọc tin thật và ứng tuyển vẫn do backend kiểm tra.
-    const [intro, jobs, profile] = await Promise.all([
+    const [intro, listing, catalogs] = await Promise.all([
       readPageIntro("career"),
-      member ? readCareer<Job[]>("jobs") : Promise.resolve([]),
-      member ? readCareer<Profile>("profile") : Promise.resolve(null),
+      readBackend("/api/career-public/search?pageSize=50").then(
+        async (response) => {
+          if (!response.ok) throw new Error("Jobs unavailable");
+          return (await response.json()) as { jobs: Job[]; total: number };
+        },
+      ),
+      readBackend("/api/career-public/catalogs").then(async (response) =>
+        response.ok
+          ? ((await response.json()) as { kind: string; name: string }[])
+          : [],
+      ),
     ]);
     return (
       <CareerLanding
-        key={session.account?.id ?? "guest"}
+        key={`${session.account?.id ?? "guest"}:${JSON.stringify(params)}`}
         intro={intro}
-        jobs={jobs.length ? jobs : previewJobs}
+        jobs={listing.jobs.map(careerListing)}
+        totalJobs={listing.total}
+        categories={catalogs
+          .filter((item) => item.kind === "category")
+          .map((item) => item.name)}
         accountId={member ? session.account?.id : undefined}
-        specialty={profile?.profile.specialty}
-        initialSavedOnly={params.saved === "1"}
         initialSearch={{
+          category: typeof params.category === "string" ? params.category : "",
+          employment:
+            typeof params.employment === "string" ? params.employment : "",
+          sort: typeof params.sort === "string" ? params.sort : "",
+          alumni: typeof params.alumni === "string" ? params.alumni : "",
           q: typeof params.q === "string" ? params.q : "",
           location: typeof params.location === "string" ? params.location : "",
           mode: typeof params.mode === "string" ? params.mode : "",
+          provinceCode:
+            typeof params.provinceCode === "string" ? params.provinceCode : "",
+          wardCode: typeof params.wardCode === "string" ? params.wardCode : "",
         }}
       />
     );
@@ -67,7 +178,22 @@ export default async function CareerPage({
           readCareer<Cv[]>("cvs"),
         ])
       : [previewProfile, []];
-    return <CareerProfile data={data} cvs={cvs} preview={!member} />;
+    const requestedPage = Number(params.postsPage ?? 1);
+    const postsPage = Number.isSafeInteger(requestedPage)
+      ? Math.min(10000, Math.max(1, requestedPage))
+      : 1;
+    return (
+      <CareerProfile
+        data={data}
+        cvs={cvs}
+        preview={!member}
+        communityPosts={
+          member && session.account ? (
+            <MyCommunityPosts page={postsPage} accountId={session.account.id} />
+          ) : undefined
+        }
+      />
+    );
   }
   if (!member) {
     return (
@@ -106,8 +232,6 @@ export default async function CareerPage({
         ))}
       </nav>
       {tab === "cvs" && <CvSection />}
-      {tab === "recruit" && <RecruitSection />}
-      {tab === "history" && <HistorySection />}
     </section>
   );
 }
@@ -117,7 +241,10 @@ async function CvSection() {
   return (
     <>
       <h2>Kho CV</h2>
-      <p>{cvs.length}/5 tệp PDF · Tối đa 5 MB mỗi tệp.</p>
+      <p>
+        {cvs.length}/5 tệp PDF, DOC hoặc DOCX · Tối đa 5 MB mỗi tệp theo cấu
+        hình máy chủ.
+      </p>
       <CvForm full={cvs.length >= 5} />
       <div className="event-list">
         {cvs.map((cv) => (
@@ -128,83 +255,6 @@ async function CvSection() {
             </a>
             <CvForm cv={cv} key={cv.name} />
           </details>
-        ))}
-      </div>
-    </>
-  );
-}
-
-async function RecruitSection() {
-  const [jobs, candidates] = await Promise.all([
-    readCareer<Job[]>("own-jobs"),
-    readCareer<{ id: string; profile: Candidate }[]>("candidates"),
-  ]);
-  return (
-    <>
-      <h2>Soạn tin tuyển dụng</h2>
-      <JobForm />
-      <h2>Tin của tôi</h2>
-      <div className="event-list">
-        {jobs.length === 0 && <p>Bạn chưa tạo tin tuyển dụng.</p>}
-        {jobs.map((job) => (
-          <details className="info-card" key={job.id}>
-            <summary>
-              {job.title} ·{" "}
-              {job.closed_at
-                ? "Đã đóng"
-                : job.published_at
-                  ? "Đang tuyển"
-                  : "Bản nháp"}
-            </summary>
-            <Link href={`/career/received/${job.id}`}>Xem hồ sơ ứng tuyển</Link>
-            <JobForm key={JSON.stringify(job)} job={job} />
-          </details>
-        ))}
-      </div>
-      <h2>Ứng viên đang tìm việc</h2>
-      <p>
-        Hồ sơ rút gọn hiển thị khi bạn có tin đang tuyển và ứng viên bật chế độ
-        tìm việc.
-      </p>
-      <div className="event-list">
-        {candidates.length === 0 && <p>Chưa có hồ sơ phù hợp để hiển thị.</p>}
-        {candidates.map(({ id, profile }) => (
-          <article className="info-card career-copy" key={id}>
-            <h3>
-              <Link href={`/career/candidates/${id}`}>{profile.fullName}</Link>
-            </h3>
-            <p>
-              {[profile.specialty, profile.cohort].filter(Boolean).join(" · ")}
-            </p>
-            {profile.intro && <p>{profile.intro}</p>}
-            {profile.experience && <p>Kinh nghiệm: {profile.experience}</p>}
-            {profile.certificates && <p>Chứng chỉ: {profile.certificates}</p>}
-          </article>
-        ))}
-      </div>
-    </>
-  );
-}
-
-async function HistorySection() {
-  const history = await readCareer<History[]>("applications");
-  return (
-    <>
-      <h2>Lịch sử ứng tuyển</h2>
-      <div className="event-list">
-        {history.length === 0 && <p>Bạn chưa nộp hồ sơ ứng tuyển.</p>}
-        {history.map((item) => (
-          <article className="info-card" key={item.id}>
-            <h3>
-              <Link href={`/career/jobs/${item.job_id}`}>{item.title}</Link>
-            </h3>
-            <p>
-              {item.company} · Đã nộp {eventDate(item.submitted_at)}
-            </p>
-            <a href={`/api/career/applications/${item.id}/cv`} download>
-              {item.cv_name} (bản đã nộp)
-            </a>
-          </article>
         ))}
       </div>
     </>

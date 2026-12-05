@@ -1,0 +1,477 @@
+/* Chỉ áp dụng cho nội dung mạng lưới; hồ sơ bên trái dùng nguyên giao diện bảng tin. */
+.community-hub .community-network-board {
+  grid-template-columns: 232px minmax(0, 1fr);
+}
+.connections-main {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.connections-heading {
+  padding: 0 0 4px;
+}
+.connections-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 9px;
+  color: #bc1936;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+.connections-heading > span svg {
+  width: 16px;
+  height: 16px;
+}
+.connections-heading h1 {
+  color: #191f42;
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+.connections-heading p {
+  margin-top: 9px;
+  color: #737c8f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.connections-navigation {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dde2eb;
+}
+.connections-navigation > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: #677286;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.connections-navigation > a[aria-current] {
+  border-color: #efd6dd;
+  background: #fff0f3;
+  color: #c41838;
+  font-weight: 600;
+}
+.connections-navigation > a:hover {
+  background: white;
+}
+.connections-directory .network-search-panel {
+  gap: 18px;
+  padding: 24px;
+  border-color: #e2e6ee;
+  border-radius: 22px;
+  box-shadow: 0 3px 12px #1c244204;
+}
+.connections-directory .network-search-panel h2 {
+  color: #202642;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.connections-directory .network-search-panel p {
+  margin-top: 7px;
+  font-size: 13px;
+}
+.connections-directory .network-search label {
+  display: block;
+  margin-bottom: 6px;
+  color: #69758a;
+  font-size: 12px;
+}
+.connections-directory .network-search > div {
+  padding: 5px 5px 5px 14px;
+  border-color: #dfe3ec;
+  border-radius: 16px;
+  background: #fafbfe;
+}
+.connections-directory .network-search input[name="q"] {
+  min-width: 0;
+  background: transparent;
+  font-size: 14px;
+}
+.connections-directory .network-search .button {
+  min-height: 38px;
+  border-radius: 12px;
+  background: #b71d40;
+  font-size: 13px;
+}
+.connections-directory .network-results-heading {
+  align-items: center;
+  margin-bottom: 16px;
+}
+.connections-directory .network-results-heading h2 {
+  color: #242a44;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+}
+.connections-directory .network-member-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.connections-directory .network-member-card {
+  padding: 0 18px 18px;
+  border-color: #e1e5ee;
+  border-radius: 22px;
+  box-shadow: 0 2px 5px #1c244204;
+}
+.connections-directory .network-member-cover {
+  width: calc(100% + 36px);
+  height: 70px;
+  background-image:
+    linear-gradient(#192b5122, #192b5110),
+    url("/images/cong-dong/anh-bia-the-thanh-vien.jpg");
+}
+.connections-directory .network-member-avatar-link {
+  margin-top: -32px;
+}
+.connections-directory .member-identity {
+  width: 72px;
+  height: 72px;
+  background: #f0f1f6;
+  color: #4f5d76;
+  font-size: 22px;
+}
+.connections-directory .network-member-info {
+  padding-top: 10px;
+}
+.connections-directory .network-member-info h3 {
+  color: #202642;
+  font-size: 15px;
+  font-weight: 700;
+}
+.connections-directory .network-member-headline {
+  margin-top: 5px;
+  color: #69758b;
+  font-size: 12px;
+}
+.connections-directory .network-member-school {
+  margin-top: 12px;
+  color: #7b8495;
+  font-size: 11px;
+}
+.connections-directory .network-member-location {
+  color: #7b8495;
+  font-size: 11px;
+}
+.connections-directory .member-actions {
+  gap: 6px;
+  margin-top: 18px;
+}
+.connections-directory .member-actions .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.connections-directory
+  :where(.member-actions > .community-action:first-child)
+  > .button {
+  border-color: #edbec9;
+  background: #fff8fa;
+  color: #c41838;
+}
+.connections-directory
+  :where(.member-actions > .community-action:nth-child(2))
+  > .button {
+  background: transparent;
+}
+.connections-directory .member-actions output:empty {
+  display: none;
+}
+.connections-directory .member-pending {
+  font-size: 11px;
+}
+.connections-group {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #e1e5ed;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 3px 12px #1c244204;
+}
+.connections-group > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid #edf0f5;
+}
+.connections-main .connections-group h2 {
+  color: #232943;
+  font: 600 17px / 1.4 var(--font-body);
+}
+.connections-main .connections-group header p {
+  margin-top: 4px;
+  color: #626b7e;
+  font-size: 12px;
+}
+.connections-main .connections-group header > span {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #f3f4f8;
+  color: #788298;
+  font-size: 11px;
+}
+.connections-main .connections-group-incoming header > span {
+  background: #fff0f3;
+  color: #bd1937;
+}
+.connections-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  padding: 0 22px;
+}
+.connections-person {
+  min-width: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid #eef0f5;
+}
+.connections-person-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #242a43;
+  text-decoration: none;
+}
+.connections-person-identity > .member-identity {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: #eff1f6;
+  color: #5c6780;
+  font-size: 16px;
+}
+.connections-person-identity > span:last-child {
+  min-width: 0;
+}
+.connections-person-identity strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+}
+.connections-person-identity small {
+  display: block;
+  margin-top: 3px;
+  color: #626b7e;
+  font-size: 11px;
+}
+.connections-person-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 60px;
+  margin-top: 14px;
+}
+.connections-person-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.connections-person-actions > .community-action {
+  flex: 1;
+}
+.connections-person-actions > .community-action > .button {
+  width: 100%;
+}
+.connections-group-incoming
+  .connections-person-actions
+  > .community-action:first-child
+  > .button {
+  background: #b71d40;
+  color: white;
+  border-color: #b71d40;
+}
+.connections-person-actions output:empty {
+  display: none;
+}
+.connections-person-actions > details > summary {
+  color: #626b7e;
+  cursor: pointer;
+  font-size: 11px;
+}
+.connections-person-actions > details[open] {
+  flex-basis: 100%;
+}
+.connections-person-actions > details[open] > .community-action {
+  margin-top: 6px;
+}
+.connections-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #626b7e;
+  font-size: 11px;
+}
+.connections-waiting svg {
+  width: 14px;
+  height: 14px;
+}
+.connections-group-empty {
+  padding: 24px 22px;
+  color: #626b7e;
+  font-size: 13px;
+}
+.connections-discover-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid #e1e5ed;
+  border-radius: 18px;
+  background: #fff;
+}
+.connections-main .connections-discover-note > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff0f3;
+  color: #d71335;
+}
+.connections-main .connections-discover-note h2 {
+  color: #333b53;
+  font: 600 14px / 1.5 var(--font-body);
+}
+.connections-main .connections-discover-note p {
+  margin-top: 4px;
+  color: #626b7e;
+  font-size: 12px;
+}
+.connections-discover-note > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #c41838;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.connections-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #9199a8;
+  font-size: 12px;
+  padding: 0 2px;
+}
+.connections-pagination a {
+  color: #68758b;
+  text-decoration: none;
+}
+.connections-main :is(button, a, summary, input):focus-visible {
+  outline: 2px solid #c41838;
+  outline-offset: 4px;
+}
+@media (max-width: 1150px) {
+  .community-hub .community-network-board {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  .connections-directory .network-member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .connections-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .connections-discover-note {
+    flex-wrap: wrap;
+  }
+  .connections-discover-note > a {
+    margin-left: 58px;
+  }
+}
+@media (max-width: 760px) {
+  .community-hub .community-network-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .connections-main {
+    gap: 20px;
+  }
+  .connections-heading h1 {
+    font-size: 26px;
+  }
+  .connections-heading p {
+    font-size: 13px;
+  }
+  .connections-navigation {
+    gap: 4px;
+  }
+  .connections-navigation > a {
+    gap: 6px;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .connections-directory .network-search-panel {
+    padding: 18px;
+  }
+  .connections-directory .network-search-panel h2 {
+    font-size: 18px;
+  }
+  .connections-group > header {
+    padding: 18px 16px;
+  }
+  .connections-card-grid {
+    padding-inline: 16px;
+  }
+  .connections-person-actions {
+    padding-left: 0;
+  }
+}
+@media (max-width: 520px) {
+  .connections-directory .network-member-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .connections-directory .network-search > div {
+    flex-wrap: wrap;
+  }
+  .connections-directory .network-search input[name="q"] {
+    flex: 1;
+  }
+  .connections-directory .network-search .button {
+    width: 100%;
+  }
+  .connections-group > header {
+    align-items: flex-start;
+  }
+  .connections-main .connections-group h2 {
+    font-size: 16px;
+  }
+  .connections-discover-note {
+    padding: 18px 16px;
+  }
+  .connections-main .connections-discover-note > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .connections-discover-note > a {
+    margin-left: 0;
+  }
+}

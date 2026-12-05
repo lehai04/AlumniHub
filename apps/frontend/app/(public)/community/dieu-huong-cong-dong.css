@@ -1,0 +1,162 @@
+/* HƯỚNG DẪN SỬA: Thanh điều hướng các mục cộng đồng.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.community-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  border-bottom: 1px solid #d9e0e8;
+  position: relative;
+  z-index: 2;
+}
+.community-navigation-main {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: stretch;
+  gap: 32px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.community-navigation-main > a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 16px 0;
+  position: relative;
+  white-space: nowrap;
+  color: #637083;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.community-navigation-main > a::after {
+  content: "";
+  height: 3px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.community-navigation-main > a:hover {
+  color: #1c2c42;
+}
+.community-navigation-main > a[aria-current] {
+  color: var(--red-dark);
+  font-weight: 600;
+}
+.community-navigation-main > a[aria-current]::after {
+  transform: scaleX(1);
+}
+.community-navigation-more {
+  position: relative;
+  flex-shrink: 0;
+}
+.community-navigation-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d9e0e8;
+  border-radius: 8px;
+  background: white;
+  color: #3c4d62;
+  font-size: 14px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.community-navigation-more > summary::-webkit-details-marker {
+  display: none;
+}
+.community-navigation-more > summary svg {
+  width: 16px;
+  height: 16px;
+}
+.community-navigation-more > summary:hover,
+.community-navigation-more[open] > summary {
+  border-color: #aebbc9;
+  color: #1c2c42;
+}
+.community-navigation-more[data-active] > summary {
+  color: var(--red-dark);
+  border-color: #e5adb6;
+}
+.community-navigation-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 264px;
+  max-width: calc(100vw - 40px);
+  padding: 8px;
+  display: grid;
+  gap: 4px;
+  background: white;
+  border: 1px solid #e0e5eb;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px #1c2c4214;
+}
+.community-navigation-dropdown > p {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #637083;
+}
+.community-navigation-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #273343;
+  font-size: 14px;
+  text-decoration: none;
+}
+.community-navigation-dropdown > a:last-child {
+  border-top: 1px solid #e0e5eb;
+  border-radius: 0;
+  padding-top: 14px;
+  margin-top: 4px;
+}
+.community-navigation-dropdown > a:hover,
+.community-navigation-dropdown > a[aria-current] {
+  background: #f1f3f5;
+  color: var(--red-dark);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .community-navigation-main > a::after {
+    transition: transform 220ms var(--vlu-ease);
+  }
+}
+@media (max-width: 760px) {
+  .community-navigation {
+    gap: 16px;
+  }
+  .community-navigation-main {
+    gap: 24px;
+  }
+  .community-navigation-main > a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .community-navigation-more > summary {
+    justify-content: center;
+    width: 40px;
+    padding: 8px;
+  }
+  .community-navigation-more > summary > span,
+  .community-navigation-more > summary > svg:last-child {
+    display: none;
+  }
+}

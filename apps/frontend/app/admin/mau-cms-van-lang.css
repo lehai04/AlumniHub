@@ -1,0 +1,418 @@
+/* Tham chiếu giao diện CMS Viện Sau Đại học Văn Lang, trang event-registrations.
+ * Nội dung, quyền và luồng nghiệp vụ thuộc Alumni Hub.
+ */
+.cms-shell {
+  --cms-sidebar: #20243f;
+  --cms-background: #f7f8fb;
+  --cms-surface: #fff;
+  --cms-ink: #20243f;
+  --cms-accent: #b01035;
+  --cms-border: #e3e5eb;
+  --text: #20243f;
+  --muted: #677085;
+  --line: #e3e5eb;
+  --paper: #f7f8fb;
+  --red: #d31338;
+  --red-dark: #b01035;
+  --navy: #20243f;
+  grid-template-columns: 248px minmax(0, 1fr);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.cms-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  background: #20243f;
+  color: #eef0f8;
+  border-color: #20243f;
+}
+.cms-brand {
+  margin: 0 12px 24px;
+  gap: 12px;
+}
+.cms-brand .university-logo {
+  width: 188px;
+  padding: 16px 12px;
+  max-height: none;
+  background: #fff;
+  border-radius: 12px;
+  filter: none;
+  mix-blend-mode: normal;
+}
+.cms-brand strong {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.cms-brand small {
+  color: #bfc5d9;
+  font-size: 12px;
+}
+.cms-nav-group {
+  margin-top: 12px;
+}
+.cms-nav-group > p {
+  color: #aeb8d2;
+  font-size: 11px;
+  font-weight: 500;
+}
+.cms-nav a {
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #eef0f8;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.cms-nav a svg {
+  color: #c8cee0;
+}
+.cms-nav a:hover {
+  background: #303552;
+  color: #fff;
+}
+.cms-nav a[aria-current="page"] {
+  background: #d31338;
+  color: #fff;
+}
+.cms-nav a[aria-current="page"] svg {
+  color: #fff;
+}
+.cms-institution {
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding: 24px 12px 0;
+  color: #aeb8d2;
+  font-size: 12px;
+}
+.cms-institution strong {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cms-institution .session-signout {
+  margin-top: 16px;
+}
+.cms-institution .session-signout .button {
+  justify-content: start;
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #eef0f8;
+  font-size: 13px;
+  font-weight: 400;
+}
+.cms-topbar {
+  min-height: 76px;
+  padding: 16px 32px;
+  background: #fff;
+  border-color: #e3e5eb;
+}
+.cms-topbar-title {
+  color: #20243f;
+  font-size: 12px;
+}
+.cms-topbar-title > span {
+  margin-left: 12px;
+  font-weight: 600;
+}
+.cms-topbar > a {
+  margin-left: auto;
+  color: #677085;
+  font-size: 12px;
+}
+.cms-content {
+  padding: 32px 28px;
+}
+.cms-shell .cms-manage h1,
+.cms-shell .cms-content > .page-section > h1,
+.cms-shell .insights h1,
+.cms-shell .cms-signin h1 {
+  font-family: var(--font-body);
+  color: #20243f;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.cms-shell .cms-manage h2 {
+  color: #20243f;
+  font-size: 22px;
+  font-weight: 600;
+}
+.cms-shell .cms-manage h3 {
+  font-family: var(--font-body);
+}
+.cms-shell :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #b01035;
+  outline-offset: 3px;
+}
+.cms-sidebar :where(a, button):focus-visible {
+  outline-color: #fff;
+}
+.cms-shell .cms-data-surface {
+  border-radius: 16px;
+  border-color: #e3e5eb;
+  background: #fff;
+}
+.cms-data-table th {
+  color: #4a5269;
+  background: #f5f6fa;
+  border-color: #eaecf0;
+}
+.cms-data-table td {
+  border-color: #f0f1f5;
+  color: #3d435b;
+}
+.cms-data-table tbody tr:hover {
+  background: #fcfcfe;
+}
+.cms-data-table tbody tr:focus-within {
+  background: #fff5f7;
+}
+.cms-data-table .cms-data-title {
+  color: #a81032;
+  font-weight: 600;
+}
+.cms-shell .cms-data-title:focus-visible {
+  outline-offset: 4px;
+}
+.cms-data-toolbar input {
+  min-height: 42px;
+  border-radius: 10px;
+  border-color: #cbd0da;
+  font-size: 14px;
+}
+.cms-search-control {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  min-width: 0;
+  width: min(100%, 440px);
+}
+.cms-search-control label {
+  flex: 1;
+  min-width: 0;
+}
+.cms-search-submit {
+  height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #e3e5eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #3d435b;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cms-data-toolbar.cms-data-filters {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.5fr) repeat(2, minmax(160px, 1fr));
+  gap: 16px;
+  align-items: end;
+  padding: 20px 24px;
+}
+.cms-data-filters .cms-search-control,
+.cms-data-filters label {
+  width: 100%;
+}
+.cms-filter-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #20243f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cms-filter-control select {
+  min-height: 42px;
+  width: 100%;
+  padding: 8px 12px;
+  color: #20243f;
+  border: 1px solid #cbd0da;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+.cms-search-submit:hover {
+  border-color: #b01035;
+  color: #b01035;
+}
+.cms-data-pagination {
+  border-color: #f0f1f5;
+}
+.cms-data-pagination button {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+}
+.cms-shell .cms-record-dialog {
+  background: #f7f8fb;
+}
+.cms-shell .cms-record-dialog > header {
+  background: #20243f;
+  border-top-color: #d31338;
+}
+.cms-shell .cms-record-dialog > header h2 {
+  font-weight: 600;
+}
+.cms-detail-section > header {
+  border-left-color: #bec5d5;
+}
+.insights-stat,
+.insights-panel {
+  box-shadow: none;
+}
+.insights h1,
+.insights h2 {
+  letter-spacing: 0;
+}
+.insights-donut > div {
+  background: #fff;
+}
+.cms-signin-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1080px;
+  margin: 32px auto;
+  border: 1px solid #e3e5eb;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.cms-signin-campus {
+  position: relative;
+  margin: 0;
+  min-height: 440px;
+  background: #20243f;
+}
+.cms-signin-campus img {
+  object-fit: cover;
+}
+.cms-signin-campus figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px;
+  background: #20243fed;
+  color: #fff;
+}
+.cms-signin-campus strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+}
+.cms-signin-campus p {
+  color: #dce1ef;
+  font-size: 13px;
+}
+.cms-shell .cms-signin-layout .cms-signin {
+  margin: 0;
+  border: 0;
+  padding: 36px;
+  border-radius: 0;
+  align-content: center;
+}
+@media (max-width: 1150px) {
+  .cms-shell {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+  .cms-content {
+    padding: 24px;
+  }
+  .cms-data-toolbar.cms-data-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cms-data-filters .cms-search-control {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .cms-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-sidebar {
+    display: block;
+    padding: 16px;
+  }
+  .cms-brand {
+    margin: 0 0 16px;
+    gap: 16px;
+  }
+  .cms-brand .university-logo {
+    width: 140px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .cms-nav a {
+    min-height: 44px;
+  }
+  .cms-institution {
+    margin-top: 12px;
+    padding: 12px 0 0;
+    border-top: 1px solid #373c58;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .cms-institution > span {
+    display: none;
+  }
+  .cms-institution .session-signout {
+    margin: 0 0 0 auto;
+  }
+  .cms-topbar {
+    min-height: 56px;
+    padding: 12px 16px;
+  }
+  .cms-topbar-title {
+    font-size: 11px;
+  }
+  .cms-topbar-title > span {
+    margin-left: 4px;
+  }
+  .cms-content {
+    padding: 24px 16px;
+  }
+  .cms-shell .cms-manage h1,
+  .cms-shell .cms-content > .page-section > h1,
+  .cms-shell .insights h1 {
+    font-size: 26px;
+  }
+  .cms-manage > header {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  .cms-data-toolbar.cms-data-filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .cms-data-filters .cms-search-control {
+    grid-column: auto;
+  }
+  .cms-shell :where(input, select, .button, .cms-search-submit) {
+    min-height: 44px;
+  }
+  .cms-signin-layout {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+  .cms-signin-campus {
+    min-height: 180px;
+  }
+  .cms-shell .cms-signin-layout .cms-signin {
+    padding: 24px;
+  }
+}
+.cms-shell.cms-shell-guest {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cms-shell *,
+  .cms-shell *::before,
+  .cms-shell *::after {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

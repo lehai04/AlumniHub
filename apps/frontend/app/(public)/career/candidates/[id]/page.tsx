@@ -1,8 +1,12 @@
+/**
+ * VAI TRÒ: Nội dung trang trong khu vực (public)/career/candidates/[id].
+ * CÁCH ĐỌC: Tìm phần return (...) để sửa bố cục; các import ở đầu file chỉ ra thành phần và dữ liệu liên quan.
+ */
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { readBackend } from "../../../../../lib/backend";
-import type { Candidate } from "../../../../../lib/career";
-import { privateRobots } from "../../../../../lib/seo";
+import { readBackend } from "../../../../../lib/ket-noi-may-chu";
+import { privateRobots } from "../../../../../lib/toi-uu-tim-kiem";
+import type { Candidate } from "../../../../../lib/viec-lam";
 
 export const metadata = { title: "Hồ sơ ứng viên", robots: privateRobots };
 

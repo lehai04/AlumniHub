@@ -1,0 +1,392 @@
+/* Các quy tắc chung cho toàn bộ khu quản trị. */
+.cms-shell {
+  display: grid;
+  min-height: 100vh;
+  color: var(--cms-ink);
+  background: var(--cms-background);
+}
+.cms-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.cms-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+}
+.cms-brand strong,
+.cms-brand small {
+  display: block;
+}
+.cms-nav,
+.cms-nav-group {
+  display: grid;
+}
+.cms-nav a {
+  min-width: 0;
+  text-decoration: none;
+}
+.cms-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #fff;
+  border-bottom: 1px solid #e3e5eb;
+  color: #677085;
+}
+.cms-topbar a {
+  text-decoration: none;
+}
+.cms-topbar a:hover {
+  color: #b01035;
+}
+.cms-content {
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.cms-content > .page-section {
+  padding: 0;
+}
+.cms-shell-guest {
+  grid-template-rows: auto 1fr;
+}
+.cms-content .info-card {
+  border-radius: 0.8rem;
+}
+
+.cms-content .event-form {
+  width: min(100%, 45rem);
+  max-width: none;
+}
+
+.cms-signin .event-form {
+  width: 100%;
+}
+
+.cms-content > .page-section > .event-form {
+  padding: clamp(0.85rem, 3vw, 1.4rem);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+
+.cms-content .event-form fieldset {
+  min-width: 0;
+  padding: 0.85rem;
+  margin-block: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
+.cms-content .event-form legend {
+  padding-inline: 0.4rem;
+  font-weight: 700;
+}
+
+.cms-content .event-form :is(input, select, textarea) {
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border-color: #c9ceda;
+}
+
+.cms-content .event-form textarea {
+  resize: vertical;
+}
+
+.cms-content .report-scroll {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.cms-shell-guest {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.cms-shell-guest .cms-sidebar {
+  position: static;
+  height: auto;
+  padding-block: 0.75rem;
+}
+
+.cms-shell-guest .cms-brand {
+  margin: 0;
+}
+
+.cms-signin {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin: 1rem auto;
+  width: min(100%, 30rem);
+  padding: clamp(1.2rem, 4vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: white;
+}
+
+.session-signout {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+.session-signout output:empty {
+  display: none;
+}
+
+.cms-content .cms-event-card {
+  display: grid;
+  gap: 16px;
+}
+.cms-event-card h3,
+.cms-event-card p {
+  margin: 0;
+}
+.cms-event-attendance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.cms-registration-refresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block: 16px;
+}
+.cms-registration-refresh small {
+  color: var(--muted);
+}
+/* Khung quản trị: bề mặt trung tính, một màu nhấn thương hiệu. */
+.cms-shell {
+  --cms-sidebar: #30272a;
+  --cms-background: #f7f8fb;
+  --cms-ink: #20243f;
+  --cms-accent: #b01035;
+  --line: #eaecf0;
+  --muted: #677085;
+  --text: #20243f;
+  --paper: #f7f8fb;
+  grid-template-columns: 256px minmax(0, 1fr);
+  font-family: var(--font-body);
+}
+.cms-sidebar {
+  background: var(--cms-sidebar);
+  color: #f5efea;
+  border-right: 1px solid #493c41;
+  padding: 24px 16px;
+}
+.cms-brand {
+  margin: 0 8px 32px;
+  gap: 12px;
+}
+.cms-brand strong {
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.cms-brand small {
+  color: #d1c3c4;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.cms-brand .university-logo {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fff;
+  width: 180px;
+  max-height: 64px;
+  object-fit: contain;
+  object-position: left;
+}
+.cms-nav,
+.cms-nav-group {
+  gap: 4px;
+}
+.cms-nav-group {
+  margin-top: 24px;
+}
+.cms-nav-group > p {
+  padding: 0 12px;
+  margin-bottom: 4px;
+  color: #c9b9bb;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.cms-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  min-height: 40px;
+  color: #f5efea;
+  font-size: 14px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 6px;
+}
+.cms-nav a svg {
+  flex-shrink: 0;
+  color: #d1c3c4;
+}
+.cms-nav a:hover {
+  background: #493c41;
+  color: #fff;
+}
+.cms-nav a[aria-current="page"] {
+  color: #fff;
+  background: #a50d2d;
+  border: 0;
+  font-weight: 600;
+}
+.cms-nav a[aria-current="page"] svg {
+  color: #fff;
+}
+
+.cms-workspace {
+  min-width: 0;
+}
+.cms-topbar {
+  min-height: 64px;
+  padding: 12px 32px;
+  font-size: 12px;
+  gap: 12px;
+}
+.cms-topbar > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cms-topbar > .cms-staff-context {
+  margin-left: auto;
+  font-size: 12px;
+  color: #677085;
+  padding-right: 16px;
+  border-right: 1px solid #e3e5eb;
+}
+.cms-topbar .session-signout .button {
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 12px;
+  background: #fff;
+  color: #51576c;
+  border: 1px solid #e3e5eb;
+  border-radius: 6px;
+}
+.cms-topbar .session-signout {
+  gap: 0;
+}
+.cms-content {
+  width: min(100%, 1480px);
+  padding: 32px;
+}
+.cms-content :is(h1, h2, h3) {
+  font-family: var(--font-body);
+}
+.cms-content > .page-section > h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.cms-content .event-form legend {
+  font-weight: 500;
+}
+.cms-content .info-card {
+  box-shadow: none;
+  border-color: #e3e5eb;
+  border-radius: 10px;
+}
+.cms-content .button {
+  border-radius: 6px;
+  font-weight: 500;
+}
+.cms-content .button-primary {
+  background: #b01035;
+  border-color: #b01035;
+}
+.cms-shell-guest {
+  grid-template-columns: 1fr;
+}
+.cms-shell-guest .cms-brand {
+  margin: 0;
+  flex-direction: row;
+  align-items: center;
+}
+.cms-shell-guest .cms-sidebar {
+  padding: 16px 32px;
+}
+@media (max-width: 1150px) {
+  .cms-shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .cms-content {
+    padding: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .cms-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-sidebar {
+    padding: 16px;
+    position: static;
+    height: auto;
+  }
+  .cms-brand {
+    margin: 0 0 16px;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .cms-brand .university-logo {
+    width: 140px;
+  }
+  .cms-brand strong {
+    font-size: 16px;
+  }
+  .cms-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    align-items: start;
+    padding-bottom: 4px;
+  }
+  .cms-nav > a {
+    flex-shrink: 0;
+  }
+  .cms-nav-group {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .cms-nav-group > p {
+    display: none;
+  }
+  .cms-nav a {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+
+  .cms-topbar {
+    padding: 12px 20px;
+  }
+  .cms-topbar > .cms-staff-context {
+    display: none;
+  }
+  .cms-topbar .session-signout {
+    margin-left: auto;
+  }
+  .cms-content {
+    padding: 24px 16px;
+  }
+}

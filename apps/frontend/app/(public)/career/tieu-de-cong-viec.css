@@ -1,0 +1,103 @@
+/* HƯỚNG DẪN SỬA: Trình bày tiêu đề công việc nhất quán.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.job-title-wrap {
+  display: inline;
+}
+.job-title-wrap > :is(a, button) {
+  cursor: pointer;
+}
+.job-hover-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #a9caff;
+  border-radius: 7px;
+  background: #f0f6ff;
+  color: #254368;
+  font-size: 14px;
+}
+.job-hover-hint > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #347ce2;
+}
+.job-hover-touch {
+  display: none;
+}
+.job-title-tooltip {
+  position: fixed;
+  z-index: 30;
+  display: grid;
+  gap: 12px;
+  max-height: min(360px, calc(100svh - 32px));
+  padding: 20px;
+  overflow-y: auto;
+  border: 1px solid #e2e5ec;
+  border-top: 3px solid var(--red);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 8px 32px #171d4526;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.job-title-tooltip > strong {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.job-tooltip-company {
+  color: var(--muted);
+  font-size: 13px;
+}
+.job-tooltip-salary {
+  color: var(--red);
+  font-weight: 650;
+}
+.job-tooltip-facts {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.job-tooltip-facts > span {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+}
+.job-title-tooltip svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.job-tooltip-copy {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+  color: #51596d;
+  font-size: 13px;
+}
+.job-tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #eceef3;
+  color: var(--red);
+  font-size: 12px;
+}
+@media (hover: none) {
+  .job-hover-desktop {
+    display: none;
+  }
+  .job-hover-touch {
+    display: inline;
+  }
+}

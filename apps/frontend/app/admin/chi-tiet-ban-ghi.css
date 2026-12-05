@@ -1,0 +1,433 @@
+/* Phân cấp thông tin cho khung chi tiết và trang biên tập CMS. */
+.cms-shell .cms-record-dialog {
+  width: min(1040px, calc(100vw - 40px));
+  background: #f7f8fb;
+  border-left: 0;
+}
+.cms-record-dialog > header {
+  padding: 28px 32px;
+  background: #30272a;
+  color: #fff;
+  border-top: 4px solid #ba233a;
+  border-bottom: 1px solid #57464d;
+}
+.cms-shell .cms-record-dialog > header h2 {
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 12px 0 0;
+  max-width: 860px;
+}
+.cms-record-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #ddced0;
+  font-size: 12px;
+  font-weight: 500;
+}
+.cms-record-kicker > span {
+  padding: 4px 10px;
+  border: 1px solid #8b767e;
+  color: #fff;
+  background: #493c41;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.cms-shell .cms-record-dialog > header small {
+  color: #ddced0;
+}
+.cms-record-subtitle {
+  color: #ddced0;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 10px;
+  max-width: 780px;
+}
+.cms-shell .cms-record-dialog > :where(header) > button {
+  color: #fff;
+  background: #493c41;
+  border-color: #8b767e;
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+}
+.cms-shell .cms-record-dialog > header > button:hover {
+  background: #b01035;
+  border-color: #b01035;
+}
+.cms-shell .cms-record-body {
+  padding: 28px 32px 40px;
+  gap: 24px;
+  background: #f7f8fb;
+  color: #20243f;
+  font-size: 14px;
+}
+.cms-record-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+  padding: 20px 0;
+  margin: 0;
+  border: 1px solid #d4d8e2;
+  background: #fff;
+  border-radius: 8px;
+}
+.cms-record-overview > div {
+  min-width: 0;
+  padding: 0 20px;
+  border-left: 1px solid #eaecf0;
+}
+.cms-record-overview > div:first-child {
+  border-left: 0;
+}
+.cms-record-overview dt {
+  color: #677085;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.cms-record-overview dd {
+  margin: 0;
+  color: #20243f;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.cms-record-content {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.cms-detail-section {
+  min-width: 0;
+  border: 1px solid #d4d8e2;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.cms-detail-section > header {
+  padding: 18px 24px;
+  border-bottom: 1px solid #e5e7ed;
+  border-left: 4px solid #344d70;
+  background: #f9fafc;
+}
+.cms-shell .cms-detail-section > header > h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  color: #20243f;
+}
+.cms-detail-section > header > :where(p) {
+  margin-top: 4px;
+  color: #677085;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cms-detail-section[data-action] {
+  border-color: #d9b5bd;
+}
+.cms-detail-section[data-action] > header {
+  border-left-color: #b01035;
+  background: #fbf1f3;
+}
+.cms-detail-section-body {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+  padding: 24px;
+}
+.cms-detail-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin: 0;
+}
+.cms-detail-fields > div {
+  min-width: 0;
+}
+.cms-detail-fields dt {
+  color: #677085;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.cms-detail-fields dd {
+  color: #20243f;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cms-detail-prose {
+  white-space: pre-wrap;
+  line-height: 1.85;
+  color: #3d435b;
+  font-size: 15px;
+}
+.cms-detail-notice {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid #b17a28;
+  background: #fff7e8;
+  color: #67491d;
+  font-size: 13px;
+}
+.cms-detail-actionbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.cms-shell
+  .cms-detail-section-body
+  :is(.event-form, .community-form, .career-platform-form) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+.cms-detail-section-body form > :is(fieldset, output, .form-actions, button),
+.cms-detail-section-body form label:has(textarea),
+.cms-detail-section-body :where(form) > p {
+  grid-column: 1 / -1;
+}
+.cms-shell .cms-detail-section-body form > fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.cms-detail-section-body form > fieldset > :is(button, p) {
+  grid-column: 1 / -1;
+}
+.cms-shell .cms-detail-section-body form label {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: #34435a;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 0;
+}
+.cms-shell
+  .cms-detail-section-body
+  form
+  :is(input:not([type="checkbox"]):not([type="hidden"]), select, textarea) {
+  min-width: 0;
+  width: 100%;
+  padding: 11px 12px;
+  background: #f9fafc;
+  border: 1px solid #bfcbdc;
+  border-radius: 5px;
+  color: #20243f;
+  font-size: 14px;
+}
+.cms-detail-section-body form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.cms-shell .cms-detail-section-body button[type="submit"] {
+  justify-self: start;
+  padding: 11px 20px;
+  border: 1px solid #b01035;
+  border-radius: 5px;
+  background: #b01035;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.cms-detail-section-body :is(input, select, textarea):focus-visible {
+  outline: 2px solid #b01035;
+  outline-offset: 2px;
+}
+.service-editor-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.service-editor-actions:empty {
+  display: none;
+}
+.cms-shell .service-editor-actions > button {
+  border: 1px solid #b01035;
+  background: #b01035;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.cms-shell .cms-record-content > .registration-person,
+.cms-shell .cms-record-content > .registration-guests {
+  background: #fff;
+  border: 1px solid #d4d8e2;
+  border-radius: 8px;
+  padding: 24px;
+}
+.cms-shell
+  .cms-record-content
+  > :is(.registration-person, .registration-guests)
+  > h3 {
+  color: #20243f;
+  font-size: 17px;
+  font-weight: 600;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7ed;
+}
+.cms-record-content > .cms-history {
+  background: #fff;
+  border: 1px solid #d4d8e2;
+  padding: 24px;
+  border-radius: 8px;
+}
+.cms-history ol {
+  border-left: 2px solid #cfdae8;
+  list-style: none;
+  padding-left: 20px;
+}
+.cms-history li {
+  position: relative;
+}
+.cms-history li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -26px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b01035;
+  border: 2px solid #fff;
+  box-sizing: content-box;
+}
+.cms-shell .cms-manage > .cms-editor-heading {
+  display: block;
+  padding: 28px 32px;
+  border-left: 5px solid #ba233a;
+  border-radius: 8px;
+  background: #30272a;
+  color: #fff;
+}
+.cms-editor-heading a {
+  color: #ddced0;
+  font-size: 12px;
+  text-decoration: none;
+}
+.cms-editor-heading a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.cms-editor-heading p {
+  color: #f0b7c3;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 20px 0 6px;
+}
+.cms-shell .cms-manage > .cms-editor-heading h1 {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+}
+.cms-editor-heading span {
+  display: block;
+  color: #ddced0;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 12px;
+  max-width: 860px;
+}
+.cms-shell .cms-manage :is(.news-edit-form legend, .alumni-editor-group > h2) {
+  color: #20243f;
+  font-size: 16px;
+  font-weight: 600;
+}
+.cms-shell .cms-manage .alumni-editor-group > h2 {
+  padding: 18px 20px;
+  border-bottom: 1px solid #e5e7ed;
+  border-left: 4px solid #344d70;
+  background: #f9fafc;
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .cms-shell .cms-record-dialog {
+    width: 100vw;
+  }
+  .cms-record-dialog > header {
+    padding: 22px 20px;
+  }
+  .cms-shell .cms-record-dialog > header h2 {
+    font-size: 23px;
+  }
+  .cms-shell .cms-record-body {
+    padding: 20px 16px 32px;
+  }
+  .cms-record-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+  }
+  .cms-record-overview > div {
+    padding-inline: 16px;
+  }
+  .cms-record-overview > div:nth-child(odd) {
+    border-left: 0;
+  }
+  .cms-detail-section > header {
+    padding: 16px;
+  }
+  .cms-detail-section-body {
+    padding: 20px 16px;
+  }
+  .cms-detail-fields {
+    gap: 20px;
+  }
+  .cms-shell .cms-manage > .cms-editor-heading {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 560px) {
+  .cms-shell
+    .cms-detail-section-body
+    :is(.event-form, .community-form, .career-platform-form),
+  .cms-shell .cms-detail-section-body form > fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-detail-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-record-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .cms-record-overview > div {
+    border-left: 0;
+    border-bottom: 1px solid #eaecf0;
+    padding-bottom: 16px;
+  }
+  .cms-record-overview > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.cms-detail-posttext {
+  padding: 18px 20px;
+  border-left: 3px solid #344d70;
+  background: #f5f8fc;
+  color: #20243f;
+  font-size: 15px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}

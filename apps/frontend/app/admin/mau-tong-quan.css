@@ -1,0 +1,222 @@
+/* Màu phân biệt các nhóm số liệu, luôn đi kèm nhãn bằng chữ. */
+.cms-shell .insights .insights-heading {
+  padding: 28px 32px;
+  background: #202b50;
+  border-left: 6px solid #e32750;
+  border-radius: 14px;
+  color: #fff;
+}
+.cms-shell .insights .insights-heading h1 {
+  color: #fff;
+}
+.cms-shell .insights .insights-heading p,
+.cms-shell .insights .insights-date small {
+  color: #dce5fb;
+}
+.cms-shell .insights .insights-heading .insights-eyebrow {
+  color: #ffbdca;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.cms-shell .insights .insights-date {
+  padding: 12px 16px;
+  background: #ffffff12;
+  border: 1px solid #ffffff24;
+  border-radius: 10px;
+}
+.cms-shell .insights .insights-stat {
+  --stat-color: #2059a4;
+  background: var(--stat-color);
+  border-color: var(--stat-color);
+  color: #fff;
+  box-shadow: 0 5px 14px #20243f12;
+  cursor: default;
+  animation: stat-appear 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 150ms,
+    box-shadow 150ms;
+}
+.cms-shell .insights .insights-stat:nth-child(2) {
+  --stat-color: #087460;
+  animation-delay: 80ms;
+}
+.cms-shell .insights .insights-stat:nth-child(3) {
+  --stat-color: #99530b;
+  animation-delay: 160ms;
+}
+.cms-shell .insights .insights-stat:nth-child(4) {
+  --stat-color: #7442ac;
+  animation-delay: 240ms;
+}
+.cms-shell .insights .insights-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px #20243f26;
+}
+.cms-shell .insights .insights-stat > div,
+.cms-shell .insights .insights-stat > small,
+.cms-shell .insights .insights-stat > div svg {
+  color: #fff;
+}
+.cms-shell .insights .insights-stat > div {
+  font-weight: 650;
+}
+.cms-shell .insights .insights-stat > div svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: #ffffff20;
+  border-radius: 9px;
+}
+.cms-shell .insights .insights-stat > strong {
+  font-weight: 750;
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(38px, 3.5vw, 52px);
+  line-height: 1.2;
+  padding-block: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.cms-shell .insights .insights-stat > small {
+  opacity: 0.95;
+  justify-content: center;
+  text-align: center;
+}
+@keyframes stat-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.cms-shell .insights .insights-panel {
+  border-top-width: 4px;
+}
+.cms-shell .insights .insights-growth {
+  border-top-color: #2059a4;
+  background: #f7faff;
+}
+.cms-shell .insights .insights-distribution {
+  border-top-color: #087460;
+  background: #f4fbf8;
+}
+.cms-shell .insights .insights-content {
+  border-top-color: #b01035;
+  background: #fff8fa;
+}
+.cms-shell .insights .insights-events {
+  border-top-color: #7442ac;
+  background: #faf7ff;
+}
+.cms-shell .insights .insights-panel h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.cms-shell .insights .insights-panel p,
+.cms-shell .insights .insights-panel small {
+  color: #505b70;
+}
+.cms-shell .insights .insights-chart-summary > :where(div:first-child) strong {
+  color: #2059a4;
+}
+.cms-shell .insights .insights-chart-summary > :where(div:nth-child(2)) strong {
+  color: #087460;
+}
+.cms-shell .insights .received {
+  background: #2059a4;
+}
+.cms-shell .insights .issued,
+.cms-shell .insights .published {
+  background: #087460;
+}
+.cms-shell .insights .draft {
+  background: #4281d1;
+}
+.cms-shell .insights .other {
+  background: #d88a12;
+}
+.cms-shell .insights .insights-donut {
+  box-shadow: 0 0 0 8px #08746009;
+}
+.cms-shell .insights .insights-donut strong {
+  color: #087460;
+  font-weight: 750;
+}
+.cms-shell .insights .insights-content-row {
+  background: #fff;
+  border: 1px solid #efdae1;
+  border-radius: 10px;
+  padding: 14px;
+}
+.cms-shell .insights .insights-content-row > :where(div:first-child) > span {
+  font-weight: 650;
+}
+.cms-shell .insights .insights-stack {
+  height: 10px;
+}
+.cms-shell .insights .insights-event-date {
+  background: #eee4fc;
+  border-color: #d9c6f2;
+  color: #623095;
+}
+.cms-shell .insights .insights-event-date span {
+  color: #623095;
+}
+.cms-shell .insights .insights-event-meter i {
+  background: #7442ac;
+}
+.cms-shell .insights .insights-event-total {
+  padding: 14px;
+  background: #eee4fc;
+  border-radius: 8px;
+  border-top: 0;
+}
+.cms-shell .insights .insights-event-total strong {
+  color: #623095;
+  font-weight: 700;
+}
+.cms-shell .insights .insights-task {
+  background: #fff4df;
+  border-color: #e8c788;
+  border-left: 4px solid #d88a12;
+}
+.cms-shell .insights .insights-task-icon {
+  background: #fbe4b8;
+  color: #885008;
+}
+.cms-shell .insights .insights-task strong {
+  color: #714209;
+  font-weight: 700;
+}
+.cms-shell .insights .insights-task > a {
+  background: #99530b;
+  color: #fff;
+  border-color: #99530b;
+  min-height: 44px;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .cms-shell .insights .insights-heading {
+    padding: 22px 18px;
+  }
+  .cms-shell .insights .insights-stat > div {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+  }
+  .cms-shell .insights .insights-content-rows {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cms-shell .insights .insights-stat {
+    transition: none;
+    animation: none;
+  }
+  .cms-shell .insights .insights-stat:hover {
+    transform: none;
+  }
+}

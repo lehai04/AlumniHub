@@ -1,0 +1,287 @@
+/* HƯỚNG DẪN SỬA: Banner ảnh, tiêu đề và hành động đầu trang.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.public-site .section-banner {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  min-height: clamp(440px, 38vw, 560px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1c2c42;
+  color: #fff;
+  border-radius: 0;
+}
+.public-site .public-main:has(.section-banner) {
+  width: 100%;
+  max-width: none;
+}
+.public-site .community-hub:has(> .section-banner) {
+  width: 100%;
+  max-width: none;
+  padding-top: 0;
+}
+.public-site .career-landing:not(.career-refined) > :not(.section-banner),
+.public-site .community-hub:has(> .section-banner) > :not(.section-banner),
+.public-site .page-section:has(> .section-banner) > :not(.section-banner) {
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+.public-site .page-section:has(> .section-banner) {
+  padding-top: 0;
+}
+.public-site .section-banner-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  max-width: none;
+  margin-inline: auto;
+  padding: 48px 0;
+  align-self: end;
+}
+.public-site .section-banner-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  color: #dce3ed;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.section-banner-eyebrow > span {
+  width: 24px;
+  height: 3px;
+  background: #ef6370;
+  flex-shrink: 0;
+}
+.public-site .section-banner h1 {
+  max-width: 760px;
+  margin: 0;
+  color: white;
+  font-family: var(--font-display);
+  padding-left: 24px;
+  border-left: 5px solid var(--red);
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-wrap: balance;
+  text-transform: none;
+  white-space: normal;
+}
+.public-site .section-banner-description {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: left;
+}
+.section-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  margin-top: 28px;
+}
+.public-site .section-banner-actions .button {
+  min-height: 42px;
+  padding: 10px 18px;
+  background: white;
+  color: #1c2c42;
+  border: 1px solid white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.public-site .section-banner-actions .button:hover {
+  background: #e9eef4;
+  border-color: #e9eef4;
+}
+.section-banner-secondary {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.section-banner-secondary:hover {
+  text-decoration: underline;
+}
+.section-banner-media {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.section-banner-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #10112914 0%,
+    #10112966 40%,
+    #101129eb 100%
+  );
+  pointer-events: none;
+}
+.section-banner-media img {
+  object-fit: cover;
+  object-position: center 45%;
+}
+.section-banner-caption {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1;
+  max-width: calc(100% - 40px);
+  padding: 8px 12px;
+  background: #1c2c42;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: white;
+}
+.public-site .collection-page > .section-banner {
+  width: 100%;
+  margin: 0;
+}
+.public-site .collection-page .collection-content,
+.public-site .home-page .home-shortcuts,
+.public-site .events-container {
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+}
+.public-site .services-sections {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.public-site .home-page .home-shortcuts {
+  margin-top: 24px;
+}
+.public-site .career-landing > .section-banner {
+  max-width: none;
+  margin: 0;
+}
+.public-site .career-hero {
+  max-width: 1240px;
+  margin: 24px auto 0;
+  padding: 24px;
+  border: 1px solid #e0e5eb;
+  border-radius: 12px;
+  background: white;
+  color: #273343;
+}
+.public-site .career-hero .career-suggestions {
+  color: #637083;
+}
+.public-site .career-hero .career-suggestions button {
+  color: #465b72;
+  border-color: #d8e0ea;
+  background: #f4f6f8;
+}
+.public-site .career-finder {
+  border: 1px solid #e0e5eb;
+}
+.public-site .career-campaign-copy h2 {
+  color: white;
+}
+.public-site .events-hero {
+  display: grid;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  background: transparent;
+  overflow: visible;
+}
+.public-site .events-hero::after,
+.public-site .events-hero-slide::before {
+  content: none;
+}
+.public-site .events-hero-slide {
+  position: relative;
+  grid-area: 1 / 1;
+  inset: auto;
+}
+.public-site .events-hero-slide:not([data-active="true"]) {
+  display: none;
+}
+.public-site .events-hero-dots {
+  position: static;
+  justify-content: center;
+  transform: none;
+  padding-top: 8px;
+}
+.public-site .events-hero-dots button::after {
+  background: #bec8d4;
+}
+.public-site .events-hero-dots button[aria-pressed="true"]::after {
+  background: var(--red);
+}
+.public-site .page-section > .section-banner {
+  margin-bottom: 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-banner-copy {
+    animation: vlu-arrive 500ms var(--vlu-ease) both;
+  }
+}
+@media (max-width: 900px) {
+  .public-site .section-banner-copy {
+    padding: 40px 0;
+  }
+}
+@media (max-width: 640px) {
+  .public-site .section-banner {
+    grid-template-columns: 1fr;
+    min-height: 420px;
+    border-radius: 0;
+  }
+  .public-site .section-banner-copy {
+    padding: 32px 0;
+  }
+  .public-site .section-banner h1 {
+    font-size: 32px;
+    padding-left: 16px;
+    letter-spacing: -0.7px;
+  }
+  .public-site .section-banner-eyebrow {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .public-site .section-banner-description {
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .section-banner-actions {
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .section-banner-media {
+    min-height: 0;
+  }
+  .section-banner-media::after {
+    background: linear-gradient(180deg, #10112933, #101129eb);
+  }
+  .section-banner-caption {
+    display: none;
+  }
+  .public-site .career-hero {
+    padding: 16px;
+  }
+}

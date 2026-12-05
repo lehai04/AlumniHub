@@ -1,0 +1,48 @@
+/* HƯỚNG DẪN SỬA: Trình bày thẻ và thông tin quyền lợi cựu sinh viên.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.alumni-member {
+  width: min(100%, 50rem);
+  margin-inline: auto;
+}
+.alumni-profile-card {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 35rem;
+  padding: clamp(1rem, 4vw, 1.8rem);
+  border-radius: 1.2rem;
+}
+.alumni-profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.alumni-profile-heading h2 {
+  margin: 0;
+}
+.alumni-profile-heading span {
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  background: #ebf3fa;
+  color: #002b49;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+.alumni-profile-pending {
+  border-color: #eac373;
+}
+.alumni-profile-pending .alumni-profile-heading span {
+  background: #fef3c7;
+  color: #78350f;
+}
+.approval-sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-block: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}

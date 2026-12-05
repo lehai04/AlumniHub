@@ -1,0 +1,176 @@
+.alumni-editor {
+  display: grid;
+  gap: 20px;
+}
+.alumni-editor fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.alumni-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 16px;
+  border: 1px solid #e0e5eb;
+  background: white;
+  border-radius: 8px;
+}
+.alumni-editor-toolbar output {
+  flex: 1 1 100%;
+  font-size: 14px;
+  color: #63344a;
+}
+.alumni-editor-note {
+  color: #64748b;
+  font-size: 14px;
+}
+.alumni-editor-group {
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid #e0e5eb;
+  border-radius: 10px;
+}
+.alumni-editor-group > h2 {
+  padding: 20px;
+  font-weight: 600;
+}
+.alumni-editor-group h2 small {
+  color: #64748b;
+  margin-left: 12px;
+}
+.alumni-editor-fields {
+  display: grid;
+  gap: 20px;
+  padding: 0 20px 20px;
+}
+.alumni-editor label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.alumni-editor :is(input:not([type="checkbox"]), textarea, select) {
+  width: 100%;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d8dee7;
+  border-radius: 6px;
+  background: white;
+  color: #181b3b;
+}
+.alumni-editor .alumni-editor-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.alumni-editor-checkbox input {
+  width: 16px;
+  height: 16px;
+}
+.alumni-editor-item {
+  display: grid;
+  gap: 16px;
+  border: 1px solid #e0e5eb;
+  border-radius: 8px;
+  padding: 20px;
+  background: #f9fafc;
+}
+.alumni-editor-item-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.alumni-editor-item-toolbar > strong {
+  flex: 1;
+  min-width: 120px;
+}
+.alumni-editor-item-toolbar > span {
+  cursor: grab;
+  font-size: 24px;
+  padding: 8px;
+}
+.alumni-editor-item button:not(.button),
+.alumni-editor-image button {
+  border: 1px solid #d8dee7;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: white;
+  cursor: pointer;
+  color: #34394d;
+}
+.alumni-editor button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.alumni-editor-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.alumni-editor-images {
+  display: grid;
+  gap: 16px;
+}
+.alumni-editor-image {
+  display: grid;
+  grid-template-columns: minmax(120px, 280px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px;
+  border: 1px solid #e0e5eb;
+  border-radius: 8px;
+}
+.alumni-editor-image .hub-person-photo {
+  aspect-ratio: 1.95;
+}
+.alumni-editor-image > div:last-child {
+  display: grid;
+  gap: 12px;
+}
+.alumni-editor-hero-preview {
+  max-width: 600px;
+  aspect-ratio: 21 / 9;
+}
+.alumni-editor-preview {
+  width: min(1400px, 98vw);
+  max-width: 98vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #e0e5eb;
+  border-radius: 12px;
+}
+.alumni-editor-preview::backdrop {
+  background: #111827a6;
+}
+.alumni-editor-preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.alumni-editor-preview .hub-content {
+  padding-bottom: 32px;
+}
+@media (max-width: 700px) {
+  .alumni-editor-field-grid,
+  .alumni-editor-image {
+    grid-template-columns: 1fr;
+  }
+  .alumni-editor-fields {
+    padding-inline: 12px;
+  }
+  .alumni-editor-item {
+    padding: 12px;
+  }
+}

@@ -24,7 +24,7 @@ services:
       retries: 20
   migrate:
     <<: *local-app
-    command: ["node", "apps/backend/dist/scripts/migrate.js"]
+    command: ["node", "apps/backend/dist/scripts/cap-nhat-cau-truc-du-lieu.js"]
     depends_on:
       db:
         condition: service_healthy
@@ -33,6 +33,18 @@ services:
     environment:
       APP_ENV: dev
       DATABASE_URL: postgresql://alumni:${POSTGRES_PASSWORD:?Run npm run setup}@db:5432/alumni
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
+      MEDIA_S3_BUCKET: ${MEDIA_S3_BUCKET:-}
+      MEDIA_S3_REGION: ${MEDIA_S3_REGION:-}
+      MEDIA_S3_ENDPOINT: ${MEDIA_S3_ENDPOINT:-}
+      MEDIA_S3_PATH_STYLE: ${MEDIA_S3_PATH_STYLE:-false}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       LOCAL_AUTH_ENABLED: ${LOCAL_AUTH_ENABLED:-false}
       LOCAL_ADMIN_PASSWORD: ${LOCAL_ADMIN_PASSWORD:-}
       LOCAL_ALUMNI_PASSWORD: ${LOCAL_ALUMNI_PASSWORD:-}

@@ -1,0 +1,837 @@
+/* Bố cục ứng tuyển theo thiết kế VLU: header/footer cố định, nội dung cuộn riêng. */
+.career-apply-dialog.application-modal {
+  width: min(1080px, calc(100% - 48px));
+  max-width: none;
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #181b3b;
+  box-shadow: 0 28px 100px #11152b38;
+}
+.application-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.application-modal::backdrop {
+  background: #15193275;
+  backdrop-filter: blur(5px);
+}
+.application-modal * {
+  box-sizing: border-box;
+}
+.application-modal svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.application-modal .application-header {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.application-header::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 160px;
+  border-radius: 50%;
+  right: 100px;
+  top: -135px;
+  transform: rotate(-15deg);
+  box-shadow:
+    0 16px #d7193220,
+    0 32px #d7193212,
+    0 48px #d7193209;
+  z-index: -1;
+}
+.application-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #d71932;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.application-eyebrow :where(svg) {
+  padding: 5px;
+  box-sizing: content-box;
+  border-radius: 12px;
+  background: #ffe8ec;
+}
+.application-modal .application-header h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.application-header :where(p) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 15px;
+}
+.application-modal .application-header button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 10px;
+  border: 0;
+  background: #f8f9fb;
+  border-radius: 10px;
+  color: #30394b;
+  cursor: pointer;
+}
+.application-modal :where(button, a, summary):focus-visible {
+  outline: 3px solid #870d2d;
+  outline-offset: 3px;
+}
+.application-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.application-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  min-height: 0;
+}
+.application-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.application-fields {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 6px 32px 24px;
+}
+.application-fields:disabled {
+  opacity: 0.75;
+}
+.application-section {
+  padding: 22px 0;
+}
+.application-section + .application-section {
+  border-top: 1px solid #e5e7eb;
+}
+.application-section :where(h3),
+.application-guidance :where(h3) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0 0 20px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+.application-section :where(h3 > svg),
+.application-guidance :where(h3 > svg) {
+  color: #d71932;
+}
+.application-contact {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px 16px;
+}
+.application-field-fullName {
+  grid-column: 1 / -1;
+}
+.application-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  min-width: 0;
+}
+.application-field :where(em),
+.application-label :where(em) {
+  color: #d71932;
+  font-style: normal;
+}
+.application-field :where(small) {
+  font-weight: 400;
+}
+.application-modal
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    textarea
+  ) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #b9c2d2;
+  border-radius: 8px;
+  background: #fff;
+  color: #181b3b;
+  font: inherit;
+  font-weight: 450;
+  padding: 12px 14px;
+  outline: none;
+}
+.application-modal
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"])) {
+  height: 46px;
+}
+.application-modal :where(input, textarea):focus {
+  border-color: #d71932;
+  box-shadow: 0 0 0 3px #d7193210;
+}
+.application-modal :where(input, textarea)[aria-invalid="true"] {
+  border-color: #d71932;
+}
+.application-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.application-input :where(svg) {
+  position: absolute;
+  left: 13px;
+  color: #64748b;
+  pointer-events: none;
+}
+.application-input :where(input) {
+  padding-left: 44px;
+}
+.application-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.application-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  margin: 0 0 14px;
+  min-width: 0;
+  background: #f5f6f8;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+.application-methods :where(button) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  padding: 10px 6px;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.application-methods :where(button)[aria-pressed="true"] {
+  background: #fff;
+  border-color: #f3d4da;
+  color: #870d2d;
+  box-shadow: 0 2px 5px #181b3b08;
+}
+.application-cv-list {
+  display: grid;
+  gap: 9px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.application-cv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #fff;
+}
+.application-cv.is-selected {
+  border-color: #d71932;
+  background: #fff5f6;
+}
+.application-cv :where(label) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.application-cv :where(input),
+.application-consent :where(input) {
+  width: 19px;
+  height: 19px;
+  accent-color: #d71932;
+  flex-shrink: 0;
+}
+.application-cv :where(label > svg) {
+  color: #d71932;
+}
+.application-cv :where(label span) {
+  min-width: 0;
+}
+.application-cv :where(strong),
+.application-file-preview :where(strong) {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.application-cv :where(small),
+.application-file-preview :where(small) {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+.application-cv :where(a) {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+.application-cv :where(a):hover {
+  background: #ffe8ec;
+  color: #d71932;
+}
+.application-empty {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+  background: #fafbfc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.application-empty :where(svg) {
+  color: #d71932;
+}
+.application-empty :where(button),
+.application-upload :where(p button) {
+  border: 0;
+  background: transparent;
+  color: #d71932;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  padding: 8px;
+}
+.application-upload {
+  background: #fff5f6;
+  padding: 14px;
+  border: 1px solid #f8dce1;
+  border-radius: 12px;
+}
+.application-upload :where(p) {
+  font-size: 13px;
+}
+.application-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.application-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 24px 16px;
+  border: 1px dashed #dfadb7;
+  border-radius: 10px;
+  background: #ffffff70;
+  color: #181b3b;
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.application-drop :where(svg) {
+  color: #d71932;
+  width: 32px;
+  height: 32px;
+}
+.application-drop :where(strong) {
+  font-size: 14px;
+}
+.application-drop :where(small) {
+  font-size: 12px;
+  color: #64748b;
+}
+.application-drop.is-dragging {
+  border-color: #d71932;
+  background: #ffe8ec;
+}
+.application-file-preview {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+}
+.application-file-preview > svg {
+  color: #d71932;
+}
+.application-file-preview > span {
+  min-width: 0;
+  flex: 1;
+}
+.application-file-preview :where(button) {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #d71932;
+  cursor: pointer;
+}
+.application-letter {
+  margin-top: 20px;
+}
+.application-modal :where(textarea) {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.65;
+}
+.application-counter {
+  text-align: right;
+  color: #64748b;
+  font-size: 12px;
+}
+.application-letter ~ .application-field {
+  margin-top: 18px;
+}
+.application-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.65;
+  cursor: pointer;
+}
+.application-consent :where(input) {
+  margin: 2px 0 0;
+}
+.application-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0 29px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.application-privacy :where(svg) {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+}
+.application-guidance {
+  min-width: 0;
+  background: linear-gradient(145deg, #fff5f6, #fcf9fb);
+  border-left: 1px solid #f2e5e9;
+  padding: 24px;
+}
+.application-guidance > summary {
+  display: none;
+}
+.application-guidance :where(h3) {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+.application-guidance :where(p) {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 5px 0 0;
+}
+.application-illustration {
+  position: relative;
+  width: 215px;
+  height: 180px;
+  margin: 0 auto 26px;
+  isolation: isolate;
+}
+.application-illustration::before {
+  content: "";
+  position: absolute;
+  inset: 12px -5px;
+  background: #fbe1e7;
+  border-radius: 45% 55% 40% 60%;
+  z-index: -2;
+}
+.application-paper {
+  position: absolute;
+  left: 58px;
+  top: 6px;
+  width: 120px;
+  height: 138px;
+  background: linear-gradient(130deg, #fff, #eceef7);
+  border-radius: 10px;
+  transform: rotate(12deg);
+  box-shadow: 0 10px 25px #870d2d12;
+  padding: 16px;
+  z-index: -1;
+}
+.application-paper :where(svg) {
+  color: #949bae;
+  width: 28px;
+  height: 28px;
+}
+.application-paper :where(b) {
+  color: #d71932;
+  font-size: 18px;
+  margin-left: 12px;
+  vertical-align: top;
+}
+.application-paper :where(i) {
+  display: block;
+  height: 5px;
+  margin-top: 12px;
+  background: #cdd1df;
+  border-radius: 3px;
+}
+.application-paper :where(i):last-child {
+  width: 65%;
+}
+.application-folder {
+  position: absolute;
+  left: 20px;
+  top: 88px;
+  width: 170px;
+  height: 70px;
+  border-radius: 8px 8px 22px 22px;
+  background: linear-gradient(140deg, #ff8c9b, #d71932);
+  transform: rotate(7deg);
+  box-shadow:
+    0 16px 18px -8px #b8173450,
+    inset 0 2px 3px #ffffff65;
+}
+.application-folder::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 65px;
+  height: 20px;
+  background: #fc8799;
+  border-radius: 8px 12px 0 0;
+}
+.application-illustration > span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  bottom: 7px;
+  width: 58px;
+  height: 58px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7584, #d71932);
+  box-shadow: 0 6px 14px #870d2d25;
+  color: white;
+}
+.application-illustration > span svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 3;
+}
+.application-timeline {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+}
+.application-timeline :where(li) {
+  display: flex;
+  position: relative;
+  gap: 13px;
+  padding: 0 0 22px;
+}
+.application-timeline :where(li):not(:last-child)::before {
+  content: "";
+  width: 2px;
+  background: #f4cbd4;
+  position: absolute;
+  left: 22px;
+  top: 44px;
+  bottom: 0;
+}
+.application-timeline :where(li > span) {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #fce5e9;
+  color: #d71932;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.application-timeline :where(h4) {
+  font-size: 14px;
+  margin: 2px 0 4px;
+  line-height: 1.5;
+}
+.application-timeline :where(li):last-child {
+  padding-bottom: 0;
+}
+.application-tip,
+.application-formats {
+  border: 1px solid #f6dce2;
+  border-radius: 12px;
+  padding: 17px;
+  background: #fff0f2;
+  margin-top: 24px;
+}
+.application-tip :where(ul) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.application-tip :where(li) {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.application-tip :where(li svg) {
+  color: #d71932;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.application-formats {
+  background: #ffffff75;
+  border-color: #ede7ed;
+}
+.application-formats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.application-formats > div > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  background: #fff;
+  border: 1px solid #f1e4e8;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.application-formats > div > span svg {
+  color: #d71932;
+}
+.application-formats > p {
+  text-align: center;
+  margin-top: 14px;
+}
+.application-footer {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(100px, 0.65fr) minmax(180px, 1fr);
+  gap: 12px;
+  padding: 14px 32px 20px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  box-shadow: 0 -4px 16px #181b3b04;
+}
+.application-footer .button {
+  min-height: 46px;
+  border-radius: 8px;
+  justify-content: center;
+  font-size: 14px;
+}
+.application-footer .button-primary {
+  background: #d71932;
+  border-color: #d71932;
+  color: #fff;
+}
+.application-footer .button-primary:hover:not(:disabled) {
+  background: #870d2d;
+}
+.application-footer :where(button):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.application-status {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+.application-status:empty {
+  display: none;
+}
+.application-status :where(p) {
+  margin: 0;
+}
+.application-status :where(progress) {
+  width: 100%;
+  height: 6px;
+  accent-color: #d71932;
+}
+.application-error {
+  color: #b11430;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.application-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff70;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: application-spin 0.8s linear infinite;
+}
+@keyframes application-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.application-success {
+  padding: 36px 32px;
+  text-align: center;
+  overflow-y: auto;
+}
+.application-success-mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  color: #d71932;
+  background: #fff0f2;
+}
+.application-success-mark :where(svg) {
+  width: 38px;
+  height: 38px;
+}
+.application-success :where(h3) {
+  font-size: 22px;
+}
+.application-success :where(p) {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.application-success .form-actions {
+  justify-content: center;
+  margin-top: 24px;
+}
+@media (min-width: 761px) {
+  .application-guidance:not([open]) > .application-guidance-content {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .career-apply-dialog.application-modal {
+    width: 100%;
+    max-height: var(--application-visible-height, 100dvh);
+    height: var(--application-visible-height, 100dvh);
+    top: var(--application-visible-top, 0px);
+    margin: 0;
+    border-radius: 0;
+  }
+  .application-modal .application-header {
+    padding: max(18px, env(safe-area-inset-top)) 20px 18px;
+  }
+  .application-modal .application-header h2 {
+    font-size: 21px;
+  }
+  .application-header :where(p) {
+    font-size: 13px;
+  }
+  .application-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .application-fields {
+    padding: 0 20px 12px;
+  }
+  .application-section {
+    padding: 20px 0;
+  }
+  .application-form {
+    flex: 1;
+  }
+  .application-footer {
+    padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .application-guidance {
+    margin: 0 20px 22px;
+    padding: 16px;
+    border: 1px solid #f2e5e9;
+    border-radius: 12px;
+  }
+  .application-guidance > summary {
+    display: list-item;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .application-guidance-content {
+    padding-top: 18px;
+  }
+  .application-illustration {
+    display: none;
+  }
+  .application-guidance :where(h3) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .application-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .application-field-fullName {
+    grid-column: auto;
+  }
+  .application-methods :where(button) {
+    font-size: 12px;
+  }
+  .application-methods :where(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .application-footer .button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .application-spinner {
+    animation: none;
+  }
+}

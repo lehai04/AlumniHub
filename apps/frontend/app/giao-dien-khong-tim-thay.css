@@ -1,0 +1,453 @@
+/* HƯỚNG DẪN SỬA: Kiểu trình bày trang không tìm thấy đường dẫn.
+ * Chỉnh màu, khoảng cách và bố cục tại đây; các tên class đang được giao diện sử dụng.
+ */
+.lost-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px;
+  background: #fffefa;
+  color: var(--navy);
+}
+.lost-brand {
+  display: block;
+  align-self: flex-start;
+}
+.lost-brand .university-logo {
+  width: 160px;
+}
+.lost-content {
+  width: min(100%, 680px);
+  margin-block: auto;
+  padding-top: 16px;
+  text-align: center;
+}
+.lost-code {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 11vw, 120px);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lost-illustration {
+  position: relative;
+  width: min(100%, 560px);
+  margin: -64px auto 16px;
+}
+.lost-scene {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lost-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lost-scene:disabled {
+  cursor: default;
+}
+.lost-content h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+}
+.lost-description {
+  max-width: 480px;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 28px;
+}
+.lost-back {
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #c4c2c9;
+}
+.lost-back:hover {
+  color: var(--red);
+  text-decoration-color: currentColor;
+}
+.lost-playback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.lost-playback svg {
+  width: 16px;
+  height: 16px;
+}
+.lost-playback:hover:not(:disabled) {
+  color: var(--navy);
+  background: #f0eee8;
+}
+.lost-playback:disabled {
+  cursor: default;
+}
+.lost-character {
+  transform-origin: 300px 300px;
+  animation: lost-character 7s ease-in-out infinite;
+}
+.lost-arm-left {
+  transform-origin: 277px 198px;
+  animation: lost-left-arm 7s ease-in-out infinite;
+}
+.lost-arm-right {
+  transform-origin: 323px 198px;
+  animation: lost-right-arm 7s ease-in-out infinite;
+}
+.lost-leg-left {
+  transform-origin: 291px 245px;
+  animation: lost-left-leg 7s ease-in-out infinite;
+}
+.lost-leg-right {
+  transform-origin: 309px 245px;
+  animation: lost-right-leg 7s ease-in-out infinite;
+}
+.lost-head {
+  transform-origin: 300px 180px;
+  animation: lost-head 7s ease-in-out infinite;
+}
+.lost-skin {
+  animation: lost-skin 7s linear infinite;
+}
+.lost-skeleton {
+  opacity: 0;
+  animation: lost-skeleton 7s linear infinite;
+}
+.lost-surprise,
+.lost-sparks,
+.lost-electric-glow {
+  opacity: 0;
+  animation: lost-electricity 7s linear infinite;
+}
+.lost-electric-glow {
+  opacity: 0;
+  stroke-opacity: 0.45;
+  fill-opacity: 0.45;
+}
+.lost-eyes {
+  transform-origin: 300px 144px;
+  animation: lost-eyes 7s linear infinite;
+}
+.lost-mouth {
+  animation: lost-mouth 7s linear infinite;
+}
+.lost-cable-left {
+  animation: lost-left-cable 7s ease-in-out infinite;
+}
+.lost-cable-right {
+  animation: lost-right-cable 7s ease-in-out infinite;
+}
+.lost-shadow {
+  transform-origin: 300px 300px;
+  animation: lost-shadow 7s ease-in-out infinite;
+}
+.lost-illustration[data-paused="true"] * {
+  animation-play-state: paused;
+}
+@keyframes lost-character {
+  0%,
+  14.28%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  7% {
+    transform: translateY(-2px);
+  }
+  18% {
+    transform: translate(0, -48px) rotate(-2deg);
+  }
+  23%,
+  33%,
+  43% {
+    transform: translate(2px, -48px) rotate(2deg);
+  }
+  28%,
+  38%,
+  48% {
+    transform: translate(-2px, -48px) rotate(-2deg);
+  }
+  52% {
+    transform: translateY(3px) rotate(-4deg);
+  }
+  57%,
+  70% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  85% {
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes lost-left-arm {
+  0%,
+  14.28%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  18%,
+  48% {
+    transform: rotate(65deg);
+  }
+  54%,
+  68% {
+    transform: rotate(-24deg);
+  }
+  76% {
+    transform: rotate(15deg);
+  }
+}
+@keyframes lost-right-arm {
+  0%,
+  14.28%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  18%,
+  48% {
+    transform: rotate(-65deg);
+  }
+  55%,
+  60%,
+  69% {
+    transform: rotate(-150deg);
+  }
+  57%,
+  65% {
+    transform: rotate(-162deg);
+  }
+  78% {
+    transform: rotate(-25deg);
+  }
+}
+@keyframes lost-left-leg {
+  0%,
+  14.28%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  18%,
+  48% {
+    transform: rotate(25deg);
+  }
+}
+@keyframes lost-right-leg {
+  0%,
+  14.28%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  18%,
+  48% {
+    transform: rotate(-25deg);
+  }
+}
+@keyframes lost-head {
+  0%,
+  14.28%,
+  48%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  55%,
+  70% {
+    transform: rotate(-12deg);
+  }
+  78% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes lost-skin {
+  0%,
+  21%,
+  33%,
+  38%,
+  49%,
+  100% {
+    opacity: 1;
+  }
+  23%,
+  31%,
+  40%,
+  47% {
+    opacity: 0;
+  }
+}
+@keyframes lost-skeleton {
+  0%,
+  21%,
+  33%,
+  38%,
+  49%,
+  100% {
+    opacity: 0;
+  }
+  23%,
+  31%,
+  40%,
+  47% {
+    opacity: 1;
+  }
+}
+@keyframes lost-electricity {
+  0%,
+  14.28%,
+  51%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  48% {
+    opacity: 1;
+  }
+}
+@keyframes lost-eyes {
+  0%,
+  5%,
+  9%,
+  14.28%,
+  53%,
+  76%,
+  80%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  7%,
+  78% {
+    opacity: 1;
+    transform: scaleY(0.1);
+  }
+  18%,
+  49% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+@keyframes lost-mouth {
+  0%,
+  14.28%,
+  53%,
+  100% {
+    opacity: 1;
+  }
+  18%,
+  49% {
+    opacity: 0;
+  }
+}
+@keyframes lost-shadow {
+  0%,
+  14.28%,
+  54%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  18%,
+  48% {
+    transform: scaleX(0.65);
+    opacity: 0.4;
+  }
+}
+@keyframes lost-left-cable {
+  0%,
+  14.28%,
+  90%,
+  100% {
+    d: path("M152 300C215 305 238 295 254 225");
+  }
+  18%,
+  48% {
+    d: path("M152 300C215 305 200 190 242 140");
+  }
+  55%,
+  70% {
+    d: path("M152 300C215 305 237 301 254 299");
+  }
+  78% {
+    d: path("M152 300C215 305 228 285 248 239");
+  }
+}
+@keyframes lost-right-cable {
+  0%,
+  14.28%,
+  90%,
+  100% {
+    d: path("M448 300C385 305 362 295 346 225");
+  }
+  18%,
+  48% {
+    d: path("M448 300C385 305 400 190 358 140");
+  }
+  55%,
+  76% {
+    d: path("M448 300C385 305 363 301 346 299");
+  }
+}
+@media (max-width: 540px) {
+  .lost-page {
+    padding: 24px 20px 32px;
+  }
+  .lost-brand .university-logo {
+    width: 136px;
+  }
+  .lost-content {
+    padding-top: 40px;
+  }
+  .lost-illustration {
+    margin-top: -32px;
+    margin-bottom: 20px;
+  }
+  .lost-description {
+    font-size: 16px;
+  }
+  .lost-actions {
+    gap: 8px 20px;
+    margin-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lost-illustration .lost-scene * {
+    animation: none;
+  }
+  .lost-skeleton,
+  .lost-surprise,
+  .lost-sparks,
+  .lost-electric-glow {
+    opacity: 0;
+  }
+}

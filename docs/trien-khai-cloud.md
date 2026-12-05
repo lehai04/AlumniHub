@@ -57,6 +57,8 @@ Từ Render tạo **Blueprint**, chọn repo và `render.yaml` ở gốc. File n
 
 Điền `DATABASE_URL` của **alumni_runtime**, Storage và `PUBLIC_SITE_URL` dự kiến của FE. Không cấp URL quyền migration cho dịch vụ web. Hai mật khẩu staff được Render sinh riêng; lấy trong dashboard và chuyển cho người thử qua kênh riêng. Tên đăng nhập: `admin` và `reviewer`.
 
+Image BE đã đóng gói CA công khai của Supabase. URL trên Render phải dùng `sslmode=verify-full&sslrootcert=/app/deploy/certificates/supabase-ca.crt`; không dùng đường dẫn `.local/...` của máy Windows. File `.env.render` local được chuẩn bị riêng để import lên Render, chứa mật khẩu và không được commit Git.
+
 Chạy migration và script quyền trước lần deploy đầu. Bản free không cần pre-deploy command: migration chạy từ máy theo bước 2. Sau khi deploy, `https://API.onrender.com/ready` phải trả HTTP 200. Giữ **một instance BE** vì phiên đăng nhập hiện lưu trong bộ nhớ; khởi động lại sẽ yêu cầu đăng nhập lại.
 
 SMTP chưa cấu hình thì email hàng đợi chưa gửi. Bản staging hiện không bật quy trình quên mật khẩu của dev; không coi email/quên mật khẩu là đã nghiệm thu chỉ vì đăng nhập thành công.

@@ -8,7 +8,8 @@ import { Pool } from "pg";
 export function createPool(connectionString: string) {
   return new Pool({
     connectionString,
-    connectionTimeoutMillis: 2000,
+    // Kết nối cloud lần đầu có thêm DNS, TLS và pooler; không dùng ngưỡng local.
+    connectionTimeoutMillis: process.env.APP_ENV === "dev" ? 2000 : 10000,
     query_timeout: 3000,
     max: 5,
   });

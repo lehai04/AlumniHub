@@ -23,6 +23,9 @@
 !db/
 !db/migrations/
 !db/migrations/*.sql
+!deploy/
+!deploy/certificates/
+!deploy/certificates/*.crt
 **/node_modules
 **/.next
 **/dist

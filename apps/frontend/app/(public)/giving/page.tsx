@@ -11,6 +11,7 @@ import {
 } from "../../../lib/dong-hanh-tai-tro";
 import { readBackend, readUnitSession } from "../../../lib/ket-noi-may-chu";
 import "./dong-hanh.css";
+import "./banner-tai-tro.css";
 
 export const metadata: Metadata = {
   title: "Đồng hành & Tài trợ",
@@ -46,54 +47,37 @@ export default async function GivingPage({
   );
   return (
     <div className="giving-explore">
-      <header className="giving-hero">
-        <div>
-          <p className="giving-eyebrow">
-            <GivingCategoryIcon category="community" /> KẾT NỐI & HỢP TÁC
-          </p>
-          <h1>
-            Đồng hành &amp;
-            <br />
-            <span>Tài trợ</span>
-          </h1>
-          <p className="giving-hero-lead">
-            Kết nối nguồn lực, phát triển cộng đồng.
-          </p>
-          <p>
-            Kết nối cựu sinh viên, doanh nghiệp và các đơn vị Văn Lang qua những
-            chương trình học bổng, nghiên cứu, sự kiện và phát triển cộng đồng.
-          </p>
-          <div className="giving-actions">
-            <a className="giving-button" href="#programs">
-              Khám phá chương trình <span aria-hidden="true">↓</span>
+      <header className="giving-campus-hero">
+        <Image
+          className="giving-campus-image"
+          src="/images/dung-chung/banner-van-lang.jpg"
+          alt="Toàn cảnh khuôn viên Trường Đại học Văn Lang"
+          fill
+          sizes="100vw"
+          preload
+        />
+        <div className="giving-campus-content">
+          <p className="giving-campus-eyebrow">Kết nối &amp; Hợp tác</p>
+          <div className="giving-campus-heading">
+            <h1>Đồng hành &amp; Tài trợ</h1>
+            <p className="giving-campus-description">
+              Kết nối cựu sinh viên, doanh nghiệp và các đơn vị Văn Lang qua
+              những chương trình học bổng, nghiên cứu, sự kiện và phát triển
+              cộng đồng.
+            </p>
+          </div>
+          <div className="giving-campus-actions">
+            <a className="giving-campus-primary" href="#programs">
+              Khám phá chương trình <span aria-hidden="true">→</span>
             </a>
             <Link
-              className="giving-button giving-secondary"
+              className="giving-campus-secondary"
               href={unitSession.account ? "/giving/manage" : "/giving/mine"}
             >
               {unitSession.account ? "Quản lý chương trình" : "Tài trợ của tôi"}
             </Link>
           </div>
         </div>
-        <aside className="giving-hero-note">
-          <Image
-            src="/images/tai-tro/ket-noi-doanh-nghiep.svg"
-            alt="Bắt tay hợp tác, kết nối doanh nghiệp, nhà trường và cộng đồng cựu sinh viên"
-            width={540}
-            height={260}
-            preload
-          />
-          <strong>
-            Thông tin rõ ràng.
-            <br />
-            Theo dõi thuận tiện.
-          </strong>
-          <p>
-            Tìm hiểu chương trình, đăng ký tài trợ
-            <br />
-            và theo dõi trạng thái tiếp nhận.
-          </p>
-        </aside>
       </header>
       <div className="giving-how-heading">
         <span>QUY TRÌNH THAM GIA</span>

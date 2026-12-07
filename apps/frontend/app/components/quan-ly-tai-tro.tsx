@@ -19,6 +19,7 @@ import {
   mutationResult,
   redirectExpiredUnitSession,
 } from "../../lib/gui-thay-doi-du-lieu";
+import { GivingFilePicker } from "./chon-ho-so-tai-tro";
 import { GivingDocuments } from "./ho-so-tai-tro";
 
 function GivingIcon({
@@ -1004,52 +1005,11 @@ export function GivingManagement({
               <form className="giving-form" onSubmit={saveCampaign}>
                 <fieldset disabled={busy}>
                   <CampaignFields units={units} />
-                  <section
-                    className="giving-field-group"
-                    aria-labelledby="new-giving-documents"
-                  >
-                    <h3 id="new-giving-documents">Hồ sơ đính kèm</h3>
-                    <p>
-                      Chọn 1–5 file PDF gồm kế hoạch, công văn hoặc proposal.
-                      Mỗi file tối đa 10 MB.
-                    </p>
-                    <label>
-                      Chọn hồ sơ PDF
-                      <input
-                        type="file"
-                        accept="application/pdf,.pdf"
-                        multiple
-                        required={!newFiles.length}
-                        onChange={(event) => {
-                          const files = Array.from(
-                            event.currentTarget.files ?? [],
-                          );
-                          const invalid = givingFilesError(files);
-                          setError(invalid);
-                          setNewFiles(invalid ? [] : files);
-                          if (invalid) event.currentTarget.value = "";
-                        }}
-                      />
-                    </label>
-                    {newFiles.length > 0 && (
-                      <ul className="giving-documents">
-                        {newFiles.map((file) => (
-                          <li
-                            key={`${file.name}-${file.size}-${file.lastModified}`}
-                          >
-                            <strong>{file.name}</strong>
-                            <small>
-                              {Math.max(1, Math.round(file.size / 1024))} KB
-                            </small>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <p>
-                      File được tải lên khi bạn bấm Gửi duyệt. Chọn lại để thay
-                      danh sách file.
-                    </p>
-                  </section>
+                  <GivingFilePicker
+                    files={newFiles}
+                    onChange={setNewFiles}
+                    disabled={busy}
+                  />
                   <div className="giving-editor-actions">
                     <p>
                       Chương trình chỉ hiển thị công khai sau khi Admin phê

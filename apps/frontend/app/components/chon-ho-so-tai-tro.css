@@ -1,0 +1,233 @@
+.giving-file-picker {
+  margin-top: 28px;
+  padding-bottom: 24px;
+}
+.giving-picker-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.giving-picker-step {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f8ebef;
+  color: var(--giving-red, #bd0025);
+  font-size: 13px;
+  font-weight: 750;
+}
+.giving .giving-picker-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.giving .giving-picker-heading p {
+  margin: 4px 0 0;
+  color: #71717c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.giving-picker-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 5px 9px;
+  background: #f4f4f6;
+  border-radius: 6px;
+  color: #60606c;
+  font-size: 12px;
+  font-weight: 600;
+}
+.giving .giving-picker-drop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 22px;
+  border: 1px dashed #d4bac2;
+  border-radius: 12px;
+  background: #fdfafb;
+  transition:
+    border-color 150ms,
+    background 150ms;
+}
+.giving .giving-picker-drop[data-dragging="true"] {
+  background: #f9edf1;
+  border-color: #bd0025;
+}
+.giving-picker-upload-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ecdde2;
+  border-radius: 12px;
+  color: #b90028;
+  background: white;
+}
+.giving-picker-upload-icon svg {
+  width: 23px;
+  height: 23px;
+}
+.giving-picker-prompt {
+  flex: 1;
+  min-width: 0;
+}
+.giving-picker-prompt strong {
+  color: #34313c;
+  font-size: 14px;
+  font-weight: 650;
+}
+.giving .giving-picker-prompt p {
+  color: #797580;
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.giving .giving-picker-browse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 11px 15px;
+  border: 1px solid #d8b6c0;
+  border-radius: 8px;
+  background: white;
+  color: #ad0026;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.giving-picker-browse > span {
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 400;
+}
+.giving .giving-picker-browse:hover {
+  background: #fbf0f4;
+  border-color: #bd0025;
+}
+.giving-picker-browse:focus-visible,
+.giving-picker-remove:focus-visible {
+  outline: 2px solid #bd0025;
+  outline-offset: 3px;
+}
+.giving-picker-files {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.giving-picker-files li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e8e3e8;
+  border-radius: 10px;
+  background: #fff;
+}
+.giving-picker-pdf {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #b90028;
+}
+.giving-picker-pdf svg {
+  width: 25px;
+  height: 25px;
+}
+.giving-picker-pdf small {
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 750;
+  margin-top: 3px;
+}
+.giving-picker-file-name {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.giving-picker-file-name strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #34313c;
+  overflow-wrap: anywhere;
+}
+.giving-picker-file-name span {
+  font-size: 11px;
+  color: #797580;
+}
+.giving .giving-picker-remove {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #8a7d85;
+  cursor: pointer;
+}
+.giving-picker-remove svg {
+  width: 18px;
+  height: 18px;
+}
+.giving .giving-picker-remove:hover {
+  color: #bd0025;
+  background: #fbf0f4;
+}
+.giving .giving-picker-footnote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #827a83;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.giving-picker-footnote svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.giving .giving-picker-error {
+  margin: 10px 0 0;
+  color: #b90028;
+  font-size: 13px;
+}
+.giving .giving-file-picker button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 700px) {
+  .giving .giving-picker-drop {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 16px;
+  }
+  .giving .giving-picker-browse {
+    width: 100%;
+  }
+  .giving-picker-upload-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+  .giving-picker-heading {
+    flex-wrap: wrap;
+  }
+  .giving-picker-heading > div {
+    flex: 1;
+    min-width: 140px;
+  }
+}

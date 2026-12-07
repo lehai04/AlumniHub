@@ -2,7 +2,10 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type { GivingCampaign } from "../../lib/dong-hanh-tai-tro";
-import { mutationResult } from "../../lib/gui-thay-doi-du-lieu";
+import {
+  mutationResult,
+  redirectExpiredUnitSession,
+} from "../../lib/gui-thay-doi-du-lieu";
 
 function FileIcon({
   action,
@@ -88,6 +91,7 @@ export function GivingDocuments({
           body: file,
         },
       );
+      redirectExpiredUnitSession(apiBase, response.status);
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}));
         throw new Error(

@@ -11,7 +11,10 @@ import {
   givingMoney,
   givingStatuses,
 } from "../../lib/dong-hanh-tai-tro";
-import { mutationResult } from "../../lib/gui-thay-doi-du-lieu";
+import {
+  mutationResult,
+  redirectExpiredUnitSession,
+} from "../../lib/gui-thay-doi-du-lieu";
 import { GivingDocuments } from "./ho-so-tai-tro";
 
 function GivingIcon({
@@ -329,6 +332,7 @@ function ReceiptPanel({
       signal: controller.signal,
     })
       .then(async (response) => {
+        redirectExpiredUnitSession(apiBase, response.status);
         if (!response.ok) throw new Error();
         return response.json() as Promise<GivingRegistration[]>;
       })
@@ -362,6 +366,7 @@ function ReceiptPanel({
     setError(null);
     try {
       const response = await fetch(`${apiBase}/${campaignId}/registrations`);
+      redirectExpiredUnitSession(apiBase, response.status);
       if (!response.ok) throw new Error();
       setRows(await response.json());
     } catch {

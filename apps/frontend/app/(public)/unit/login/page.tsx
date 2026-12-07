@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   title: "Đăng nhập Khoa/Trường",
   robots: { index: false, follow: false },
 };
-export default async function UnitLoginPage() {
+export default async function UnitLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reason?: string }>;
+}) {
+  const expired = (await searchParams).reason === "session-expired";
   const response = await readBackend("/api/unit/session", true);
   if (!response.ok) throw new Error("Không tải được cổng đăng nhập đơn vị.");
   const session: UnitSession = await response.json();
@@ -28,6 +33,12 @@ export default async function UnitLoginPage() {
             <BrandMark />
           </Link>
           <h1>Đăng nhập Khoa/Trường</h1>
+          {expired && (
+            <p role="status">
+              Phiên đăng nhập đơn vị đã hết hiệu lực. Vui lòng đăng nhập lại để
+              tiếp tục quản lý tài trợ.
+            </p>
+          )}
           <nav className="auth-personas" aria-label="Chọn loại tài khoản">
             <Link href="/account">Cựu sinh viên</Link>
             <Link href="/unit/login" aria-current="page">

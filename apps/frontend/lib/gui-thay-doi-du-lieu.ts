@@ -126,6 +126,18 @@ export async function mutate(
 ) {
   return (await mutationResult(path, method, body)).error;
 }
+
+// Buộc tải trang đăng nhập mới để cả header và vùng quản lý bỏ phiên cũ.
+export function redirectExpiredUnitSession(path: string, status: number) {
+  if (
+    status === 401 &&
+    (path === "/api/unit/giving" || path.startsWith("/api/unit/giving/")) &&
+    typeof window !== "undefined"
+  ) {
+    window.location.replace("/unit/login?reason=session-expired");
+  }
+}
+
 export async function mutationResult(
   path: string,
   method: string,
@@ -137,6 +149,7 @@ export async function mutationResult(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
+    redirectExpiredUnitSession(path, result.status);
     const payload = await result.json();
     if (result.ok) return { error: null, data: payload };
     return {

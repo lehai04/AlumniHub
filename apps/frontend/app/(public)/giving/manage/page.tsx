@@ -18,6 +18,8 @@ export default async function UnitGivingPage() {
     readBackend("/api/unit/giving", true),
     readBackend("/api/unit/giving/units", true),
   ]);
+  if (campaignResponse.status === 401 || unitResponse.status === 401)
+    redirect("/unit/login?reason=session-expired");
   if (!campaignResponse.ok || !unitResponse.ok)
     throw new Error("Không tải được chương trình của đơn vị.");
   const [campaigns, units]: [GivingCampaign[], GivingUnit[]] =

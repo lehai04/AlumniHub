@@ -6,6 +6,7 @@
 
 import { type FormEvent, useId, useRef, useState } from "react";
 import { mutate } from "../../../lib/gui-thay-doi-du-lieu";
+import { vluMajorGroups } from "../../../lib/nganh-hoc-vlu";
 import { PasswordInput } from "../../components/o-nhap-mat-khau";
 
 const personal = [
@@ -32,7 +33,6 @@ const personal = [
   },
 ] as const;
 const accountFields = [
-  { name: "faculty", label: "Khoa theo học", maxLength: 120 },
   {
     name: "cohort",
     label: "Khóa theo học",
@@ -77,7 +77,9 @@ export function ApplicationForm() {
     setMessage("");
     requestAnimationFrame(() =>
       formRef.current
-        ?.querySelector<HTMLInputElement>(`[data-step="${next}"] input`)
+        ?.querySelector<HTMLInputElement | HTMLSelectElement>(
+          `[data-step="${next}"] :is(input, select)`,
+        )
         ?.focus({ preventScroll: true }),
     );
   }
@@ -96,9 +98,9 @@ export function ApplicationForm() {
     );
     // Kiểm tra từng bước để trình duyệt không cố focus trường đang ẩn.
     for (let index = 0; index <= step; index++) {
-      const controls = form.querySelectorAll<HTMLInputElement>(
-        `[data-step="${index}"] input`,
-      );
+      const controls = form.querySelectorAll<
+        HTMLInputElement | HTMLSelectElement
+      >(`[data-step="${index}"] :is(input, select)`);
       const invalid = [...controls].find((input) => !input.checkValidity());
       if (invalid) {
         if (index !== step) setStep(index);
@@ -184,6 +186,28 @@ export function ApplicationForm() {
             disabled={pending}
           >
             <legend className="visually-hidden">Thông tin tài khoản</legend>
+            <label htmlFor={`${formId}-faculty`}>
+              Ngành theo học
+              <select
+                id={`${formId}-faculty`}
+                name="faculty"
+                defaultValue=""
+                required
+              >
+                <option value="" disabled>
+                  Chọn ngành theo học
+                </option>
+                {vluMajorGroups.map(({ label, majors }) => (
+                  <optgroup key={label} label={label}>
+                    {majors.map(([code, name]) => (
+                      <option key={code} value={name}>
+                        {name} – {code}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
             {accountFields.map(({ name, label, ...attributes }) => {
               const Input = name.startsWith("password")
                 ? PasswordInput

@@ -55,15 +55,6 @@ export default async function MyGivingPage() {
             Điểm đóng góp được ghi nhận khi đơn vị xác nhận thực nhận.
           </p>
         </div>
-        <div className="giving-mine-points">
-          <span className="giving-mine-points-icon">
-            <GiftIcon />
-          </span>
-          <div>
-            <strong>{own.totalPoints.toLocaleString("vi-VN")}</strong>
-            <span>Điểm từ tài trợ</span>
-          </div>
-        </div>
       </header>
       {!own.registrations.length && (
         <section

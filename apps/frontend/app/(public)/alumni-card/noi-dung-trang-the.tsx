@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   type HubContent,
@@ -146,12 +147,16 @@ export function HubIntroduction({ data }: { data: HubContent }) {
             </p>
           </div>
           <figure
-            className="overview-card-stage overview-card-set"
+            className="overview-card-stage"
             aria-label="Bộ ba thẻ Alumni: Member, Connector và Ambassador"
           >
-            <ReferenceAlumniCard tier="member" />
-            <ReferenceAlumniCard tier="engagement" />
-            <ReferenceAlumniCard tier="ambassador" />
+            <Image
+              src="/images/the-alumni/bo-ba-the-alumni.png"
+              alt="Ba hạng thẻ Văn Lang Alumni: Member xanh, Connector đỏ và Ambassador đen"
+              width={1254}
+              height={1254}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
           </figure>
         </div>
       </section>

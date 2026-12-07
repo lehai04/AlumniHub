@@ -57,7 +57,8 @@ export default async function UnitLoginPage({
             </p>
           )}
           <p className="auth-help">
-            Sử dụng tài khoản đại diện đã được Admin cấp quyền.
+            Sử dụng tài khoản đại diện đã được Admin cấp quyền. Tài khoản
+            Trường/Khoa không cần đăng ký hoặc được cấp thẻ Alumni.
           </p>
         </div>
       </div>

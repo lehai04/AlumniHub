@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { type ServiceContent, serviceLabels } from "../../../lib/dich-vu";
 import {
   eventDate,
   readBackend,
   readSession,
+  readUnitSession,
 } from "../../../lib/ket-noi-may-chu";
 import { parseHubContent, safeHubLink } from "../../../lib/noi-dung-the-alumni";
 import type { Homepage } from "../../../lib/noi-dung-trang-chu";
@@ -35,6 +37,8 @@ export async function generateMetadata() {
 }
 
 export default async function CardOverview() {
+  const { account: unitAccount } = await readUnitSession();
+  if (unitAccount) redirect("/giving/manage");
   const [
     pageResponse,
     servicesResponse,

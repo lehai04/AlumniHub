@@ -51,7 +51,7 @@ export default async function PublicLayout({
           <Link className="brand" href="/" aria-label="Alumni Hub, trang chủ">
             <BrandMark />
           </Link>
-          <PublicNav />
+          <PublicNav unit={Boolean(unit)} />
           <HeaderAccount account={account} unit={unit} />
         </div>
       </header>

@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { publicNavigation } from "../../lib/danh-muc-trang-cong-khai";
 
-export function PublicNav() {
+export function PublicNav({ unit = false }: { unit?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -101,31 +101,33 @@ export function PublicNav() {
           <span>Alumni Hub</span>
           <p>Tiếp nối hành trình Văn Lang</p>
         </div>
-        {publicNavigation.map(({ href, label }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
-          return (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              aria-current={active ? "page" : undefined}
-            >
-              {label}
-              <svg
-                className="public-nav-chevron"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                aria-hidden="true"
+        {publicNavigation
+          .filter(({ href }) => !unit || href !== "/alumni-card")
+          .map(({ href, label }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}
               >
-                <path d="m9 5 7 7-7 7" />
-              </svg>
-            </Link>
-          );
-        })}
+                {label}
+                <svg
+                  className="public-nav-chevron"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7" />
+                </svg>
+              </Link>
+            );
+          })}
       </nav>
     </>
   );

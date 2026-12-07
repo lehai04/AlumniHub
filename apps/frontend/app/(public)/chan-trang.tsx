@@ -62,7 +62,6 @@ export function PublicFooter() {
           <Link href="/events">Sự kiện</Link>
           <Link href="/career">Việc làm</Link>
           <Link href="/community">Cộng đồng</Link>
-          <Link href="/alumni-card#services">Dịch vụ</Link>
           <Link href="/alumni-card">Thẻ Alumni</Link>
         </nav>
         <nav className="footer-links" aria-label="Hỗ trợ Alumni">

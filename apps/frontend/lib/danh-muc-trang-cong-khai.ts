@@ -44,10 +44,12 @@ export const publicPages = {
 export type PublicPage = keyof typeof publicPages;
 
 export const publicNavigation = [
-  ...Object.entries(publicPages).map(([page, { label }]) => ({
-    href: page === "services" ? "/alumni-card#services" : `/${page}`,
-    label,
-  })),
+  ...Object.entries(publicPages)
+    .filter(([page]) => page !== "services")
+    .map(([page, { label }]) => ({
+      href: `/${page}`,
+      label,
+    })),
   { href: "/giving", label: "Đồng hành & Tài trợ" },
 ];
 

@@ -7,6 +7,7 @@ import Link from "next/link";
 
 export function HomeIcon({ name }: { name: string }) {
   const paths: Record<string, string> = {
+    card: "M3 5h18v14H3zM3 9h18M7 14h3M14 14h3",
     people:
       "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
     briefcase: "M4 7h16v14H4z M8 7V3h8v4 M4 11l8 4 8-4",

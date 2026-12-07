@@ -145,8 +145,38 @@ export function HomeMenuOverview({
       >
         {navigation.map(([id, label]) => (
           <Link href={`#home-${id}`} key={id}>
-            {label}
-            <HomeIcon name="chevron" />
+            <span className="menu-home-jump-icon">
+              <HomeIcon
+                name={
+                  {
+                    news: "book",
+                    events: "calendar",
+                    career: "briefcase",
+                    community: "people",
+                    "alumni-card": "card",
+                    giving: "handshake",
+                  }[id]
+                }
+              />
+            </span>
+            <span className="menu-home-jump-copy">
+              <strong>{label}</strong>
+              <small>
+                {
+                  {
+                    news: "Cập nhật mới",
+                    events: "Lịch hẹn Alumni",
+                    career: "Cơ hội nghề nghiệp",
+                    community: "Gặp gỡ & kết nối",
+                    "alumni-card": "Thẻ & quyền lợi",
+                    giving: "Kết nối nguồn lực",
+                  }[id]
+                }
+              </small>
+            </span>
+            <span className="menu-home-jump-arrow">
+              <HomeIcon name="chevron" />
+            </span>
           </Link>
         ))}
       </nav>
@@ -369,3 +399,4 @@ export function HomeMenuOverview({
     </div>
   );
 }
+

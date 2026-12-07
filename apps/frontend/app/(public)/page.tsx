@@ -75,7 +75,8 @@ export default async function Home() {
     readSession(),
     readUnitSession(),
   ]);
-  // Trang khách và đơn vị dùng phần giới thiệu mới; tài khoản cựu sinh viên giữ giao diện cũ.
+  // Bố cục theo menu chỉ dành cho cựu sinh viên; khách và Khoa/Trường giữ trang chủ trước đó.
+  const alumniHome = account?.role === "alumni" && !unitAccount;
   const visitorOrUnit = !account || Boolean(unitAccount);
   // Tải các nguồn song song để không phải chờ lần lượt từng API.
   const [home, events, articles, organizationResponse, menuPreviews] =
@@ -83,8 +84,8 @@ export default async function Home() {
       readHome(),
       readEvents(),
       readNews(),
-      visitorOrUnit ? readBackend("/api/pages/alumni-card") : null,
-      visitorOrUnit ? readHomeMenuPreviews() : null,
+      readBackend("/api/pages/alumni-card"),
+      alumniHome ? readHomeMenuPreviews() : null,
     ]);
   // Ưu tiên nội dung đã công bố từ CMS; chỉ dùng mặc định khi trường chưa được nhập.
   const text = (key: keyof typeof homepageFields) =>
@@ -102,7 +103,7 @@ export default async function Home() {
   const organizations = organizationPage
     ? parseHubContent(organizationPage.content)
     : null;
-  if (visitorOrUnit && organizations && menuPreviews)
+  if (alumniHome && organizations && menuPreviews)
     return (
       <HomeMenuOverview
         home={home}
@@ -110,7 +111,7 @@ export default async function Home() {
         articles={articles}
         organizations={organizations}
         previews={menuPreviews}
-        unit={Boolean(unitAccount)}
+        unit={false}
       />
     );
   const eventItems = upcoming.slice(0, 3).map((event, index) => ({

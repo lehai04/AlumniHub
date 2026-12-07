@@ -77,10 +77,10 @@ export default async function GivingPage({
         </div>
         <aside className="giving-hero-note">
           <Image
-            src="/images/tai-tro/dong-gop-y-nghia.svg"
-            alt="Minh họa hộp quà và trái tim"
+            src="/images/tai-tro/ket-noi-doanh-nghiep.svg"
+            alt="Bắt tay hợp tác, kết nối doanh nghiệp, nhà trường và cộng đồng cựu sinh viên"
             width={540}
-            height={220}
+            height={260}
             preload
           />
           <strong>

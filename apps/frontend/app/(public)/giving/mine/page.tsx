@@ -62,10 +62,10 @@ export default async function MyGivingPage() {
           aria-labelledby="giving-mine-empty-heading"
         >
           <Image
-            src="/images/tai-tro/dong-gop-y-nghia.svg"
+            src="/images/tai-tro/ket-noi-doanh-nghiep.svg"
             alt=""
             width={540}
-            height={220}
+            height={260}
             className="giving-mine-illustration"
           />
           <h2 id="giving-mine-empty-heading">Bắt đầu một đóng góp ý nghĩa</h2>

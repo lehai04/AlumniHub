@@ -253,7 +253,13 @@ export function HubServiceLinks({ data }: { data: HubContent }) {
   );
 }
 
-export function HubCommunity({ data }: { data: HubContent }) {
+export function HubCommunity({
+  data,
+  organizationsOnly = false,
+}: {
+  data: HubContent;
+  organizationsOnly?: boolean;
+}) {
   const { sections } = data;
   const albums = visible(sections.activities);
   const faqs = visible(sections.faqs);
@@ -318,81 +324,89 @@ export function HubCommunity({ data }: { data: HubContent }) {
           </div>
         ))}
       </section>
-      <People items={sections.leaders} label={hubSections.leaders} />
+      {(!organizationsOnly || visible(sections.leaders).length > 0) && (
+        <People items={sections.leaders} label={hubSections.leaders} />
+      )}
       <People
         items={sections.liaisons}
         label={hubSections.liaisons}
         description={data.liaisonsDescription}
       />
-      <section className="hub-section" id="alumni-activities">
-        <div className="hub-section-heading">
-          <h2>{hubSections.activities}</h2>
-          <Link href="/events">
-            Xem thêm hoạt động <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        {albums.length ? (
-          <div className="hub-activity-grid">
-            {albums.map((item) => (
-              <article className="hub-activity" key={item.id}>
-                <HubLightbox
-                  images={item.images}
-                  label={item.title}
-                  date={item.date}
-                  previewLimit={1}
-                />
-                <div>
-                  <h3>{item.title}</h3>
-                  {item.date && (
-                    <time dateTime={item.date}>
-                      {new Intl.DateTimeFormat("vi-VN", {
-                        dateStyle: "long",
-                        timeZone: "Asia/Ho_Chi_Minh",
-                      }).format(new Date(`${item.date}T00:00:00+07:00`))}
-                    </time>
-                  )}
-                  <p>{item.body}</p>
-                  {safeHubLink(item.href) && (
-                    <Link href={item.href}>
-                      {item.label || "Xem bài viết"} →
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="hub-empty">
-            Các album hoạt động sẽ xuất hiện tại đây sau khi được công bố.
-          </p>
-        )}
-      </section>
-      <section className="hub-section" id="faq">
-        <h2>{hubSections.faqs}</h2>
-        <div className="hub-faq-grid">
-          {faqs.map((item) => (
-            <details key={item.id} className="hub-faq">
-              <summary>
-                <CareerIcon name="info" />
-                {item.title}
-                <span aria-hidden="true">⌄</span>
-              </summary>
-              <div>
-                {item.subtitle && <small>{item.subtitle}</small>}
-                <p>{item.body}</p>
-                {safeHubLink(item.href) && (
-                  <Link href={item.href}>
-                    {item.label || "Tìm hiểu thêm"} →
-                  </Link>
-                )}
+      {!organizationsOnly && (
+        <>
+          <section className="hub-section" id="alumni-activities">
+            <div className="hub-section-heading">
+              <h2>{hubSections.activities}</h2>
+              <Link href="/events">
+                Xem thêm hoạt động <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            {albums.length ? (
+              <div className="hub-activity-grid">
+                {albums.map((item) => (
+                  <article className="hub-activity" key={item.id}>
+                    <HubLightbox
+                      images={item.images}
+                      label={item.title}
+                      date={item.date}
+                      previewLimit={1}
+                    />
+                    <div>
+                      <h3>{item.title}</h3>
+                      {item.date && (
+                        <time dateTime={item.date}>
+                          {new Intl.DateTimeFormat("vi-VN", {
+                            dateStyle: "long",
+                            timeZone: "Asia/Ho_Chi_Minh",
+                          }).format(new Date(`${item.date}T00:00:00+07:00`))}
+                        </time>
+                      )}
+                      <p>{item.body}</p>
+                      {safeHubLink(item.href) && (
+                        <Link href={item.href}>
+                          {item.label || "Xem bài viết"} →
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                ))}
               </div>
-            </details>
-          ))}
-        </div>
-        {!faqs.length && (
-          <p className="hub-empty">Câu hỏi thường gặp đang được cập nhật.</p>
-        )}
-      </section>
+            ) : (
+              <p className="hub-empty">
+                Các album hoạt động sẽ xuất hiện tại đây sau khi được công bố.
+              </p>
+            )}
+          </section>
+          <section className="hub-section" id="faq">
+            <h2>{hubSections.faqs}</h2>
+            <div className="hub-faq-grid">
+              {faqs.map((item) => (
+                <details key={item.id} className="hub-faq">
+                  <summary>
+                    <CareerIcon name="info" />
+                    {item.title}
+                    <span aria-hidden="true">⌄</span>
+                  </summary>
+                  <div>
+                    {item.subtitle && <small>{item.subtitle}</small>}
+                    <p>{item.body}</p>
+                    {safeHubLink(item.href) && (
+                      <Link href={item.href}>
+                        {item.label || "Tìm hiểu thêm"} →
+                      </Link>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+            {!faqs.length && (
+              <p className="hub-empty">
+                Câu hỏi thường gặp đang được cập nhật.
+              </p>
+            )}
+          </section>
+        </>
+      )}
     </>
   );
 }

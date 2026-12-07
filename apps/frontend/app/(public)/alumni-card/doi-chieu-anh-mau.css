@@ -834,70 +834,92 @@
   box-shadow: 0 2px 6px #19244708;
   font-size: 14px;
 }
-.public-site:has(.hub-reference-layout) .site-utility-inner {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .site-utility-inner {
   min-height: 25px;
   font-size: 11px;
 }
-.public-site:has(.hub-reference-layout) .header-inner {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .header-inner {
   min-height: 64px;
   gap: 28px;
 }
-.public-site:has(.hub-reference-layout) .header-inner .university-logo {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .header-inner
+  .university-logo {
   width: 145px;
 }
-.public-site:has(.hub-reference-layout) .main-nav {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .main-nav {
   gap: 23px;
 }
-.public-site:has(.hub-reference-layout) .main-nav a {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .main-nav
+  a {
   font-size: 13px;
   min-height: 42px;
 }
-.public-site:has(.hub-reference-layout) .header-member-details {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .header-member-details {
   display: none;
 }
-.public-site:has(.hub-reference-layout) .header-member-avatar {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .header-member-avatar {
   width: 34px;
   height: 34px;
   flex-basis: 34px;
 }
-.public-site:has(.hub-reference-layout) .header-member-actions {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .header-member-actions {
   gap: 15px;
 }
-.public-site:has(.hub-reference-layout) .header-my-card-link {
+.public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+  .header-my-card-link {
   border-radius: 10px;
   font-size: 13px;
   min-height: 37px;
   padding: 8px 21px;
 }
 @media (max-width: 1100px) and (min-width: 901px) {
-  .public-site:has(.hub-reference-layout) .site-utility a {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .site-utility
+    a {
     padding-block: 2px;
   }
-  .public-site:has(.hub-reference-layout) .site-utility-inner {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .site-utility-inner {
     min-height: 22px;
     font-size: 10px;
   }
-  .public-site:has(.hub-reference-layout) .header-inner {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner {
     min-height: 48px;
   }
-  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner
+    .university-logo {
     width: 112px;
   }
-  .public-site:has(.hub-reference-layout) .header-my-card-link {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-my-card-link {
     min-height: 34px;
     padding: 6px 18px;
   }
-  .public-site:has(.hub-reference-layout) .site-utility {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .site-utility {
     display: block;
   }
-  .public-site:has(.hub-reference-layout) .header-inner {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner {
     grid-template-columns: auto minmax(0, 1fr) auto;
     padding-block: 0;
   }
-  .public-site:has(.hub-reference-layout) .public-menu-toggle {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .public-menu-toggle {
     display: none;
   }
-  .public-site:has(.hub-reference-layout) .main-nav {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .main-nav {
     display: flex;
     position: static;
     height: auto;
@@ -907,24 +929,33 @@
     box-shadow: none;
     overflow: visible;
   }
-  .public-site:has(.hub-reference-layout) .main-nav[data-open="true"] {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .main-nav[data-open="true"] {
     display: flex;
   }
-  .public-site:has(.hub-reference-layout) .main-nav a {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .main-nav
+    a {
     padding: 0 3px;
     border: 0;
     gap: 0;
     font-size: 12px;
     justify-content: center;
   }
-  .public-site:has(.hub-reference-layout) .main-nav a::after {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .main-nav
+    a::after {
     display: block;
   }
-  .public-site:has(.hub-reference-layout) .main-nav a[aria-current] {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .main-nav
+    a[aria-current] {
     background: none;
   }
-  .public-site:has(.hub-reference-layout) .public-nav-intro,
-  .public-site:has(.hub-reference-layout) .public-nav-chevron {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .public-nav-intro,
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .public-nav-chevron {
     display: none;
   }
   .hub-reference-layout .hub-container {
@@ -1020,13 +1051,17 @@
   .hub-reference-layout .hub-person-role {
     font-size: 10px;
   }
-  .public-site:has(.hub-reference-layout) .header-inner {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner {
     gap: 15px;
   }
-  .public-site:has(.hub-reference-layout) .main-nav {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .main-nav {
     gap: 13px;
   }
-  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner
+    .university-logo {
     width: 130px;
   }
 }
@@ -1078,7 +1113,9 @@
   }
 }
 @media (max-width: 1100px) and (min-width: 901px) {
-  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner
+    .university-logo {
     width: 112px;
   }
   .hub-reference-layout .hub-content {
@@ -1306,32 +1343,42 @@
   .vlu-reference-card-member .vlu-card-copy strong {
     font-size: 22px;
   }
-  .public-site:has(.hub-reference-layout) .header-inner {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner {
     gap: 8px;
   }
-  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner
+    .university-logo {
     width: 105px;
   }
-  .public-site:has(.hub-reference-layout) .header-member-actions {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-member-actions {
     gap: 5px;
   }
-  .public-site:has(.hub-reference-layout) .header-my-card-link {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-my-card-link {
     padding-inline: 12px;
     font-size: 12px;
   }
 }
 @media (max-width: 420px) {
-  .public-site:has(.hub-reference-layout) .header-notifications {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-notifications {
     display: none;
   }
-  .public-site:has(.hub-reference-layout) .header-inner .university-logo {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-inner
+    .university-logo {
     width: 92px;
   }
-  .public-site:has(.hub-reference-layout) .header-my-card-link {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-my-card-link {
     font-size: 11px;
     padding-inline: 9px;
   }
-  .public-site:has(.hub-reference-layout) .header-member-avatar {
+  .public-site:has(.hub-reference-layout:not(.home-organizations-reference))
+    .header-member-avatar {
     width: 28px;
     height: 28px;
     flex-basis: 28px;

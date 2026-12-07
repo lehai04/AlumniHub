@@ -606,6 +606,28 @@
   white-space: nowrap;
   border: 0;
 }
+
+@media (max-width: 380px) {
+  .events-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .events-search label {
+    width: 100%;
+  }
+  .events-search .events-primary {
+    justify-content: center;
+    min-height: 44px;
+  }
+  .events-section-heading {
+    flex-wrap: wrap;
+  }
+  .events-section-heading > a {
+    max-width: none;
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
 @media (max-width: 540px) {
   .events-schedule > a > span:nth-last-child(2) {
     display: flex;

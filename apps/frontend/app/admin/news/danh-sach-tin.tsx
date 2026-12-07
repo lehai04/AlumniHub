@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/a11y/noRedundantRoles: Giữ ngữ nghĩa bảng khi CSS chuyển hàng thành thẻ trên điện thoại. */
 "use client";
 
 import Link from "next/link";
@@ -176,22 +177,30 @@ export function NewsList({ articles }: { articles: NewsRow[] }) {
           </select>
         </div>
         <div className="news-table-scroll">
-          <table className="news-list-table">
+          <table className="news-list-table" role="table">
             <caption className="news-visually-hidden">
               Danh sách tin tức
             </caption>
-            <thead>
-              <tr>
-                <th scope="col">Bài viết</th>
-                <th scope="col">Trạng thái</th>
-                <th scope="col">Ngày công bố</th>
-                <th scope="col">Thao tác</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">
+                  Bài viết
+                </th>
+                <th scope="col" role="columnheader">
+                  Trạng thái
+                </th>
+                <th scope="col" role="columnheader">
+                  Ngày công bố
+                </th>
+                <th scope="col" role="columnheader">
+                  Thao tác
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((row) => (
-                <tr key={row.slug}>
-                  <td>
+                <tr key={row.slug} role="row">
+                  <td role="cell" data-label="Bài viết">
                     <Link
                       className="news-row-title"
                       href={`/admin/items/news/${row.slug}`}
@@ -202,7 +211,7 @@ export function NewsList({ articles }: { articles: NewsRow[] }) {
                       {row.author_name || "Chưa có tác giả"}
                     </p>
                   </td>
-                  <td>
+                  <td role="cell" data-label="Trạng thái">
                     <CmsStatus
                       tone={
                         statusOf(row) === "published"
@@ -215,12 +224,16 @@ export function NewsList({ articles }: { articles: NewsRow[] }) {
                       {labels[statusOf(row)]}
                     </CmsStatus>
                   </td>
-                  <td className="news-row-date">
+                  <td
+                    role="cell"
+                    data-label="Ngày công bố"
+                    className="news-row-date"
+                  >
                     {row.published_at
                       ? dates.format(new Date(row.published_at))
                       : "—"}
                   </td>
-                  <td>
+                  <td role="cell" data-label="Thao tác">
                     <div className="news-row-actions">
                       <Link href={`/admin/items/news/${row.slug}`}>
                         Biên tập

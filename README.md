@@ -201,6 +201,8 @@ Trình duyệt → Next.js → API Node.js → PostgreSQL. Trình duyệt gọi 
 
 ## Kiểm tra
 
+Kiểm tra responsive bằng `npm.cmd run test:responsive` (cần Google Chrome đã cài). Lệnh mở frontend và backend giả lập trên loopback với cổng tạm, không đọc `.env` và không kết nối database. Kiểm tra các trang công khai, thành viên và CMS ở 320, 390, 768, 1024 và 1440px; ảnh và báo cáo lưu tại `artifacts/responsive/`. Có thể đặt `RESPONSIVE_WIDTHS=320,768` để kiểm tra một nhóm kích thước.
+
 ```powershell
 npm.cmd run lint
 npm.cmd run typecheck

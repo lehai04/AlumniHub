@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/a11y/noRedundantRoles: Giữ ngữ nghĩa bảng khi CSS chuyển hàng thành thẻ trên điện thoại. */
 "use client";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -249,23 +250,29 @@ export function CmsDataTable({
         )}
       </form>
       <div className="cms-data-scroll">
-        <table className="cms-data-table">
+        <table className="cms-data-table" role="table">
           <caption className="cms-sr-only">{label}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{columns[0]}</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">
+                {columns[0]}
+              </th>
               {columns.slice(1).map((column) => (
-                <th scope="col" key={column}>
+                <th scope="col" role="columnheader" key={column}>
                   {column}
                 </th>
               ))}
-              {hasActions && <th scope="col">Thao tác</th>}
+              {hasActions && (
+                <th scope="col" role="columnheader">
+                  Thao tác
+                </th>
+              )}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {shown.map((row) => (
-              <tr key={row.id}>
-                <td>
+              <tr key={row.id} role="row">
+                <td role="cell" data-label={columns[0]}>
                   {row.detail ? (
                     <button
                       type="button"
@@ -282,10 +289,16 @@ export function CmsDataTable({
                   )}
                 </td>
                 {row.cells.map((cell, index) => (
-                  <td key={columns[index + 1]}>{cell}</td>
+                  <td
+                    role="cell"
+                    data-label={columns[index + 1]}
+                    key={columns[index + 1]}
+                  >
+                    {cell}
+                  </td>
                 ))}
                 {hasActions && (
-                  <td>
+                  <td role="cell" data-label="Thao tác">
                     <div className="cms-data-actions">
                       {row.detail && (
                         <button

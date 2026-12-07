@@ -20,6 +20,7 @@
     "test": "npm test --workspace @alumni/backend",
     "check": "node scripts/kiem-tra-toan-bo.mjs",
     "test:smoke": "node --env-file-if-exists=.env scripts/kiem-tra-luong-chinh.mjs",
+    "test:responsive": "node scripts/kiem-tra-responsive.mjs",
     "local:accounts": "node scripts/tai-khoan-thu-nghiem.mjs",
     "build": "npm run build --workspaces",
     "start": "docker compose up --build --wait",

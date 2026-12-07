@@ -1,0 +1,172 @@
+/* Giữ bảng đầy đủ trên máy tính, đọc từng bản ghi trên điện thoại. */
+.cms-nav-toggle {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .cms-shell:not(.cms-shell-guest) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-shell .cms-sidebar {
+    position: static;
+    height: auto;
+    padding: 16px;
+    overflow: visible;
+  }
+  .cms-shell .cms-brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .cms-shell .cms-brand .university-logo {
+    width: 140px;
+  }
+  .cms-nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    color: white;
+    background: #ffffff0d;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .cms-nav-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+  .cms-nav-toggle > span {
+    margin-left: auto;
+  }
+  .cms-shell .cms-nav {
+    display: none;
+    padding-block: 12px;
+    overflow: visible;
+    white-space: normal;
+  }
+  .cms-shell .cms-nav[data-open="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+  .cms-shell .cms-nav-group {
+    display: grid;
+    min-width: 0;
+  }
+  .cms-shell .cms-nav-group > p {
+    display: block;
+  }
+  .cms-shell .cms-nav a {
+    min-height: 44px;
+    white-space: normal;
+  }
+  .cms-shell .cms-institution {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px 0 0;
+    border-top: 1px solid #ffffff30;
+  }
+  .cms-shell .cms-institution > span {
+    display: none;
+  }
+  .cms-shell .cms-institution .session-signout {
+    margin: 0 0 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cms-shell .cms-nav[data-open="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-shell :is(.cms-data-table, .news-list-table) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  /* Giữ tiêu đề cột cho trình đọc màn hình khi mỗi hàng thành một thẻ. */
+  .cms-shell :is(.cms-data-table, .news-list-table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cms-shell :is(.cms-data-table, .news-list-table) tbody {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+  }
+  .cms-shell :is(.cms-data-table, .news-list-table) tbody tr {
+    display: grid;
+    min-width: 0;
+    padding: 8px 14px;
+    border: 1px solid #dce1eb;
+    border-radius: 10px;
+    background: white;
+  }
+  .cms-shell :is(.cms-data-table, .news-list-table) td {
+    display: grid;
+    gap: 6px;
+    width: auto;
+    min-width: 0;
+    padding: 12px 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cms-shell :is(.cms-data-table, .news-list-table) td::before {
+    content: attr(data-label);
+    color: #596579;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .cms-shell :is(.cms-data-table, .news-list-table) td:last-child {
+    border-bottom: 0;
+  }
+  .cms-shell :is(.cms-data-actions, .news-row-actions) {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .cms-shell :is(.cms-data-actions, .news-row-actions) :is(a, button) {
+    min-height: 44px;
+  }
+  .cms-shell :is(.cms-data-tabs, .news-list-tabs) {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    overflow: visible;
+  }
+  .cms-shell :is(.cms-data-tabs, .news-list-tabs) button {
+    min-height: 44px;
+  }
+  .cms-shell :is(.cms-data-pagination, .news-list-pagination) {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cms-shell :is(.cms-data-pagination, .news-list-pagination) button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .cms-shell .cms-record-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .cms-shell .cms-record-dialog > header {
+    align-items: flex-start;
+  }
+  .cms-shell .cms-record-dialog > header > button {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

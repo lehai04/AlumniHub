@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useId, useRef, useState } from "react";
 import { CmsIcon, type CmsIconName } from "./bieu-tuong-quan-tri";
 
 type Entry = { href: string; label: string; icon: CmsIconName; also?: string };
@@ -61,6 +62,10 @@ function matches(pathname: string, href: string) {
 }
 export function CmsNavigation({ reviewer }: { reviewer: boolean }) {
   const pathname = usePathname();
+  const navigationId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
   const visible = reviewer
     ? [
         {
@@ -73,58 +78,87 @@ export function CmsNavigation({ reviewer }: { reviewer: boolean }) {
       ]
     : sections;
   return (
-    <nav className="cms-nav" aria-label="Điều hướng quản trị">
-      <Link
-        href="/admin"
-        aria-current={pathname === "/admin" ? "page" : undefined}
+    <>
+      <button
+        className="cms-nav-toggle"
+        type="button"
+        ref={toggle}
+        aria-controls={navigationId}
+        aria-expanded={open}
+        onClick={() => setOpenPath(open ? null : pathname)}
       >
         <CmsIcon name="overview" />
-        <span>Tổng quan</span>
-      </Link>
-      {visible.map((section) => (
-        <div className="cms-nav-group" key={section.title}>
-          <p>{section.title}</p>
-          {section.links.map((entry) => (
-            <Link
-              href={entry.href}
-              key={entry.href}
-              aria-current={
-                matches(pathname, entry.href) ||
-                (entry.also && matches(pathname, entry.also))
-                  ? "page"
-                  : undefined
-              }
-            >
-              <CmsIcon name={entry.icon} />
-              <span>{entry.label}</span>
-            </Link>
-          ))}
-          {section.title === "Giao diện website" && (
-            <Link
-              href="/admin/pages"
-              aria-current={
-                pathname === "/admin/pages" ||
-                pathname.startsWith("/admin/pages/")
-                  ? "page"
-                  : undefined
-              }
-            >
-              <CmsIcon name="website" />
-              <span>Trang giới thiệu</span>
-            </Link>
-          )}
-        </div>
-      ))}
-      <div className="cms-nav-group">
-        <p>Tài khoản</p>
+        Menu quản trị
+        <span aria-hidden="true">{open ? "−" : "+"}</span>
+      </button>
+      <nav
+        id={navigationId}
+        className="cms-nav"
+        aria-label="Điều hướng quản trị"
+        data-open={open}
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a"))
+            setOpenPath(null);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            setOpenPath(null);
+            toggle.current?.focus();
+          }
+        }}
+      >
         <Link
-          href="/admin/profile"
-          aria-current={pathname === "/admin/profile" ? "page" : undefined}
+          href="/admin"
+          aria-current={pathname === "/admin" ? "page" : undefined}
         >
-          <CmsIcon name="profile" />
-          <span>Hồ sơ của tôi</span>
+          <CmsIcon name="overview" />
+          <span>Tổng quan</span>
         </Link>
-      </div>
-    </nav>
+        {visible.map((section) => (
+          <div className="cms-nav-group" key={section.title}>
+            <p>{section.title}</p>
+            {section.links.map((entry) => (
+              <Link
+                href={entry.href}
+                key={entry.href}
+                aria-current={
+                  matches(pathname, entry.href) ||
+                  (entry.also && matches(pathname, entry.also))
+                    ? "page"
+                    : undefined
+                }
+              >
+                <CmsIcon name={entry.icon} />
+                <span>{entry.label}</span>
+              </Link>
+            ))}
+            {section.title === "Giao diện website" && (
+              <Link
+                href="/admin/pages"
+                aria-current={
+                  pathname === "/admin/pages" ||
+                  pathname.startsWith("/admin/pages/")
+                    ? "page"
+                    : undefined
+                }
+              >
+                <CmsIcon name="website" />
+                <span>Trang giới thiệu</span>
+              </Link>
+            )}
+          </div>
+        ))}
+        <div className="cms-nav-group">
+          <p>Tài khoản</p>
+          <Link
+            href="/admin/profile"
+            aria-current={pathname === "/admin/profile" ? "page" : undefined}
+          >
+            <CmsIcon name="profile" />
+            <span>Hồ sơ của tôi</span>
+          </Link>
+        </div>
+      </nav>
+    </>
   );
 }

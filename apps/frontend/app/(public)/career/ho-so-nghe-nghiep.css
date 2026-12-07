@@ -726,7 +726,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .profile-aside {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     align-items: start;
   }
 }
@@ -865,5 +865,42 @@
       background-color var(--vlu-feedback) var(--vlu-ease),
       color var(--vlu-feedback) var(--vlu-ease),
       border-color var(--vlu-feedback) var(--vlu-ease);
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-editor-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .profile-editor-dialog :where(header button),
+  .profile-more > summary {
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+  .profile-progress-content button {
+    min-height: 44px;
+    width: 100%;
+    font-size: 14px;
+  }
+  .profile-progress-content ul {
+    gap: 0;
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .profile-progress-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .profile-progress {
+    align-self: center;
+  }
+  .profile-summary-actions {
+    flex-wrap: wrap;
   }
 }

@@ -18,6 +18,7 @@ import "./chi-tiet-ban-ghi.css";
 import "./mau-cms-van-lang.css";
 import "./cms-ro-rang.css";
 import "./mau-tong-quan.css";
+import "./responsive.css";
 
 export const metadata: Metadata = {
   title: { default: "Quản trị Alumni Hub", template: "%s | CMS Alumni Hub" },

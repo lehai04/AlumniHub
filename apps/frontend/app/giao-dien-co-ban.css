@@ -189,3 +189,23 @@ summary:hover {
   padding: 0;
   border: 0;
 }
+
+/* Cho phép nội dung dài co lại trong lưới và biểu mẫu ở mọi khu vực. */
+:where(main, section, article, aside, form, fieldset) {
+  min-inline-size: 0;
+}
+
+:where(video, iframe) {
+  max-inline-size: 100%;
+}
+
+@media (max-width: 760px) {
+  /* Tránh trình duyệt điện thoại tự phóng to khi chạm vào ô nhập chữ nhỏ. */
+  body
+    :is(.public-site, .cms-shell)
+    :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    font-size: 16px;
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   type GivingOwn,
@@ -8,6 +9,7 @@ import {
 } from "../../../../lib/dong-hanh-tai-tro";
 import { readBackend, readSession } from "../../../../lib/ket-noi-may-chu";
 import { GivingOwnAction } from "../tai-tro";
+import "./tai-tro-cua-toi.css";
 export const metadata: Metadata = {
   title: "Tài trợ của tôi",
   robots: { index: false, follow: false },
@@ -31,28 +33,56 @@ export default async function MyGivingPage() {
   if (!response.ok) throw new Error("Không tải được tài trợ của bạn.");
   const own: GivingOwn = await response.json();
   return (
-    <>
-      <Link href="/giving">← Khám phá chương trình</Link>
-      <header className="giving-section-title">
+    <div className="giving-mine">
+      <nav className="giving-mine-breadcrumb" aria-label="Đường dẫn">
+        <Link href="/giving">
+          <span aria-hidden="true">←</span> Đồng hành &amp; Tài trợ
+        </Link>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Tài trợ của tôi</span>
+      </nav>
+      <header className="giving-mine-heading">
         <div>
-          <p className="giving-eyebrow">HÀNH TRÌNH ĐỒNG HÀNH</p>
-          <h1>Tài trợ của tôi</h1>
+          <p className="giving-mine-eyebrow">
+            <GiftIcon /> HÀNH TRÌNH ĐỒNG HÀNH
+          </p>
+          <h1>
+            Tài trợ <span>của tôi</span>
+          </h1>
+          <p className="giving-mine-description">
+            Đăng ký và theo dõi các hoạt động tài trợ của bạn.
+            <br />
+            Điểm đóng góp được ghi nhận khi đơn vị xác nhận thực nhận.
+          </p>
         </div>
-        <div className="giving-points">
-          <strong>{own.totalPoints}</strong>
-          <span>điểm từ tài trợ</span>
+        <div className="giving-mine-points">
+          <span className="giving-mine-points-icon">
+            <GiftIcon />
+          </span>
+          <div>
+            <strong>{own.totalPoints.toLocaleString("vi-VN")}</strong>
+            <span>Điểm từ tài trợ</span>
+          </div>
         </div>
       </header>
-      <p>
-        Đăng ký và báo đã đóng góp chưa phát sinh điểm. Điểm được cộng khi đơn
-        vị xác nhận thực nhận.
-      </p>
       {!own.registrations.length && (
-        <div className="giving-empty">
-          <h2>Bắt đầu một đóng góp ý nghĩa</h2>
+        <section
+          className="giving-mine-empty"
+          aria-labelledby="giving-mine-empty-heading"
+        >
+          <Image
+            src="/images/tai-tro/dong-gop-y-nghia.svg"
+            alt=""
+            width={540}
+            height={220}
+            className="giving-mine-illustration"
+          />
+          <h2 id="giving-mine-empty-heading">Bắt đầu một đóng góp ý nghĩa</h2>
           <p>Các đăng ký tài trợ của bạn sẽ xuất hiện tại đây.</p>
-          <Link href="/giving">Khám phá chương trình →</Link>
-        </div>
+          <Link className="giving-mine-explore" href="/giving">
+            Khám phá chương trình <span aria-hidden="true">→</span>
+          </Link>
+        </section>
       )}
       {own.registrations.map((r) => (
         <article className="giving-panel" key={r.id}>
@@ -117,6 +147,23 @@ export default async function MyGivingPage() {
           </ul>
         </section>
       )}
-    </>
+    </div>
+  );
+}
+
+function GiftIcon() {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 21h34v8H7zM11 29v15h26V29M24 21v23M24 21H15a6 6 0 1 1 6-6l3 6Zm0 0h9a6 6 0 1 0-6-6l-3 6Z" />
+      <path d="m19 35 5 5 5-5" />
+    </svg>
   );
 }

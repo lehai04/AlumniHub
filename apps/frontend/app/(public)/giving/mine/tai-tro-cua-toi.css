@@ -1,0 +1,207 @@
+.giving-mine {
+  --giving-ink: #0d1228;
+  --giving-red: #bd0019;
+  color: var(--giving-ink);
+  padding: 0 0 24px;
+}
+.giving-mine-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 30px;
+  font-size: 14px;
+  color: #485674;
+}
+.giving-mine-breadcrumb a {
+  color: #485674;
+  text-decoration: none;
+}
+.giving-mine-breadcrumb a:hover {
+  color: var(--giving-red);
+}
+.giving-mine-breadcrumb [aria-current] {
+  font-weight: 700;
+  color: var(--giving-ink);
+}
+.giving-mine-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.giving-mine .giving-mine-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 15px;
+  border-radius: 13px;
+  background: #fceff2;
+  color: var(--giving-red);
+  font-weight: 750;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.giving-mine-eyebrow svg {
+  width: 24px;
+  height: 24px;
+}
+.giving-mine h1 {
+  margin: 15px 0 14px;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: -0.035em;
+}
+.giving-mine h1 span {
+  color: var(--giving-red);
+}
+.giving-mine .giving-mine-description {
+  margin: 0;
+  color: #52607d;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.giving-mine-points {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 300px;
+  padding: 23px 28px;
+  background: #fff;
+  border-radius: 20px;
+  border-bottom: 4px solid var(--giving-red);
+  box-shadow: 0 8px 30px #29142406;
+}
+.giving-mine-points-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  color: var(--giving-red);
+  background: #fceff2;
+  flex-shrink: 0;
+}
+.giving-mine-points-icon svg {
+  width: 48px;
+  height: 48px;
+}
+.giving-mine-points > div {
+  display: grid;
+  gap: 5px;
+  padding-left: 24px;
+  border-left: 1px solid #ececf1;
+}
+.giving-mine-points strong {
+  font-size: 58px;
+  line-height: 1.05;
+  font-weight: 750;
+  color: var(--giving-red);
+  font-variant-numeric: tabular-nums;
+}
+.giving-mine-points > div > span {
+  font-size: 16px;
+}
+.giving-mine-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px 24px 34px;
+  border: 1px solid #e8e5ed;
+  border-radius: 25px;
+  background: #fff;
+  min-height: 350px;
+}
+.giving-mine-illustration {
+  display: block;
+  width: min(100%, 500px);
+  height: auto;
+  margin: 0 0 8px;
+}
+.giving-mine-empty h2 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+}
+.giving-mine-empty p {
+  color: #52607d;
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+.giving-mine a.giving-mine-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--giving-red);
+  color: #fff;
+  border: 1px solid var(--giving-red);
+  border-radius: 10px;
+  padding: 13px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.giving-mine .giving-mine-explore span {
+  font-size: 25px;
+  line-height: 1;
+}
+.giving-mine a.giving-mine-explore:hover {
+  background: #9f0015;
+  transform: translateY(-1px);
+}
+.giving-mine a:focus-visible {
+  outline: 3px solid #dd6074;
+  outline-offset: 4px;
+}
+.giving-mine > .giving-panel {
+  background: #fff;
+  border: 1px solid #e8e5ed;
+  border-radius: 18px;
+  margin-top: 20px;
+}
+@media (max-width: 760px) {
+  .giving-mine-breadcrumb {
+    margin-bottom: 24px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .giving-mine-heading {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .giving-mine-points {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 22px;
+    gap: 20px;
+  }
+  .giving-mine-points-icon {
+    width: 68px;
+    height: 68px;
+  }
+  .giving-mine-points-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+  .giving-mine-points strong {
+    font-size: 44px;
+  }
+  .giving-mine-empty {
+    padding: 22px 18px 28px;
+    border-radius: 18px;
+  }
+  .giving-mine .giving-mine-description {
+    font-size: 14px;
+  }
+  .giving-mine-empty p {
+    font-size: 14px;
+    max-width: 30ch;
+  }
+}

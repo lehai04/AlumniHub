@@ -547,9 +547,7 @@ export function CareerProfile({
                       : "Chưa tải được điểm. Vui lòng thử lại sau."}
                   </p>
                 )}
-                <Link href={preview ? "/account" : "/giving/mine"}>
-                  {preview ? "Đăng nhập" : "Xem chi tiết điểm"} →
-                </Link>
+                {preview && <Link href="/account">Đăng nhập →</Link>}
               </section>
               <section className="profile-panel profile-completion">
                 <h3>

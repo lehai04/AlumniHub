@@ -17,6 +17,20 @@
   background: #f4f6f8;
   min-height: 70vh;
 }
+.profile-points-total {
+  display: grid;
+  gap: 4px;
+  margin-block: 20px;
+}
+.profile-points-total strong {
+  color: var(--red);
+  font-size: 36px;
+  line-height: 1.2;
+}
+.profile-points > a {
+  color: var(--red);
+  font-weight: 600;
+}
 .career-profile-page svg {
   width: 20px;
   height: 20px;

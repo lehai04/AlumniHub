@@ -4,6 +4,7 @@
  */
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type { GivingOwn } from "../../../lib/dong-hanh-tai-tro";
 import {
   careerListing,
   previewJobs,
@@ -172,12 +173,16 @@ export default async function CareerPage({
     );
   }
   if (tab === "profile" && (member || params.preview === "1")) {
-    const [data, cvs] = member
+    const [data, cvs, givingResponse] = member
       ? await Promise.all([
           readCareer<Profile>("profile"),
           readCareer<Cv[]>("cvs"),
+          readBackend("/api/giving/mine", true).catch(() => null),
         ])
-      : [previewProfile, []];
+      : [previewProfile, [], null];
+    const giving: GivingOwn | null = givingResponse?.ok
+      ? await givingResponse.json().catch(() => null)
+      : null;
     const requestedPage = Number(params.postsPage ?? 1);
     const postsPage = Number.isSafeInteger(requestedPage)
       ? Math.min(10000, Math.max(1, requestedPage))
@@ -187,6 +192,7 @@ export default async function CareerPage({
         data={data}
         cvs={cvs}
         preview={!member}
+        totalPoints={giving?.totalPoints ?? null}
         communityPosts={
           member && session.account ? (
             <MyCommunityPosts page={postsPage} accountId={session.account.id} />

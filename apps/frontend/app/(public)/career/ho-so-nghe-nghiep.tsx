@@ -41,11 +41,13 @@ export function CareerProfile({
   cvs,
   preview = false,
   communityPosts,
+  totalPoints = null,
 }: {
   data: Profile;
   cvs: Cv[];
   preview?: boolean;
   communityPosts?: ReactNode;
+  totalPoints?: number | null;
 }) {
   const router = useRouter();
   const [sample, setSample] = useState(data);
@@ -526,8 +528,29 @@ export function CareerProfile({
             </div>
             <aside
               className="profile-aside"
-              aria-label="Hoàn thiện hồ sơ và CV"
+              aria-label="Điểm của tôi, hoàn thiện hồ sơ và CV"
             >
+              <section className="profile-panel profile-points">
+                <h3>
+                  <CareerIcon name="coins" />
+                  Điểm của tôi
+                </h3>
+                {totalPoints !== null ? (
+                  <p className="profile-points-total">
+                    <strong>{totalPoints.toLocaleString("vi-VN")}</strong>
+                    <span>điểm gắn kết từ tài trợ</span>
+                  </p>
+                ) : (
+                  <p>
+                    {preview
+                      ? "Đăng nhập để xem điểm gắn kết của bạn."
+                      : "Chưa tải được điểm. Vui lòng thử lại sau."}
+                  </p>
+                )}
+                <Link href={preview ? "/account" : "/giving/mine"}>
+                  {preview ? "Đăng nhập" : "Xem chi tiết điểm"} →
+                </Link>
+              </section>
               <section className="profile-panel profile-completion">
                 <h3>
                   <CareerIcon name="chart" />

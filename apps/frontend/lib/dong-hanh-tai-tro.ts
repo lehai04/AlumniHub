@@ -39,6 +39,12 @@ export type GivingCampaign = {
   review_note: string;
   received_total: string;
   received_count: number;
+  acknowledgements?: {
+    id: string;
+    name: string;
+    kind: "money" | "in_kind";
+    received_at: string | null;
+  }[];
   documents: { id: string; name: string; size: number }[];
 };
 export type GivingUnit = { account_id: string; name: string; active: boolean };

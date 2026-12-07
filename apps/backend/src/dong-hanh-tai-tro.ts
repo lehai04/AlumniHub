@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { ApiError } from "./su-kien.ts";
 
@@ -181,6 +181,26 @@ export function givingStore(pool: Pool) {
       ).rows[0];
       if (!row) throw new ApiError(404, "giving_not_found");
       delete row.review_note;
+      const received = await pool.query(
+        `SELECT id,details->'publicName' AS public_name,details->>'fullName' AS full_name,
+          details->>'kind' AS kind,received_at
+         FROM public.giving_registrations
+         WHERE campaign_id=$1 AND status='received'
+         ORDER BY received_at DESC NULLS LAST,id DESC LIMIT 100`,
+        [id],
+      );
+      row.acknowledgements = received.rows.map((entry) => ({
+        id: createHash("sha256")
+          .update(`giving-ack:${entry.id}`)
+          .digest("hex")
+          .slice(0, 24),
+        name:
+          entry.public_name === true && entry.full_name?.trim()
+            ? entry.full_name.trim()
+            : "Nhà tài trợ ẩn danh",
+        kind: entry.kind === "in_kind" ? "in_kind" : "money",
+        received_at: entry.received_at,
+      }));
       return row;
     },
     async units(actor: GivingActor) {

@@ -1,10 +1,76 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import type { Pool } from "pg";
 import {
   givingContent,
   givingPdf,
   givingRegistration,
+  givingStore,
 } from "../src/dong-hanh-tai-tro.ts";
+
+test("public acknowledgements respect name consent and exclude private registration fields", async () => {
+  const calls: { sql: string; values: unknown[] }[] = [];
+  const entries = [true, false, undefined, "true"].map((consent, index) => ({
+    id: `registration-${index}`,
+    public_name: consent,
+    full_name: " Nguyễn Văn A ",
+    kind: index === 0 ? "in_kind" : "money",
+    received_at: "2026-12-07T01:00:00.000Z",
+    email: "private@example.test",
+    phone: "0901234567",
+    received_amount: 500000,
+    receipt_note: "Internal reconciliation evidence",
+    account_id: "private-account",
+  }));
+  const pool = {
+    async query(sql: string, values: unknown[]) {
+      calls.push({ sql, values });
+      return {
+        rows:
+          calls.length === 1
+            ? [{ id: "campaign", review_note: "Private review" }]
+            : entries,
+      };
+    },
+  } as unknown as Pool;
+  const result = await givingStore(pool).get("campaign");
+  assert.equal(result.review_note, undefined);
+  assert.equal(result.acknowledgements.length, 4);
+  assert.equal(result.acknowledgements[0].name, "Nguyễn Văn A");
+  assert.equal(result.acknowledgements[0].kind, "in_kind");
+  for (const entry of result.acknowledgements.slice(1)) {
+    assert.equal(entry.name, "Nhà tài trợ ẩn danh");
+  }
+  for (const entry of result.acknowledgements) {
+    assert.deepEqual(Object.keys(entry).sort(), [
+      "id",
+      "kind",
+      "name",
+      "received_at",
+    ]);
+    assert.match(entry.id, /^[a-f0-9]{24}$/);
+    assert.equal(entry.received_at, entries[0].received_at);
+  }
+  assert.match(calls[0].sql, /c.status IN \('published','closed'\)/);
+  assert.match(calls[1].sql, /status='received'/);
+  assert.match(calls[1].sql, /LIMIT 100/);
+  assert.deepEqual(calls[1].values, ["campaign"]);
+});
+
+test("unavailable campaigns do not expose acknowledgements", async () => {
+  let queries = 0;
+  const pool = {
+    async query() {
+      queries++;
+      return { rows: [] };
+    },
+  } as unknown as Pool;
+  await assert.rejects(
+    givingStore(pool).get("private-campaign"),
+    /giving_not_found/,
+  );
+  assert.equal(queries, 1);
+});
 
 const campaign = {
   title: "Học bổng Văn Lang",

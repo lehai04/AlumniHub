@@ -381,6 +381,71 @@
   font-size: 13px;
   color: #64708a;
 }
+.giving-detail .giving-acknowledgements h2 {
+  margin-bottom: 12px;
+}
+.giving-acknowledgements-table {
+  overflow-x: auto;
+}
+
+.giving-acknowledgements-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.giving-acknowledgements table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.giving-acknowledgements thead th {
+  color: #64708a;
+  background: #f8f9fc;
+  padding: 11px 9px;
+  font-size: 10px;
+  font-weight: 650;
+}
+.giving-acknowledgements tbody th,
+.giving-acknowledgements tbody td {
+  padding: 14px 9px;
+  border-bottom: 1px solid #eeedf2;
+  vertical-align: top;
+}
+.giving-acknowledgements tbody th {
+  color: #24314b;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.giving-acknowledgements tbody td {
+  color: #64708a;
+}
+.giving-acknowledgements tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.giving-acknowledgements thead th:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.giving-acknowledgements thead th:last-child {
+  border-radius: 0 7px 7px 0;
+}
+.giving-acknowledgements-empty {
+  margin: 0;
+  padding: 18px;
+  background: #f8f9fc;
+  border-radius: 10px;
+  color: #64708a;
+  font-size: 13px;
+}
+.giving-detail .giving-acknowledgements-limit {
+  margin: 14px 0 0;
+  font-size: 11px;
+}
 .giving-detail-back {
   display: inline-flex;
   color: #52607d;

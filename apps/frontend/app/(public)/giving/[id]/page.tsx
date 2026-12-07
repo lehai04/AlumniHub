@@ -253,6 +253,62 @@ export default async function CampaignPage({
               thể theo dõi kết quả tại mục Tài trợ của tôi.
             </p>
           </section>
+          <section
+            className="giving-panel giving-acknowledgements"
+            aria-labelledby="giving-acknowledgements-title"
+          >
+            <h2 id="giving-acknowledgements-title">
+              <DetailIcon kind="partner" />
+              Ghi nhận tài trợ
+            </h2>
+            <p className="giving-detail-muted">
+              Danh sách tài trợ đã được đơn vị xác nhận tiếp nhận. Tên được hiển
+              thị theo lựa chọn công khai của người đăng ký.
+            </p>
+            {campaign.acknowledgements?.length ? (
+              <>
+                <div className="giving-acknowledgements-table">
+                  <table>
+                    <caption className="visually-hidden">
+                      Những người đã tài trợ cho chương trình
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Người tài trợ</th>
+                        <th scope="col">Hình thức</th>
+                        <th scope="col">Ngày ghi nhận</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {campaign.acknowledgements.map((entry) => (
+                        <tr key={entry.id}>
+                          <th scope="row">{entry.name}</th>
+                          <td>
+                            {entry.kind === "in_kind" ? "Hiện vật" : "Kinh phí"}
+                          </td>
+                          <td>
+                            {entry.received_at
+                              ? givingDate(entry.received_at)
+                              : "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {campaign.received_count > campaign.acknowledgements.length && (
+                  <p className="giving-detail-muted giving-acknowledgements-limit">
+                    Hiển thị {campaign.acknowledgements.length} lượt tài trợ
+                    được ghi nhận gần nhất.
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="giving-acknowledgements-empty">
+                Chưa có tài trợ được xác nhận tiếp nhận.
+              </p>
+            )}
+          </section>
         </aside>
       </div>
       <Link className="giving-detail-back" href="/giving">

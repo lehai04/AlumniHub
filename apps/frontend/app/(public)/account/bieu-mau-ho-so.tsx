@@ -5,6 +5,7 @@
 "use client";
 
 import { type FormEvent, useId, useRef, useState } from "react";
+import { applicationFieldError } from "../../../../backend/src/dinh-dang-ho-so";
 import { mutate } from "../../../lib/gui-thay-doi-du-lieu";
 import { vluMajorGroups } from "../../../lib/nganh-hoc-vlu";
 import { PasswordInput } from "../../components/o-nhap-mat-khau";
@@ -18,7 +19,7 @@ const personal = [
   },
   {
     name: "identifier",
-    label: "MSSV / CCCD",
+    label: "MSSV",
     maxLength: 24,
     pattern: "[A-Za-z0-9]{4,24}",
     autoComplete: "off",
@@ -28,7 +29,6 @@ const personal = [
     label: "Số điện thoại",
     maxLength: 15,
     type: "tel",
-    pattern: "[0-9]{9,15}",
     autoComplete: "tel",
   },
 ] as const;
@@ -67,6 +67,7 @@ const accountFields = [
 export function ApplicationForm() {
   const formId = useId();
   const [step, setStep] = useState(0);
+  const [identifierType, setIdentifierType] = useState("mssv");
   const [pending, setPending] = useState(false);
   const [success, setSuccess] = useState(false);
   const [message, setMessage] = useState("");
@@ -88,6 +89,16 @@ export function ApplicationForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    for (const name of ["phone", "identifier", "email"]) {
+      const input = form.elements.namedItem(name) as HTMLInputElement;
+      input.setCustomValidity(
+        applicationFieldError(
+          name,
+          String(data.get(name) ?? ""),
+          identifierType,
+        ),
+      );
+    }
     const confirmation = form.elements.namedItem(
       "passwordConfirmation",
     ) as HTMLInputElement;
@@ -112,11 +123,7 @@ export function ApplicationForm() {
     setPending(true);
     setMessage("");
     data.delete("passwordConfirmation");
-    // CCCD gồm đúng 12 chữ số; các mã còn lại được gửi dưới dạng MSSV.
-    data.set(
-      "identifierType",
-      /^\d{12}$/.test(String(data.get("identifier"))) ? "cccd" : "mssv",
-    );
+    data.set("identifierType", identifierType);
     const failure = await mutate(
       "/api/applications",
       "POST",
@@ -167,14 +174,46 @@ export function ApplicationForm() {
             disabled={pending}
           >
             <legend className="visually-hidden">Thông tin cá nhân</legend>
+            <label>
+              Loại giấy tờ
+              <select
+                name="identifierType"
+                value={identifierType}
+                onChange={(event) => {
+                  setIdentifierType(event.currentTarget.value);
+                  const input = formRef.current?.elements.namedItem(
+                    "identifier",
+                  ) as HTMLInputElement | null;
+                  input?.setCustomValidity("");
+                }}
+              >
+                <option value="mssv">Mã số sinh viên (MSSV)</option>
+                <option value="cccd">Căn cước công dân (CCCD)</option>
+              </select>
+            </label>
             {personal.map(({ name, label, ...attributes }) => (
               <label key={name}>
-                {label}
+                {name === "identifier" && identifierType === "cccd"
+                  ? "CCCD"
+                  : label}
                 <input
                   {...attributes}
+                  {...(name === "identifier" && identifierType === "cccd"
+                    ? {
+                        pattern: "[0-9]{12}",
+                        minLength: 12,
+                        maxLength: 12,
+                        inputMode: "numeric" as const,
+                      }
+                    : {})}
                   name={name}
-                  aria-label={label}
+                  aria-label={
+                    name === "identifier" && identifierType === "cccd"
+                      ? "CCCD"
+                      : label
+                  }
                   required
+                  onInput={(event) => event.currentTarget.setCustomValidity("")}
                 />
               </label>
             ))}

@@ -5,6 +5,7 @@
 import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import type { Pool } from "pg";
+import { applicationFieldError } from "./dinh-dang-ho-so.ts";
 import { normalizeCardCode } from "./ma-vach-the-alumni.ts";
 import { ApiError } from "./su-kien.ts";
 
@@ -24,7 +25,7 @@ function text(value: unknown, limit: number, optional = false) {
 
 function emailAddress(value: unknown) {
   const email = text(value, 254).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if (applicationFieldError("email", email))
     throw new ApiError(400, "invalid_application");
   return email;
 }
@@ -36,18 +37,16 @@ export function applicationStore(pool: Pool) {
       const name = text(input.fullName, 120);
       const faculty = text(input.faculty, 120);
       const cohort = text(input.cohort, 30, true);
-      const phone = text(input.phone, 15);
+      const phone = text(input.phone, 15).replace(/^\+84/, "0");
       const occupation = text(input.occupation, 120, true);
       const workplace = text(input.workplace, 120, true);
       const type = input.identifierType;
       const identifier = text(input.identifier, 24).toUpperCase();
       const password = input.password;
       if (
-        !/^\d{9,15}$/.test(phone) ||
+        applicationFieldError("phone", phone) ||
         (type !== "mssv" && type !== "cccd") ||
-        (type === "cccd"
-          ? !/^\d{12}$/.test(identifier)
-          : !/^[A-Z0-9]{4,24}$/.test(identifier)) ||
+        applicationFieldError("identifier", identifier, String(type)) ||
         typeof password !== "string" ||
         password.length < 8 ||
         password.length > 128

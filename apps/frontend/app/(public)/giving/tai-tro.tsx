@@ -1,14 +1,27 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { mutationResult } from "../../../lib/gui-thay-doi-du-lieu";
+import {
+  type GivingInstructions,
+  GivingRegistrationSuccess,
+} from "./huong-dan-tai-tro";
 
-export function GivingRegistrationForm({ campaignId }: { campaignId: string }) {
+export function GivingRegistrationForm({
+  campaignId,
+  instructions,
+}: {
+  campaignId: string;
+  instructions: GivingInstructions;
+}) {
   const [kind, setKind] = useState("money"),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<string | null>(null),
-    [id, setId] = useState("");
+    [confirmation, setConfirmation] = useState<{
+      id: string;
+      kind: string;
+      amount: number;
+    } | null>(null);
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -25,23 +38,19 @@ export function GivingRegistrationForm({ campaignId }: { campaignId: string }) {
     );
     setBusy(false);
     if (result.error) setError(result.error);
-    else setId(result.data.id);
+    else
+      setConfirmation({
+        id: result.data.id,
+        kind,
+        amount: Number(data.get("amount") ?? 0),
+      });
   }
-  if (id)
+  if (confirmation)
     return (
-      <div role="status">
-        <h3>Đã ghi nhận đăng ký của bạn</h3>
-        <p>
-          Mã tài trợ: <strong>{id}</strong>
-        </p>
-        <p>
-          Xem hướng dẫn chuyển khoản và báo đã đóng góp trong mục Tài trợ của
-          tôi.
-        </p>
-        <Link className="giving-button" href="/giving/mine">
-          Tài trợ của tôi →
-        </Link>
-      </div>
+      <GivingRegistrationSuccess
+        {...confirmation}
+        instructions={instructions}
+      />
     );
   return (
     <form className="giving-form" onSubmit={submit}>

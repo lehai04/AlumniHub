@@ -221,7 +221,18 @@ export default async function CampaignPage({
                   Điền thông tin liên hệ và hình thức tài trợ để đơn vị tiếp
                   nhận xử lý đăng ký.
                 </p>
-                <GivingRegistrationForm campaignId={id} />
+                <GivingRegistrationForm
+                  campaignId={id}
+                  instructions={{
+                    title: c.title,
+                    bankName: c.bankName,
+                    bankAccount: c.bankAccount,
+                    bankHolder: c.bankHolder,
+                    contactName: c.contactName,
+                    contactEmail: c.contactEmail,
+                    contactPhone: c.contactPhone,
+                  }}
+                />
               </>
             ) : (
               <>

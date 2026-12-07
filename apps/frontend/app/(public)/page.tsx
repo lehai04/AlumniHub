@@ -1,5 +1,5 @@
 /**
- * VAI TRÒ: Trang chủ: banner, sự kiện sắp tới, Người Văn Lang, tìm kết nối và tin tức.
+ * VAI TRÒ: Trang chủ: banner, sự kiện sắp tới, câu chuyện cựu sinh viên, tìm kết nối và tin tức.
  * CHỖ SỬA: Bố cục ở return bên dưới; màu/khoảng cách ở giao-dien-trang-chu.css.
  * NỘI DUNG: Các trường do Admin biên tập nằm trong lib/noi-dung-trang-chu.ts.
  */
@@ -77,7 +77,7 @@ export default async function Home() {
   const upcoming = events
     .filter((event) => Date.parse(event.starts_at) >= now)
     .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
-  // Muốn bài xuất hiện trong Người Văn Lang: gắn đúng nhãn này trong Admin Tin tức.
+  // Muốn bài xuất hiện trong Câu chuyện cựu sinh viên: gắn đúng nhãn này trong Admin Tin tức.
   const stories = filterNews(articles, "", "Câu chuyện Alumni").slice(0, 3);
   const eventItems = upcoming.slice(0, 3).map((event, index) => ({
     href: `/events/${event.slug}`,
@@ -170,7 +170,7 @@ export default async function Home() {
         <div className="collection-content">
           <div className="home-section-heading">
             <div>
-              <h2 id="alumni-stories-title">Người Văn Lang</h2>
+              <h2 id="alumni-stories-title">Câu chuyện cựu sinh viên</h2>
               <p>Những hành trình từ giảng đường đến cuộc sống.</p>
             </div>
             <Link href={newsCatalogUrl("", "Câu chuyện Alumni")}>

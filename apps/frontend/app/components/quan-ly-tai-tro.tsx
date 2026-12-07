@@ -12,6 +12,10 @@ import {
   givingStatuses,
 } from "../../lib/dong-hanh-tai-tro";
 import {
+  givingFilesError,
+  submitGivingCampaign,
+} from "../../lib/gui-chuong-trinh-tai-tro";
+import {
   mutationResult,
   redirectExpiredUnitSession,
 } from "../../lib/gui-thay-doi-du-lieu";
@@ -711,6 +715,7 @@ export function GivingManagement({
     [error, setError] = useState<string | null>(null),
     [message, setMessage] = useState("");
   const selected = campaigns.find((c) => c.id === selectedId);
+  const [newFiles, setNewFiles] = useState<File[]>([]);
   async function change(
     path: string,
     method: string,
@@ -731,7 +736,39 @@ export function GivingManagement({
   async function saveCampaign(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const result = await change(
+    if (creating) {
+      const invalid = givingFilesError(newFiles);
+      if (invalid) {
+        setError(invalid);
+        return;
+      }
+      setBusy(true);
+      setError(null);
+      const result = await submitGivingCampaign(
+        apiBase,
+        {
+          ...Object.fromEntries(form),
+          target: Number(form.get("target")),
+        },
+        newFiles,
+        setMessage,
+      );
+      setBusy(false);
+      setError(result.error);
+      setMessage(
+        result.error
+          ? ""
+          : "Đã gửi chương trình và hồ sơ đến Admin kiểm duyệt.",
+      );
+      if (result.id) {
+        setSelectedId(result.id);
+        setCreating(false);
+        setNewFiles([]);
+        router.refresh();
+      }
+      return;
+    }
+    await change(
       selected && !creating ? `${apiBase}/${selected.id}` : apiBase,
       selected && !creating ? "PATCH" : "POST",
       {
@@ -740,11 +777,6 @@ export function GivingManagement({
         revision: selected?.revision,
       },
     );
-    if (!result.error && creating) {
-      setSelectedId(result.data.id);
-      setCreating(false);
-      setMessage("Đã lưu bản nháp. Thêm hồ sơ PDF rồi gửi kiểm duyệt.");
-    }
   }
   async function saveUnit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -756,6 +788,7 @@ export function GivingManagement({
   }
   const editable = selected && ["draft", "changes"].includes(selected.status);
   function startCreate() {
+    setNewFiles([]);
     setCreating(true);
     setSection("campaigns");
     setSelectedId("");
@@ -964,26 +997,64 @@ export function GivingManagement({
                 <div>
                   <h2>Tạo chương trình kêu gọi tài trợ</h2>
                   <p>
-                    Chuẩn bị thông tin chương trình, sau đó bổ sung hồ sơ và gửi
-                    Admin kiểm duyệt.
+                    Điền thông tin, đính kèm hồ sơ PDF và gửi Admin kiểm duyệt.
                   </p>
                 </div>
               </header>
               <form className="giving-form" onSubmit={saveCampaign}>
                 <fieldset disabled={busy}>
                   <CampaignFields units={units} />
-                  <div className="giving-editor-doc-note">
-                    <GivingIcon name="document" />
-                    <div>
-                      <strong>Hồ sơ kêu gọi tài trợ</strong>
-                      <p>
-                        Sau khi lưu bản nháp, bổ sung 1–5 file PDF gồm kế hoạch,
-                        công văn hoặc proposal. Mỗi file tối đa 10 MB.
-                      </p>
-                    </div>
-                  </div>
+                  <section
+                    className="giving-field-group"
+                    aria-labelledby="new-giving-documents"
+                  >
+                    <h3 id="new-giving-documents">Hồ sơ đính kèm</h3>
+                    <p>
+                      Chọn 1–5 file PDF gồm kế hoạch, công văn hoặc proposal.
+                      Mỗi file tối đa 10 MB.
+                    </p>
+                    <label>
+                      Chọn hồ sơ PDF
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        multiple
+                        required={!newFiles.length}
+                        onChange={(event) => {
+                          const files = Array.from(
+                            event.currentTarget.files ?? [],
+                          );
+                          const invalid = givingFilesError(files);
+                          setError(invalid);
+                          setNewFiles(invalid ? [] : files);
+                          if (invalid) event.currentTarget.value = "";
+                        }}
+                      />
+                    </label>
+                    {newFiles.length > 0 && (
+                      <ul className="giving-documents">
+                        {newFiles.map((file) => (
+                          <li
+                            key={`${file.name}-${file.size}-${file.lastModified}`}
+                          >
+                            <strong>{file.name}</strong>
+                            <small>
+                              {Math.max(1, Math.round(file.size / 1024))} KB
+                            </small>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <p>
+                      File được tải lên khi bạn bấm Gửi duyệt. Chọn lại để thay
+                      danh sách file.
+                    </p>
+                  </section>
                   <div className="giving-editor-actions">
-                    <p>Bản nháp chưa hiển thị công khai.</p>
+                    <p>
+                      Chương trình chỉ hiển thị công khai sau khi Admin phê
+                      duyệt.
+                    </p>
                     <div>
                       <button
                         className="giving-button giving-secondary"
@@ -997,8 +1068,8 @@ export function GivingManagement({
                         Quay lại
                       </button>
                       <button className="giving-button" type="submit">
-                        <GivingIcon name="save" />
-                        Lưu bản nháp
+                        <GivingIcon name="send" />
+                        {busy ? "Đang gửi…" : "Gửi duyệt"}
                       </button>
                     </div>
                   </div>

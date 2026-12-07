@@ -71,7 +71,7 @@ export const homepageFields = {
     "Tra cứu cơ hội tuyển dụng tại cổng EJob của Văn Lang.",
   ],
   careersLink: ["Nhãn mở EJob", "Mở cổng EJob ↗"],
-  communitySection: ["Tiêu đề mục cộng đồng", "Kết nối & Đồng hành"],
+  communitySection: ["Tiêu đề mục cộng đồng", "Cộng đồng và hợp tác"],
   communityTitle: ["Tiêu đề bảng tin", "Bảng tin cộng đồng"],
   communityDescription: [
     "Mô tả bảng tin",

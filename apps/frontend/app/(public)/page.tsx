@@ -6,7 +6,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cache } from "react";
-import { readBackend, registrationStatus } from "../../lib/ket-noi-may-chu";
+import {
+  readBackend,
+  readSession,
+  readUnitSession,
+  registrationStatus,
+} from "../../lib/ket-noi-may-chu";
 import { readEvents, readNews } from "../../lib/nguon-tin-cong-khai";
 import { itemImagePath } from "../../lib/noi-dung-chi-tiet";
 import { parseHubContent } from "../../lib/noi-dung-the-alumni";
@@ -19,6 +24,7 @@ import {
 import { newsImage } from "../../lib/tin-tuc";
 import { publicMetadata, siteName } from "../../lib/toi-uu-tim-kiem";
 import { SectionBanner } from "./banner-gioi-thieu";
+import { MemberHomeStories } from "./cau-chuyen-trang-chu-thanh-vien";
 import { HomeIcon, HomeStories } from "./the-noi-dung-trang-chu";
 import { HomeAlumniOrganizations } from "./to-chuc-cuu-sinh-vien";
 import "./trang-danh-muc.css";
@@ -64,12 +70,18 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
+  const [{ account }, { account: unitAccount }] = await Promise.all([
+    readSession(),
+    readUnitSession(),
+  ]);
+  // Trang khách và đơn vị dùng phần giới thiệu mới; tài khoản cựu sinh viên giữ giao diện cũ.
+  const visitorOrUnit = !account || Boolean(unitAccount);
   // Tải các nguồn song song để không phải chờ lần lượt từng API.
   const [home, events, articles, organizationResponse] = await Promise.all([
     readHome(),
     readEvents(),
     readNews(),
-    readBackend("/api/pages/alumni-card"),
+    visitorOrUnit ? readBackend("/api/pages/alumni-card") : null,
   ]);
   // Ưu tiên nội dung đã công bố từ CMS; chỉ dùng mặc định khi trường chưa được nhập.
   const text = (key: keyof typeof homepageFields) =>
@@ -79,10 +91,14 @@ export default async function Home() {
   const upcoming = events
     .filter((event) => Date.parse(event.starts_at) >= now)
     .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
-  if (!organizationResponse.ok)
+  if (organizationResponse && !organizationResponse.ok)
     throw new Error("Alumni organization content unavailable");
-  const organizationPage: Homepage = await organizationResponse.json();
-  const organizations = parseHubContent(organizationPage.content);
+  const organizationPage: Homepage | null = organizationResponse
+    ? await organizationResponse.json()
+    : null;
+  const organizations = organizationPage
+    ? parseHubContent(organizationPage.content)
+    : null;
   const eventItems = upcoming.slice(0, 3).map((event, index) => ({
     href: `/events/${event.slug}`,
     title: event.title,
@@ -170,7 +186,11 @@ export default async function Home() {
           empty="Chưa có lịch hẹn sắp tới. Những hoạt động mới sẽ được cập nhật tại đây."
         />
       </section>
-      <HomeAlumniOrganizations data={organizations} />
+      {visitorOrUnit && organizations ? (
+        <HomeAlumniOrganizations data={organizations} />
+      ) : (
+        <MemberHomeStories articles={articles} />
+      )}
       <section
         className="collection-content home-network"
         aria-labelledby="network-title"
@@ -261,7 +281,9 @@ export default async function Home() {
         aria-labelledby="community-title"
       >
         <div className="home-community-intro">
-          <h2 id="community-title">{text("communitySection")}</h2>
+          <h2 id="community-title">
+            {visitorOrUnit ? "Kết nối & Đồng hành" : text("communitySection")}
+          </h2>
         </div>
         <div className="community-links">
           {(

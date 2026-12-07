@@ -15,7 +15,7 @@ import "./dong-hanh.css";
 export const metadata: Metadata = {
   title: "Đồng hành & Tài trợ",
   description:
-    "Cùng cựu sinh viên Văn Lang đóng góp cho học bổng, hoạt động và những giá trị bền vững.",
+    "Kết nối cựu sinh viên, doanh nghiệp và các đơn vị Văn Lang trong các chương trình hợp tác và tài trợ.",
 };
 export default async function GivingPage({
   searchParams,
@@ -49,7 +49,7 @@ export default async function GivingPage({
       <header className="giving-hero">
         <div>
           <p className="giving-eyebrow">
-            <GivingCategoryIcon category="community" /> HÀNH TRÌNH ĐỒNG HÀNH
+            <GivingCategoryIcon category="community" /> KẾT NỐI & HỢP TÁC
           </p>
           <h1>
             Đồng hành &amp;
@@ -57,11 +57,11 @@ export default async function GivingPage({
             <span>Tài trợ</span>
           </h1>
           <p className="giving-hero-lead">
-            Cùng Văn Lang tiếp nối những ước mơ.
+            Kết nối nguồn lực, phát triển cộng đồng.
           </p>
           <p>
-            Mỗi đóng góp mở thêm một cơ hội học tập, một hoạt động ý nghĩa và
-            một kết nối bền lâu với Văn Lang.
+            Kết nối cựu sinh viên, doanh nghiệp và các đơn vị Văn Lang qua những
+            chương trình học bổng, nghiên cứu, sự kiện và phát triển cộng đồng.
           </p>
           <div className="giving-actions">
             <a className="giving-button" href="#programs">
@@ -78,49 +78,49 @@ export default async function GivingPage({
         <aside className="giving-hero-note">
           <Image
             src="/images/tai-tro/dong-gop-y-nghia.svg"
-            alt="Hộp quà và trái tim, biểu tượng cho sự sẻ chia trong cộng đồng Văn Lang"
+            alt="Minh họa hộp quà và trái tim"
             width={540}
             height={220}
             preload
           />
           <strong>
-            Mỗi đóng góp,
+            Thông tin rõ ràng.
             <br />
-            một cơ hội được mở ra.
+            Theo dõi thuận tiện.
           </strong>
           <p>
-            Chung tay cho học bổng, tri thức
+            Tìm hiểu chương trình, đăng ký tài trợ
             <br />
-            và những giá trị bền vững.
+            và theo dõi trạng thái tiếp nhận.
           </p>
         </aside>
       </header>
       <div className="giving-how-heading">
-        <span>CÙNG NHAU TẠO NÊN GIÁ TRỊ</span>
-        <h2>Ba bước để bắt đầu đồng hành</h2>
+        <span>QUY TRÌNH THAM GIA</span>
+        <h2>Ba bước đăng ký tài trợ</h2>
       </div>
       <section className="giving-steps" aria-label="Cách thức tài trợ">
         <p>
           <b>01</b>
           <strong>Chọn chương trình</strong>
-          <span>Tìm hiểu mục đích và hồ sơ kêu gọi.</span>
+          <span>Xem mục tiêu, kế hoạch và nhu cầu tài trợ.</span>
         </p>
         <p>
           <b>02</b>
-          <strong>Đăng ký đồng hành</strong>
+          <strong>Đăng ký tài trợ</strong>
           <span>Chọn tài trợ bằng tiền hoặc hiện vật.</span>
         </p>
         <p>
           <b>03</b>
-          <strong>Được ghi nhận</strong>
-          <span>Đơn vị xác nhận và ghi nhận đóng góp.</span>
+          <strong>Xác nhận tiếp nhận</strong>
+          <span>Theo dõi trạng thái đăng ký và kết quả đối soát.</span>
         </p>
       </section>
       <section id="programs" aria-labelledby="giving-programs-title">
         <div className="giving-section-title">
           <div>
-            <p className="giving-eyebrow">NHỮNG ĐIỀU TA CÙNG LÀM</p>
-            <h2 id="giving-programs-title">Chương trình kêu gọi tài trợ</h2>
+            <p className="giving-eyebrow">CHƯƠNG TRÌNH TỪ CÁC ĐƠN VỊ</p>
+            <h2 id="giving-programs-title">Các chương trình tài trợ</h2>
           </div>
           <span>{visible.length} chương trình</span>
         </div>
@@ -247,11 +247,11 @@ export default async function GivingPage({
         <div>
           <p className="giving-eyebrow">DÀNH CHO ĐƠN VỊ KHOA / TRƯỜNG</p>
           <h2 id="giving-unit-invitation-title">
-            Kết nối những tấm lòng, lan tỏa giá trị.
+            Giới thiệu chương trình, kết nối đối tác.
           </h2>
           <p>
-            Giới thiệu chương trình và cùng cộng đồng cựu sinh viên hiện thực
-            hóa những sáng kiến ý nghĩa.
+            Đăng tải thông tin chương trình và nhu cầu tài trợ; quản lý đăng ký,
+            theo dõi tiếp nhận trên cùng một hệ thống.
           </p>
         </div>
         <Link

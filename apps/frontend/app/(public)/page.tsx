@@ -27,6 +27,7 @@ import { SectionBanner } from "./banner-gioi-thieu";
 import { MemberHomeStories } from "./cau-chuyen-trang-chu-thanh-vien";
 import { HomeIcon, HomeStories } from "./the-noi-dung-trang-chu";
 import { HomeAlumniOrganizations } from "./to-chuc-cuu-sinh-vien";
+import { HomeMenuOverview, readHomeMenuPreviews } from "./trang-chu-theo-menu";
 import "./trang-danh-muc.css";
 import "./giao-dien-trang-chu.css";
 
@@ -77,12 +78,14 @@ export default async function Home() {
   // Trang khách và đơn vị dùng phần giới thiệu mới; tài khoản cựu sinh viên giữ giao diện cũ.
   const visitorOrUnit = !account || Boolean(unitAccount);
   // Tải các nguồn song song để không phải chờ lần lượt từng API.
-  const [home, events, articles, organizationResponse] = await Promise.all([
-    readHome(),
-    readEvents(),
-    readNews(),
-    visitorOrUnit ? readBackend("/api/pages/alumni-card") : null,
-  ]);
+  const [home, events, articles, organizationResponse, menuPreviews] =
+    await Promise.all([
+      readHome(),
+      readEvents(),
+      readNews(),
+      visitorOrUnit ? readBackend("/api/pages/alumni-card") : null,
+      visitorOrUnit ? readHomeMenuPreviews() : null,
+    ]);
   // Ưu tiên nội dung đã công bố từ CMS; chỉ dùng mặc định khi trường chưa được nhập.
   const text = (key: keyof typeof homepageFields) =>
     home.content[key] ?? homepageFields[key][1];
@@ -99,6 +102,17 @@ export default async function Home() {
   const organizations = organizationPage
     ? parseHubContent(organizationPage.content)
     : null;
+  if (visitorOrUnit && organizations && menuPreviews)
+    return (
+      <HomeMenuOverview
+        home={home}
+        events={events}
+        articles={articles}
+        organizations={organizations}
+        previews={menuPreviews}
+        unit={Boolean(unitAccount)}
+      />
+    );
   const eventItems = upcoming.slice(0, 3).map((event, index) => ({
     href: `/events/${event.slug}`,
     title: event.title,

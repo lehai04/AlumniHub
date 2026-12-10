@@ -46,7 +46,6 @@ export const vluMajorGroups = [
   {
     label: "Truyền thông",
     majors: [
-      ["7320104", "Truyền thông đa phương tiện"],
       ["7320108", "Quan hệ công chúng"],
       ["7320106", "Công nghệ truyền thông"],
       ["7210302", "Công nghệ điện ảnh – truyền hình"],
